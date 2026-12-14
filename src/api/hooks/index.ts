@@ -122,6 +122,7 @@ export {
   useLedgerPages,
   useLedgerSummary,
   usePendingApprovals,
+  useDeletePendingBranchIncome,
   useRejectFinanceCashTransfer,
   useRejectFinanceTransaction,
   useSubmitFinanceTransaction,

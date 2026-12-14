@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { getBusinessDate, usePendingApprovals, type FinancePendingApproval } from '@/api';
+import { getBusinessDate, useDeletePendingBranchIncome, usePendingApprovals, type FinancePendingApproval } from '@/api';
+import { useAuthStore } from '@/state';
 import { navigateToRecord } from '@/navigation/helpers';
 import { useTabBarHeight } from '@/navigation';
 import { mapErrorToMessage } from '@/shared/helpers';
@@ -13,6 +14,9 @@ import {
   EmptyState,
   ErrorState,
   FilterChipRow,
+  FormBottomSheet,
+  PrimaryButton,
+  TextField,
   LoadingSkeleton,
   Screen,
   SecondaryButton,
@@ -57,6 +61,17 @@ export function FinancePendingApprovalsScreen() {
 
   const q = usePendingApprovals(scope === 'dates' ? range : {});
   const items = useMemo(() => q.data ?? [], [q.data]);
+  // Old branch income approvals: no screen decides them, so Admin / Finance
+  // Admin delete them here (a soft delete with a reason — the API checks the role).
+  const role = useAuthStore((s) => s.user?.role);
+  const canDelete = role === 'super_admin' || role === 'finance_admin';
+  const branchIncome = useMemo(() => items.filter((i) => i.kind === 'branch_income'), [items]);
+  const deleteSheetRef = useRef<BottomSheetModal>(null);
+  const [deleting, setDeleting] = useState<FinancePendingApproval[]>([]);
+  const askDelete = (list: FinancePendingApproval[]) => {
+    setDeleting(list);
+    deleteSheetRef.current?.present();
+  };
   const total = useMemo(() => items.reduce((s, i) => s + i.amount, 0), [items]);
 
   function chooseScope(next: Scope) {
@@ -90,6 +105,9 @@ export function FinancePendingApprovalsScreen() {
                   <Text style={[theme.typography.bodySmall, { color: theme.colors.primary, fontWeight: '700' }]}>Change</Text>
                 </Pressable>
               </View>
+            ) : null}
+            {canDelete && branchIncome.length > 1 ? (
+              <SecondaryButton label={`Delete all ${branchIncome.length} branch income`} onPress={() => askDelete(branchIncome)} />
             ) : null}
             {!q.isLoading && !q.error ? (
               <Card style={styles.summary}>
@@ -147,8 +165,10 @@ export function FinancePendingApprovalsScreen() {
                 )}
                 {target ? (
                   <SecondaryButton label="Review" onPress={() => review(item)} />
+                ) : canDelete ? (
+                  <SecondaryButton label="Delete" onPress={() => askDelete([item])} />
                 ) : (
-                  <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>Raise on the Help Desk</Text>
+                  <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>Admin can delete this</Text>
                 )}
               </View>
             </Card>
@@ -167,7 +187,72 @@ export function FinancePendingApprovalsScreen() {
         }}
         onRequestClose={() => sheetRef.current?.dismiss()}
       />
+      <FormBottomSheet
+        ref={deleteSheetRef}
+        title={`Delete ${deleting.length} branch income approval${deleting.length === 1 ? '' : 's'}`}
+        onRequestClose={() => deleteSheetRef.current?.dismiss()}
+        onDismiss={() => setDeleting([])}>
+        {deleting.length > 0 ? <DeleteForm items={deleting} onClose={() => deleteSheetRef.current?.dismiss()} /> : null}
+      </FormBottomSheet>
     </Screen>
+  );
+}
+
+/**
+ * Soft-delete pending branch income approvals with a reason. They stop
+ * counting as pending (so they no longer block a month's freeze); each is
+ * stamped deleted with who and why and stays in the records.
+ */
+function DeleteForm({ items, onClose }: { items: FinancePendingApproval[]; onClose: () => void }) {
+  const theme = useAppTheme();
+  const del = useDeletePendingBranchIncome();
+  const [reason, setReason] = useState('');
+  const problem = reason.trim().length < 5 ? 'Give a reason of at least 5 characters.' : null;
+  const total = items.reduce((s, i) => s + i.amount, 0);
+
+  const save = () => {
+    if (problem || del.isPending) return;
+    del.mutate(
+      { ids: items.map((i) => i.id), reason: reason.trim() },
+      {
+        onSuccess: (r) => {
+          Alert.alert('Deleted', `${r.deleted.length} branch income approval${r.deleted.length === 1 ? '' : 's'} deleted.`);
+          onClose();
+        },
+        onError: (e) => Alert.alert('Could Not Delete', mapErrorToMessage(e)),
+      },
+    );
+  };
+
+  return (
+    <View style={{ gap: 10 }}>
+      <Text style={[theme.typography.bodySmall, { color: theme.colors.textSecondary }]}>
+        {items.map((i) => `${i.refNo} · ${i.description}`).join('\n')}
+      </Text>
+      <Text style={[theme.typography.bodySmall, { color: theme.colors.text, fontWeight: '700' }]}>Total {formatMoney2(total)}</Text>
+      <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>
+        They stop counting as pending. Each is stamped deleted with your name and reason and stays in the records; no voucher is touched.
+      </Text>
+      <TextField
+        label="Reason"
+        required
+        value={reason}
+        onChangeText={setReason}
+        multiline
+        maxLength={500}
+        editable={!del.isPending}
+        placeholder="e.g. Old approval, superseded by cash transfers"
+        error={reason !== '' && problem ? problem : undefined}
+      />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <View style={{ flex: 1 }}>
+          <SecondaryButton label="Cancel" onPress={onClose} disabled={del.isPending} />
+        </View>
+        <View style={{ flex: 1.4 }}>
+          <PrimaryButton label={`Delete ${items.length}`} onPress={save} loading={del.isPending} disabled={!!problem} />
+        </View>
+      </View>
+    </View>
   );
 }
 

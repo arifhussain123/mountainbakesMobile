@@ -64,6 +64,15 @@ export async function getPendingApprovals(range: { from?: string; to?: string } 
   return items;
 }
 
+/**
+ * Soft-delete pending branch income approvals (no screen decides them any more).
+ * Admin / Finance Admin only — the API refuses everyone else. Each is stamped
+ * deleted with who and why, never destroyed.
+ */
+export async function deletePendingBranchIncome(ids: string[], reason: string): Promise<{ deleted: string[]; skipped: string[] }> {
+  return apiClient.post<{ deleted: string[]; skipped: string[] }>('/finance/pending-approvals/branch-income/delete', { ids, reason });
+}
+
 /** `/api/finance/settings` — this is where `allowSuperAdminWrite` itself lives. */
 export async function getFinanceSettings(): Promise<FinanceSettings> {
   const { settings } = await apiClient.get<{ settings: FinanceSettings }>('/finance/settings');
