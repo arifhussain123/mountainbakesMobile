@@ -2178,9 +2178,20 @@ export interface ProductionStockRow {
   categoryId: string | null;
   categoryName: string | null;
   status: ProductionStockStatus;
+  /**
+   * MONTH-WISE (2026-12-14). The closing balance at the end of the previous
+   * month, shown in its own figure; Opening / Total Stock / Branch Demand count
+   * from the 1st. Optional only so a build ahead of the API reads it as 0.
+   */
+  previousMonthBalance?: number;
+  /** Outstanding demand raised in an earlier month (still not verified). */
+  previousMonthDemand?: number;
+  /** What THIS month booked before the day (from the 1st). */
   opening: number;
   preparedToday: number;
+  /** opening + prepared − approved demand, this month only. */
   totalStock: number;
+  /** Outstanding demand raised this month. */
   branchDemand: number;
   demandFulfilled: number;
   soldToday: number;

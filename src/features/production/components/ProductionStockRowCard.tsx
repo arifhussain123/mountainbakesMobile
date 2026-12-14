@@ -5,6 +5,8 @@ import type { ProductionStockRow } from '@/api';
 
 export interface ProductionStockRowCardProps {
   row: ProductionStockRow;
+  /** 'Nov 2026' — the month whose carry-over is shown under the figures. */
+  prevMonth?: string;
 }
 
 const STATUS_LABEL: Record<ProductionStockRow['status'], string> = {
@@ -22,8 +24,10 @@ const STATUS_VARIANT: Record<ProductionStockRow['status'], StatusVariant> = {
 };
 
 /** mountainbakesProduction.html screen 07 — one product's pool row. */
-export function ProductionStockRowCard({ row }: ProductionStockRowCardProps) {
+export function ProductionStockRowCard({ row, prevMonth }: ProductionStockRowCardProps) {
   const theme = useAppTheme();
+  const prevBalance = row.previousMonthBalance ?? 0;
+  const prevDemand = row.previousMonthDemand ?? 0;
 
   return (
     <Card style={{ marginBottom: 8 }}>
@@ -48,6 +52,10 @@ export function ProductionStockRowCard({ row }: ProductionStockRowCardProps) {
           </Text>
         </View>
         <View style={styles.statCol}>
+          <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>TOTAL</Text>
+          <Text style={[theme.typography.bodySmall, { color: theme.colors.text, fontWeight: '700' }]}>{row.totalStock}</Text>
+        </View>
+        <View style={styles.statCol}>
           <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>DEMAND</Text>
           <Text style={[theme.typography.bodySmall, { color: theme.colors.danger, fontWeight: '700' }]}>{row.branchDemand}</Text>
         </View>
@@ -58,6 +66,12 @@ export function ProductionStockRowCard({ row }: ProductionStockRowCardProps) {
           </Text>
         </View>
       </View>
+      {prevMonth && (prevBalance !== 0 || prevDemand !== 0) ? (
+        <Text style={[theme.typography.label, { color: theme.colors.textSecondary, marginTop: 6 }]}>
+          {prevMonth}: balance {prevBalance}
+          {prevDemand ? ` · pending demand ${prevDemand}` : ''}
+        </Text>
+      ) : null}
     </Card>
   );
 }

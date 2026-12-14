@@ -107,6 +107,19 @@ export function formatDisplayDate(isoDate: string): string {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * `Nov 2026` for any `YYYY-MM-DD` in December 2026 — the month whose closing
+ * balance Production Stock carries in its own figure (month-wise, 2026-12-14).
+ * Same rule as the backend's and the web's `previousMonthLabel`.
+ */
+export function previousMonthLabel(isoDate: string): string {
+  const y = Number(isoDate.slice(0, 4));
+  const m = Number(isoDate.slice(5, 7));
+  return m === 1 ? `Dec ${y - 1}` : `${SHORT_MONTHS[m - 2]} ${y}`;
+}
+
 /** `08:45 PM` */
 export function formatDisplayTime(iso: string): string {
   const d = new Date(iso);

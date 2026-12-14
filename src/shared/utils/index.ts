@@ -6,6 +6,7 @@ export {
   formatPercent,
   formatRelativeTime,
   formatSigned,
+  previousMonthLabel,
 } from './formatters';
 export type { FormatPercentOptions } from './formatters';
 export { percentChange, percentOf } from './percent';
