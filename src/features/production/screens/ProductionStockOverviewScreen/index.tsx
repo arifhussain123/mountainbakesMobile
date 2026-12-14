@@ -6,7 +6,7 @@ import { useProductionStock } from '@/api';
 import { Routes, useTabBarHeight, type ProductionStockStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
 import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, PastelTile, PrimaryButton, Screen, SearchBar, SecondaryButton } from '@/shared/ui';
-import { formatDisplayDate } from '@/shared/utils';
+import { formatDisplayDate, previousMonthLabel } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { ProductionStockRowCard } from '../../components';
 import { styles } from './styles';
@@ -25,6 +25,8 @@ export function ProductionStockOverviewScreen() {
     () =>
       rows.reduce(
         (acc, r) => ({
+          prevBalance: acc.prevBalance + (r.previousMonthBalance ?? 0),
+          prevDemand: acc.prevDemand + (r.previousMonthDemand ?? 0),
           opening: acc.opening + r.opening,
           prepared: acc.prepared + r.preparedToday,
           totalStock: acc.totalStock + r.totalStock,
@@ -34,10 +36,16 @@ export function ProductionStockOverviewScreen() {
           adjustment: acc.adjustment + r.adjustment,
           balance: acc.balance + r.balance,
         }),
-        { opening: 0, prepared: 0, totalStock: 0, branchDemand: 0, sold: 0, fromReturns: 0, adjustment: 0, balance: 0 },
+        { prevBalance: 0, prevDemand: 0, opening: 0, prepared: 0, totalStock: 0, branchDemand: 0, sold: 0, fromReturns: 0, adjustment: 0, balance: 0 },
       ),
     [rows],
   );
+
+  // Month-wise (2026-12-14): Opening, Total Stock and Branch Demand count from
+  // the 1st; what the previous month left is shown on its own, under its name.
+  // Before the first response, the business day by the server's rule:
+  // Karachi time (UTC+5) less 2 hours = UTC+3.
+  const prevMonth = previousMonthLabel(data?.date ?? new Date(Date.now() + 3 * 3_600_000).toISOString().slice(0, 10));
 
   const shortages = useMemo(() => rows.filter((r) => r.status === 'shortage' || r.status === 'out'), [rows]);
 
@@ -76,8 +84,12 @@ export function ProductionStockOverviewScreen() {
 
             {!isLoading && !error ? (
               <View style={[styles.statsGrid, { marginTop: theme.spacing.md }]}>
+                <View style={[styles.statBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
+                  <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>{prevMonth.toUpperCase()} BALANCE</Text>
+                  <Text style={[theme.typography.body, { color: theme.colors.text, marginTop: 3, fontWeight: '700' }]}>{totals.prevBalance}</Text>
+                </View>
                 <PastelTile tone={0} style={[styles.statBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
-                  <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>OPENING</Text>
+                  <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>OPENING (MONTH)</Text>
                   <Text style={[theme.typography.body, { color: theme.colors.text, marginTop: 3, fontWeight: '700' }]}>{totals.opening}</Text>
                 </PastelTile>
                 <PastelTile tone={1} style={[styles.statBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
@@ -92,6 +104,12 @@ export function ProductionStockOverviewScreen() {
                   <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>BRANCH DEMAND</Text>
                   <Text style={[theme.typography.body, { color: theme.colors.danger, marginTop: 3, fontWeight: '700' }]}>{totals.branchDemand}</Text>
                 </PastelTile>
+                <View style={[styles.statBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
+                  <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>{prevMonth.toUpperCase()} DEMAND</Text>
+                  <Text style={[theme.typography.body, { color: totals.prevDemand ? theme.colors.danger : theme.colors.text, marginTop: 3, fontWeight: '700' }]}>
+                    {totals.prevDemand}
+                  </Text>
+                </View>
                 <View style={[styles.statBox, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
                   <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>SOLD</Text>
                   <Text style={[theme.typography.body, { color: theme.colors.text, marginTop: 3, fontWeight: '700' }]}>{totals.sold}</Text>
@@ -130,7 +148,7 @@ export function ProductionStockOverviewScreen() {
                 </Text>
                 <Text style={[theme.typography.bodySmall, { color: theme.colors.danger, marginTop: 4 }]} numberOfLines={3}>
                   {shortages
-                    .map((r) => `${r.productName} — need ${r.branchDemand}, have ${r.balance}`)
+                    .map((r) => `${r.productName} — need ${r.branchDemand + (r.previousMonthDemand ?? 0)}, have ${r.balance}`)
                     .join(' · ')}
                 </Text>
               </View>
@@ -139,12 +157,18 @@ export function ProductionStockOverviewScreen() {
             <View style={{ marginTop: theme.spacing.md }}>
               <SearchBar value={search} onChangeText={setSearch} placeholder="Search products…" />
             </View>
+            {!isLoading && !error ? (
+              <Text style={[theme.typography.label, { color: theme.colors.textSecondary, marginTop: 8, marginBottom: 4 }]}>
+                Opening, Total Stock and Branch Demand count from the 1st. {prevMonth} is shown on its own; Balance is the
+                real shelf, including {prevMonth}.
+              </Text>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
           !isLoading && !error ? <EmptyState title="Nothing Here" message="No products in the production pool yet." /> : undefined
         }
-        renderItem={({ item }) => <ProductionStockRowCard row={item} />}
+        renderItem={({ item }) => <ProductionStockRowCard row={item} prevMonth={prevMonth} />}
         refreshing={isRefetching}
         onRefresh={() => void refetch()}
       />
