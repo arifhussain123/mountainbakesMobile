@@ -2685,7 +2685,8 @@ export type FinanceDashboardRecordsQuery = {
   pageSize?: number;
 };
 
-export type FinancePendingApprovalKind = 'transaction' | 'partner_expense' | 'salary' | 'advance';
+/** `branch_income` only comes back for a date-ranged request (the Pending Approvals screen with dates chosen). */
+export type FinancePendingApprovalKind = 'transaction' | 'partner_expense' | 'salary' | 'advance' | 'branch_income';
 
 /** The documents behind the dashboard's "pending approval" figure, as rows — `GET /finance/pending-approvals`. */
 export interface FinancePendingApproval {

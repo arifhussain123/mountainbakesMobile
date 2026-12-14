@@ -339,9 +339,8 @@ const openComingSoon = (title: string) => (navigation: DrawerNavigation) => {
  * actions a role can't take). Labels stay one line, so the web's "Company
  * Transaction Details" is shortened here; the screen keeps the full title.
  *
- * Approvals has no mobile inbox yet (`GET /finance/pending-approvals` is
- * wired, the screen isn't), so it opens Coming Soon while its badge still
- * shows the real pending count.
+ * Approvals opens the Pending Approvals list: every document waiting, any
+ * kind, filterable by date. Each row's Review opens the screen that decides it.
  */
 export const FINANCE_NAV_ITEMS: NavItem[] = [
   {
@@ -359,8 +358,8 @@ export const FINANCE_NAV_ITEMS: NavItem[] = [
     icon: 'inbox-check',
     group: 'overview',
     badgeSource: 'approvals',
-    navigate: openComingSoon('Approvals'),
-    activeMatch: { root: Routes.COMING_SOON },
+    navigate: goToStack(Routes.FINANCE_PENDING_APPROVALS_STACK),
+    activeMatch: { root: Routes.FINANCE_PENDING_APPROVALS_STACK },
   },
   {
     key: 'dailyLedger',
@@ -567,6 +566,9 @@ export const SUPER_ADMIN_PAGES: NavItem[] = [
   superAdminItem('specialEvents', 'Special Events', 'calendar', 'planningInsights', { stack: Routes.SUPER_ADMIN_EVENTS_STACK }, { badgeSource: 'events' }),
   superAdminItem('reports', 'Reports', 'bar-chart', 'planningInsights', { tab: Routes.SUPER_ADMIN_REPORTS_TAB }),
   superAdminItem('financeLedger', 'Finance Ledger', 'book-open', 'finance', { stack: Routes.SUPER_ADMIN_LEDGER_STACK }, { badgeSource: 'approvals', badgeTone: 'muted' }),
+  // No badge of its own: Finance Ledger above already carries the approvals count,
+  // and the Finance group row would otherwise add it twice.
+  superAdminItem('pendingApprovals', 'Pending Approvals', 'inbox-check', 'finance', { stack: Routes.FINANCE_PENDING_APPROVALS_STACK }),
   // The web's other finance pages (super_admin passes `canAccessFinance`), in
   // the Finance shell's own grouping and order — three short sections rather
   // than one of twelve, so an open Finance section still fits a 360×800 phone.
@@ -634,6 +636,7 @@ export const SUPER_ADMIN_NAV_ITEMS: NavItem[] = [
   page('reports', 'manage'),
   superAdminHub('financeHub', 'Finance', 'book-open', 'money', Routes.SUPER_ADMIN_FINANCE_HUB, [
     'financeLedger',
+    'pendingApprovals',
     'financeCashTransfers',
     'financeEntries',
     'financeClosing',

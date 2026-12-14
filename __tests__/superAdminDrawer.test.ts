@@ -38,15 +38,15 @@ describe('Super Admin shell', () => {
       Catalog: ['Products', 'Categories', 'Price List', 'Price History'],
       Branches: ['Branches', 'Branch Locations', 'Branch Stock'],
       'Planning & insights': ['Special Events', 'Reports'],
-      Finance: ['Finance Ledger', 'Cash Transfers', 'Income & Expense', 'Daily Closing'],
+      Finance: ['Finance Ledger', 'Pending Approvals', 'Cash Transfers', 'Income & Expense', 'Daily Closing'],
       'Payroll & partners': ['Payroll', 'Salary Ledger', 'Partner Transactions', 'Company Transactions'],
       'Finance setup & review': ['Ledger Heads', 'Finance Reports', 'Audit Trail', 'Finance Settings'],
       Support: ['Support Center', 'Recipients'],
       Admin: ['Users', 'Security', 'Database Backup', 'Settings'],
     });
     expect(Object.keys(bySection)).toEqual([...new Set(SUPER_ADMIN_PAGES.map((i) => GROUP_LABEL[i.group]))]);
-    expect(SUPER_ADMIN_PAGES).toHaveLength(31);
-    expect(new Set(SUPER_ADMIN_PAGES.map((i) => i.key)).size).toBe(31);
+    expect(SUPER_ADMIN_PAGES).toHaveLength(32);
+    expect(new Set(SUPER_ADMIN_PAGES.map((i) => i.key)).size).toBe(32);
   });
 
   it("uses the brief's icons", () => {
@@ -65,6 +65,7 @@ describe('Super Admin shell', () => {
       'calendar',
       'bar-chart',
       'book-open',
+      'inbox-check',
       'banknote',
       'wallet',
       'calendar-check',
@@ -101,6 +102,7 @@ describe('Super Admin shell', () => {
     Routes.FINANCE_COMPANY_TRANSACTION_DETAILS_STACK,
     Routes.FINANCE_LEDGER_HEADS_STACK,
     Routes.FINANCE_CLOSING_STACK,
+    Routes.FINANCE_PENDING_APPROVALS_STACK,
     Routes.FINANCE_REPORTS_STACK,
     Routes.FINANCE_AUDIT_TRAIL_STACK,
     Routes.FINANCE_SETTINGS_STACK,
@@ -177,6 +179,7 @@ describe('Super Admin finance pages', () => {
     // Web route → the drawer row that reaches it.
     expect({
       '/finance-ledger': navigateOf('financeLedger'),
+      '/finance-approvals': navigateOf('pendingApprovals'),
       '/finance-cash-transfers': navigateOf('financeCashTransfers'),
       '/finance-entries': navigateOf('financeEntries'),
       '/finance-closing': navigateOf('financeClosing'),
@@ -190,6 +193,7 @@ describe('Super Admin finance pages', () => {
       '/finance-settings': navigateOf('financeSettings'),
     }).toEqual({
       '/finance-ledger': [Routes.SUPER_ADMIN_LEDGER_STACK, undefined],
+      '/finance-approvals': [Routes.FINANCE_PENDING_APPROVALS_STACK, undefined],
       '/finance-cash-transfers': [Routes.FINANCE_CASH_TRANSFERS_STACK, { screen: Routes.FINANCE_CASH_TRANSFERS_LIST }],
       '/finance-entries': [Routes.SUPER_ADMIN_FINANCE_ENTRIES, undefined],
       '/finance-closing': [Routes.FINANCE_CLOSING_STACK, undefined],
@@ -328,7 +332,7 @@ describe('drawer', () => {
       Catalog: ['Products', 'Categories', 'Price List', 'Price History'],
       Branches: ['Branches', 'Branch Locations', 'Branch Stock'],
       Finance: [
-        'Finance Ledger', 'Cash Transfers', 'Income & Expense', 'Daily Closing',
+        'Finance Ledger', 'Pending Approvals', 'Cash Transfers', 'Income & Expense', 'Daily Closing',
         'Payroll', 'Salary Ledger', 'Partner Transactions', 'Company Transactions',
         'Ledger Heads', 'Finance Reports', 'Audit Trail', 'Finance Settings',
       ],
@@ -336,7 +340,7 @@ describe('drawer', () => {
     });
   });
 
-  it('still reaches every one of the 31 pages, each exactly once', () => {
+  it('still reaches every one of the 32 pages, each exactly once', () => {
     const reached = SUPER_ADMIN_NAV_ITEMS.flatMap((i) => i.children ?? [i]).map((i) => i.key);
     expect([...reached].sort()).toEqual(SUPER_ADMIN_PAGES.map((p) => p.key).sort());
   });

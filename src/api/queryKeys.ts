@@ -70,7 +70,10 @@ export const queryKeys = {
   // Under the 'financeDashboard' root so every invalidation of it refreshes these too.
   financeMonthlyDashboard: (query: unknown) => ['financeDashboard', 'monthly', query] as const,
   financeDashboardRecords: (query: unknown) => ['financeDashboard', 'records', query] as const,
-  pendingApprovals: () => ['pendingApprovals'] as const,
+  // Undated keeps the old key, so every existing invalidation still hits it; a
+  // dated list sits under the same root and is refreshed with it.
+  pendingApprovals: (from?: string, to?: string) =>
+    (from || to ? ['pendingApprovals', from ?? '', to ?? ''] : ['pendingApprovals']) as readonly string[],
   financeSettings: () => ['financeSettings'] as const,
   ledgerPage: (query: unknown) => ['ledgerPage', query] as const,
   ledgerPages: (query: unknown) => ['ledgerPages', query] as const,
