@@ -43,6 +43,15 @@ export function useFinanceDashboardRecords(query: FinanceDashboardRecordsQuery) 
   });
 }
 
+export function useDeletePendingBranchIncome() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ ids, reason }: { ids: string[]; reason: string }) => financeService.deletePendingBranchIncome(ids, reason),
+    // Every pending list (undated and dated) sits under this root.
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: queryKeys.pendingApprovals() }),
+  });
+}
+
 export function usePendingApprovals(range: { from?: string; to?: string } = {}) {
   return useQuery({
     queryKey: queryKeys.pendingApprovals(range.from, range.to),
