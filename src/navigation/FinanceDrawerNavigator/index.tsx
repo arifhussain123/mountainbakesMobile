@@ -3,6 +3,7 @@ import {
   FinanceAiExpenseCaptureScreen,
   FinanceAuditTrailScreen,
   FinanceClosingScreen,
+  FinancePendingApprovalsScreen,
   FinanceCompanyTransactionDetailsScreen,
   FinanceLedgerHeadsScreen,
   FinancePartnersScreen,
@@ -42,6 +43,7 @@ export function FinanceDrawerNavigator() {
       <Drawer.Screen name={Routes.FINANCE_COMPANY_TRANSACTION_DETAILS_STACK} component={FinanceCompanyTransactionDetailsScreen} />
       <Drawer.Screen name={Routes.FINANCE_LEDGER_HEADS_STACK} component={FinanceLedgerHeadsScreen} />
       <Drawer.Screen name={Routes.FINANCE_CLOSING_STACK} component={FinanceClosingScreen} />
+      <Drawer.Screen name={Routes.FINANCE_PENDING_APPROVALS_STACK} component={FinancePendingApprovalsScreen} />
       <Drawer.Screen name={Routes.FINANCE_REPORTS_STACK} component={FinanceReportsScreen} />
       <Drawer.Screen name={Routes.FINANCE_AUDIT_TRAIL_STACK} component={FinanceAuditTrailScreen} />
       <Drawer.Screen name={Routes.FINANCE_HELP_DESK_STACK} component={FinanceHelpDeskStackNavigator} />

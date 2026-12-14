@@ -207,6 +207,7 @@ export type FinanceDrawerParamList = {
   [Routes.FINANCE_COMPANY_TRANSACTION_DETAILS_STACK]: undefined;
   [Routes.FINANCE_LEDGER_HEADS_STACK]: undefined;
   [Routes.FINANCE_CLOSING_STACK]: undefined;
+  [Routes.FINANCE_PENDING_APPROVALS_STACK]: undefined;
   [Routes.FINANCE_REPORTS_STACK]: undefined;
   [Routes.FINANCE_AUDIT_TRAIL_STACK]: undefined;
   [Routes.FINANCE_HELP_DESK_STACK]: NavigatorScreenParams<FinanceHelpDeskStackParamList> | undefined;
@@ -283,6 +284,7 @@ export type SuperAdminDrawerParamList = {
   [Routes.FINANCE_COMPANY_TRANSACTION_DETAILS_STACK]: undefined;
   [Routes.FINANCE_LEDGER_HEADS_STACK]: undefined;
   [Routes.FINANCE_CLOSING_STACK]: undefined;
+  [Routes.FINANCE_PENDING_APPROVALS_STACK]: undefined;
   [Routes.FINANCE_REPORTS_STACK]: undefined;
   [Routes.FINANCE_AUDIT_TRAIL_STACK]: undefined;
   [Routes.FINANCE_SETTINGS_STACK]: undefined;

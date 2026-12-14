@@ -53,8 +53,14 @@ export async function getFinanceDashboardRecords(query: FinanceDashboardRecordsQ
 }
 
 /** `/api/finance/pending-approvals` — the documents behind the dashboard's "pending approval" figure. */
-export async function getPendingApprovals(): Promise<FinancePendingApproval[]> {
-  const { items } = await apiClient.get<{ items: FinancePendingApproval[] }>('/finance/pending-approvals');
+/**
+ * Every document waiting for approval. With a From–To range, only those dated
+ * in it, every kind (branch income approvals included) — the same list the
+ * web's Monthly Ledger counts before it lets a month freeze.
+ */
+export async function getPendingApprovals(range: { from?: string; to?: string } = {}): Promise<FinancePendingApproval[]> {
+  const qs = [range.from ? `from=${range.from}` : '', range.to ? `to=${range.to}` : ''].filter(Boolean).join('&');
+  const { items } = await apiClient.get<{ items: FinancePendingApproval[] }>(`/finance/pending-approvals${qs ? `?${qs}` : ''}`);
   return items;
 }
 

@@ -89,6 +89,7 @@ export const PENDING_APPROVAL_LABELS: Record<FinancePendingApprovalKind, string>
   partner_expense: 'Partner Expense',
   salary: 'Salary',
   advance: 'Employee Advance',
+  branch_income: 'Branch Income Approval',
 };
 
 /** `shortBranch` on the web — "Mountain Bakes Committee Chowk" → "Committee Chowk". */

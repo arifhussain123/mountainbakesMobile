@@ -169,6 +169,7 @@ export const Routes = {
   FINANCE_COMPANY_TRANSACTION_DETAILS_STACK: 'FinanceCompanyTransactionDetailsStack',
   FINANCE_LEDGER_HEADS_STACK: 'FinanceLedgerHeadsStack',
   FINANCE_CLOSING_STACK: 'FinanceClosingStack',
+  FINANCE_PENDING_APPROVALS_STACK: 'FinancePendingApprovalsStack',
   FINANCE_HELP_DESK_LIST: 'FinanceHelpDeskList',
   FINANCE_TICKET_DETAIL: 'FinanceTicketDetail',
 

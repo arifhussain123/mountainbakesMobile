@@ -161,7 +161,7 @@ export function AdminDailyLedgerScreen() {
               onReject={(transfer) => decision.open({ kind: 'reject', transfer })}
               onOpenCashTransfers={() => openLedgerLink(OPEN_CASH_TRANSFERS_TARGET)}
             />
-            <PendingApprovalsPanel onReview={(kind) => openLedgerLink(PENDING_REVIEW_TARGET[kind])} />
+            <PendingApprovalsPanel onReview={(kind) => { const t = PENDING_REVIEW_TARGET[kind]; if (t) openLedgerLink(t); }} />
             <LedgerSummaryTiles date={filters.range.to} branchId={query.branchId} />
             <LedgerFilters
               value={filters}

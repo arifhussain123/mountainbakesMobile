@@ -43,10 +43,10 @@ export function useFinanceDashboardRecords(query: FinanceDashboardRecordsQuery) 
   });
 }
 
-export function usePendingApprovals() {
+export function usePendingApprovals(range: { from?: string; to?: string } = {}) {
   return useQuery({
-    queryKey: queryKeys.pendingApprovals(),
-    queryFn: () => financeService.getPendingApprovals(),
+    queryKey: queryKeys.pendingApprovals(range.from, range.to),
+    queryFn: () => financeService.getPendingApprovals(range),
   });
 }
 

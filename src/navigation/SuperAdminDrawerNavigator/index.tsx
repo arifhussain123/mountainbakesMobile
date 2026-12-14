@@ -13,6 +13,7 @@ import {
 import {
   FinanceAuditTrailScreen,
   FinanceClosingScreen,
+  FinancePendingApprovalsScreen,
   FinanceCompanyTransactionDetailsScreen,
   FinanceIncomeExpenseListScreen,
   FinanceLedgerHeadsScreen,
@@ -72,6 +73,7 @@ export function SuperAdminDrawerNavigator() {
       <Drawer.Screen name={Routes.FINANCE_CASH_TRANSFERS_STACK} component={FinanceCashTransfersStackNavigator} />
       <Drawer.Screen name={Routes.SUPER_ADMIN_FINANCE_ENTRIES} component={FinanceIncomeExpenseListScreen} />
       <Drawer.Screen name={Routes.FINANCE_CLOSING_STACK} component={FinanceClosingScreen} />
+      <Drawer.Screen name={Routes.FINANCE_PENDING_APPROVALS_STACK} component={FinancePendingApprovalsScreen} />
       <Drawer.Screen name={Routes.SUPER_ADMIN_FINANCE_PAYROLL_STACK} component={FinancePayrollStackNavigator} />
       <Drawer.Screen name={Routes.FINANCE_PARTNERS_STACK} component={FinancePartnersScreen} />
       <Drawer.Screen name={Routes.FINANCE_COMPANY_TRANSACTION_DETAILS_STACK} component={FinanceCompanyTransactionDetailsScreen} />

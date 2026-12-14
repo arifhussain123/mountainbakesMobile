@@ -66,9 +66,10 @@ export const OPEN_CASH_TRANSFERS_TARGET: LedgerLinkTarget = {
  * of the same subject: `/finance-entries`, `/finance-partner-transactions`,
  * `/finance-payroll` (salaries and advances alike).
  */
-export const PENDING_REVIEW_TARGET: Record<FinancePendingApprovalKind, LedgerLinkTarget> = {
+export const PENDING_REVIEW_TARGET: Partial<Record<FinancePendingApprovalKind, LedgerLinkTarget>> = {
   transaction: { stack: Routes.SUPER_ADMIN_FINANCE_ENTRIES },
   partner_expense: { stack: Routes.FINANCE_PARTNERS_STACK },
   salary: { stack: Routes.SUPER_ADMIN_FINANCE_PAYROLL_STACK, screen: Routes.FINANCE_PAYROLL_LIST },
   advance: { stack: Routes.SUPER_ADMIN_FINANCE_PAYROLL_STACK, screen: Routes.FINANCE_PAYROLL_LIST },
+  // branch_income: no screen decides these any more — raise it on the Help Desk.
 };
