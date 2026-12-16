@@ -43,12 +43,13 @@ describe('Super Admin group pages', () => {
   });
   afterEach(() => queryClient.clear());
 
-  it("lists Finance's twelve pages under the web's three finance sections", () => {
+  it("lists Finance's thirteen pages under the web's three finance sections", () => {
     const r = render('financeHub');
     const texts = textsOf(r);
-    expect(texts).toEqual(expect.arrayContaining(['Finance', '12 pages', 'FINANCE', 'PAYROLL & PARTNERS', 'FINANCE SETUP & REVIEW']));
-    expect(texts.filter((t) => ['Finance Ledger', 'Payroll', 'Salary Ledger', 'Audit Trail', 'Finance Settings'].includes(t))).toEqual([
+    expect(texts).toEqual(expect.arrayContaining(['Finance', '13 pages', 'FINANCE', 'PAYROLL & PARTNERS', 'FINANCE SETUP & REVIEW']));
+    expect(texts.filter((t) => ['Finance Ledger', 'Pending Approvals', 'Payroll', 'Salary Ledger', 'Audit Trail', 'Finance Settings'].includes(t))).toEqual([
       'Finance Ledger',
+      'Pending Approvals',
       'Payroll',
       'Salary Ledger',
       'Audit Trail',
