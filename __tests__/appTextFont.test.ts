@@ -1,7 +1,7 @@
 import { transformSync } from '@babel/core';
 import { FONT, resolveFace } from '@/shared/ui/AppText';
 
-describe('resolveFace (Outfit weight → bundled face)', () => {
+describe('resolveFace (Urbanist weight → bundled face)', () => {
   it('maps each fontWeight to its own face', () => {
     expect(resolveFace({ fontWeight: '400' }, null)).toBe(FONT.regular);
     expect(resolveFace({ fontWeight: '500' }, null)).toBe(FONT.medium);

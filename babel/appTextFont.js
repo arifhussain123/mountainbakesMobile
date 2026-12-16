@@ -1,7 +1,7 @@
 /**
  * Babel plugin: inside src/, `import { Text, TextInput } from 'react-native'`
  * becomes an import from src/shared/ui/AppText — wrappers that apply the app
- * font (Outfit) at the right weight. See src/shared/ui/AppText/AppText.tsx
+ * font (Urbanist) at the right weight. See src/shared/ui/AppText/AppText.tsx
  * for why this is done at build time instead of editing ~400 files.
  *
  * Only files under <project>/src are touched (never node_modules), and never

@@ -78,49 +78,42 @@ const lightBase: BaseTokens = {
 };
 
 /**
- * Midnight Violet (2026-12-16) — the dark theme, and the app's default look.
- * Same palette as the web ERP's dark theme (frontend/src/app/globals.css
- * `.dark`, from the Figma ERP file 5cjCYJZul139DiQeFqXtgN): indigo canvas,
- * navy-violet cards with a violet hairline, lavender-white text, violet
- * primary (#8255F6). Replaced the 2026-11 midnight-navy dark (#0E0F1F / #1A1B33).
+ * 2026 redesign, dark — the same lavender-3D screens on a midnight canvas
+ * (`design UIandUX/redesign-2026/common.py` DARK_CSS; build the mockups with
+ * `MB_THEME=dark python3 branch.py branch.html`). Deep-violet cards, light
+ * lavender-white text, brighter status colours; the violet hero, saffron
+ * buttons and 3D shapes are shared with light (see `design.ts`). Mirrors the
+ * web's phone-width `:root.dark` block in frontend/src/app/globals.css.
  */
 const darkBase: BaseTokens = {
-  background: '#0D0B26',
-  surface: '#17143D',
-  cardFill: '#17143D',
-  cardBorder: '#2B2660',
-  text: '#F1EEFF',
-  textSecondary: '#A49FCB',
-  textMuted: '#A49FCB',
-  textFaint: '#857FB5',
-  textLabel: '#6C669C',
-  border: '#2B2660',
+  background: '#0E0F1F',
+  surface: '#1A1B33',
+  cardFill: '#1A1B33',
+  cardBorder: '#2A2B4D',
+  text: '#F3F2FF',
+  textSecondary: '#B7B9D6',
+  textMuted: '#B7B9D6',
+  textFaint: '#8A8EB3',
+  textLabel: '#6E7299',
+  border: '#2D2F52',
   success: '#3DD68C',
   warning: '#F5B544',
-  danger: '#FF6B7A',
-  secondary: '#A78BFA',
+  danger: '#FF6B70',
+  secondary: '#8E7CFF',
   info: '#7AA5FF',
   infoAlt: '#608CFF',
-  violet: '#C4B5FD',
+  violet: '#B3A6FF',
   orange: '#FF8A5C',
   lavender: '#C9BFF0',
-  overlay: 'rgba(5, 3, 26, 0.66)',
+  overlay: 'rgba(0, 0, 0, 0.62)',
 };
-
-/**
- * The default accent in dark mode: Midnight Violet's violet, not saffron
- * (the web does the same with `.dark[data-accent='orange']`). An accent the
- * user picked themselves keeps its own colour in both modes.
- */
-// #8255F6, not the web's #8457F7: the same violet to the eye, but white on it clears 4.5:1 (4.59).
-export const DARK_DEFAULT_ACCENT = { hex: '#8255F6', pressedHex: '#6D3FE6', onAccentText: '#FFFFFF' } as const;
 
 export type ThemeMode = 'light' | 'dark';
 
-/** Merges the mode's fixed base palette with the chosen accent's primary/primaryPressed/primaryText (the default accent is violet in dark — see `DARK_DEFAULT_ACCENT`). The one function every theme in this app is built from. */
+/** Merges the mode's fixed base palette with the chosen accent's primary/primaryPressed/primaryText. The one function every theme in this app is built from. */
 export function buildColors(mode: ThemeMode, accent: AccentId): ThemeColors {
   const base = mode === 'dark' ? darkBase : lightBase;
-  const a = mode === 'dark' && accent === 'orange' ? DARK_DEFAULT_ACCENT : ACCENTS[accent];
+  const a = ACCENTS[accent];
   return { ...base, primary: a.hex, primaryPressed: a.pressedHex, primaryText: a.onAccentText };
 }
 

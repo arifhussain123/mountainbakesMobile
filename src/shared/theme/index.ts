@@ -1,4 +1,4 @@
-export { lightColors, darkColors, buildColors, DARK_DEFAULT_ACCENT, ON_DARK_CHIP } from './colors';
+export { lightColors, darkColors, buildColors, ON_DARK_CHIP } from './colors';
 export type { ThemeColors, ThemeMode } from './colors';
 export { ACCENTS, ACCENT_LIST, DEFAULT_ACCENT, isAccentId } from './accents';
 export type { AccentId, AccentDef } from './accents';
@@ -18,8 +18,6 @@ export {
   PASTEL_TILES,
   PASTEL_TILES_DARK,
   PRIMARY_GRADIENT,
-  PRIMARY_GRADIENT_DARK,
-  primaryGradient,
   SOFT_SHADOW,
   SPHERES,
   VIOLET_CHIP_GRADIENT,
