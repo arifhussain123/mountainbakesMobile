@@ -1,6 +1,6 @@
 import { ScrollView, Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, VIOLET_CHIP_GRADIENT, midnightFill, useAppTheme } from '@/shared/theme';
+import { primaryGradient, VIOLET_CHIP_GRADIENT, midnightFill, useAppTheme } from '@/shared/theme';
 
 export interface FilterChipOption<T extends string = string> {
   value: T;
@@ -63,13 +63,13 @@ export function FilterChipRow<T extends string = string>({ options, value, onCha
   );
 }
 
-/** The chip's count: an orange gradient bubble on the selected chip, a lavender one otherwise. */
+/** The chip's count: the primary-gradient bubble (saffron light, violet dark) on the selected chip, a lavender one otherwise. */
 function CountBubble({ count, active }: { count: number; active: boolean }) {
   const theme = useAppTheme();
   const text = <Text style={[styles.n, { color: active ? '#FFFFFF' : theme.colors.textSecondary }]}>{count}</Text>;
   if (active) {
     return (
-      <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.bubble}>
+      <LinearGradient colors={[...primaryGradient(theme.isDark)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.bubble}>
         {text}
       </LinearGradient>
     );

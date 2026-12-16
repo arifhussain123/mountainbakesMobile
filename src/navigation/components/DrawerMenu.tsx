@@ -69,7 +69,7 @@ export function DrawerMenu({ roleLabel, contextLine, rows, closeDrawer, onPressP
   const available = measuredListHeight > 0 ? measuredListHeight : computeAvailableListHeight(windowHeight, insets.top, insets.bottom);
   const metrics = computeDrawerRowMetrics(available, rows.length, sectionCount);
 
-  // 2026 redesign: a white drawer panel in light mode; dark keeps the charcoal background.
+  // 2026 redesign: a white drawer panel in light mode; Midnight Violet's deep violet panel in dark.
   const panel = theme.isDark ? DARK_SURFACES.drawer : theme.colors.surface;
 
   const handleSignOut = () => {

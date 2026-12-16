@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
+import { primaryGradient, useAppTheme } from '@/shared/theme';
 
 export interface AccentFillProps {
   borderRadius: number;
 }
 
 /**
- * The 2026 redesign's saffron gradient (#FF8A3D → #F2542D), laid behind a
- * primary button's content, in light and dark. Only for the default orange
- * accent — any other accent keeps the parent's flat `theme.colors.primary`
+ * The default accent's gradient, laid behind a primary button's content:
+ * saffron (#FF8A3D → #F2542D) in light, Midnight Violet in dark. Only for the
+ * default accent — any other accent keeps the parent's flat `theme.colors.primary`
  * fill, so this renders nothing.
  */
 export function AccentFill({ borderRadius }: AccentFillProps) {
@@ -18,7 +18,7 @@ export function AccentFill({ borderRadius }: AccentFillProps) {
   return (
     <LinearGradient
       pointerEvents="none"
-      colors={[...PRIMARY_GRADIENT]}
+      colors={[...primaryGradient(theme.isDark)]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={[StyleSheet.absoluteFill, { borderRadius }]}
@@ -26,7 +26,7 @@ export function AccentFill({ borderRadius }: AccentFillProps) {
   );
 }
 
-/** The soft saffron glow under a primary button. */
+/** The soft glow under a primary button. Call sites set `shadowColor: theme.colors.primary` after it, so it follows the accent and mode. */
 export const ACCENT_GLOW = {
   shadowColor: '#F2542D',
   shadowOffset: { width: 0, height: 10 },

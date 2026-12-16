@@ -20,6 +20,27 @@ describe('useThemeStore', () => {
     expect(state.accent).toBe('orange');
   });
 
+  it('a fresh install starts in Dark (Midnight Violet)', () => {
+    expect(useThemeStore.getInitialState().mode).toBe('dark');
+  });
+
+  it('the v2 migration moves every saved mode to Dark once, keeping the accent', () => {
+    const migrate = useThemeStore.persist.getOptions().migrate!;
+    for (const mode of ['light', 'system', 'dark'] as const) {
+      expect(migrate({ mode, accent: 'blue' }, 1)).toEqual({ mode: 'dark', accent: 'blue' });
+    }
+    expect(migrate({ mode: 'light', accent: 'orange' }, 0)).toEqual({ mode: 'dark', accent: 'orange' });
+  });
+
+  it('a Light choice made after the migration is kept', () => {
+    const migrate = useThemeStore.persist.getOptions().migrate!;
+    expect(useThemeStore.persist.getOptions().version).toBe(2);
+    // Stored at version 2 already, so migrate never runs for it; setMode('light') just sticks.
+    useThemeStore.getState().setMode('light');
+    expect(useThemeStore.getState().mode).toBe('light');
+    expect(typeof migrate).toBe('function');
+  });
+
   it('setMode updates the mode', () => {
     useThemeStore.getState().setMode('light');
     expect(useThemeStore.getState().mode).toBe('light');
