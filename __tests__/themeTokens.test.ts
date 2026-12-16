@@ -1,15 +1,16 @@
 /**
  * @format
  */
-import { buildColors, darkColors, lightColors } from '@/shared/theme/colors';
+import { buildColors, DARK_DEFAULT_ACCENT, darkColors, lightColors } from '@/shared/theme/colors';
 import { ACCENT_LIST, ACCENTS, type AccentId } from '@/shared/theme/accents';
 
 const ACCENT_IDS: AccentId[] = ['orange', 'blue', 'green', 'purple', 'rose'];
 
 describe('buildColors', () => {
   it.each(ACCENT_IDS)('sets primary/primaryPressed/primaryText from the %s accent definition, in both modes', (id) => {
-    const def = ACCENTS[id];
     for (const mode of ['light', 'dark'] as const) {
+      // The default accent is Midnight Violet's violet in dark mode; every other case is the accent's own.
+      const def = mode === 'dark' && id === 'orange' ? DARK_DEFAULT_ACCENT : ACCENTS[id];
       const colors = buildColors(mode, id);
       expect(colors.primary).toBe(def.hex);
       expect(colors.primaryPressed).toBe(def.pressedHex);
@@ -55,11 +56,18 @@ describe('buildColors', () => {
     expect(light.surface).not.toBe(dark.surface);
   });
 
-  it('dark mode is the 2026 redesign\'s midnight theme (same tokens as the web\'s phone-width dark view)', () => {
+  it('dark mode is Midnight Violet (same tokens as the web ERP\'s dark theme)', () => {
     const dark = buildColors('dark', 'orange');
-    expect(dark.background).toBe('#0E0F1F');
-    expect(dark.surface).toBe('#1A1B33');
-    expect(dark.text).toBe('#F3F2FF');
+    expect(dark.background).toBe('#0D0B26');
+    expect(dark.surface).toBe('#17143D');
+    expect(dark.cardBorder).toBe('#2B2660');
+    expect(dark.text).toBe('#F1EEFF');
+    expect(dark.primary).toBe('#8255F6');
+  });
+
+  it('a picked accent keeps its own colour in dark mode (only the default turns violet)', () => {
+    expect(buildColors('dark', 'blue').primary).toBe(ACCENTS.blue.hex);
+    expect(buildColors('light', 'orange').primary).toBe(ACCENTS.orange.hex);
   });
 
   it('light mode is the 2026 redesign\'s lavender theme (same tokens as the web\'s phone view)', () => {
@@ -103,5 +111,6 @@ describe('ACCENT_LIST', () => {
     for (const def of ACCENT_LIST) {
       expect(contrast(def.hex, def.onAccentText)).toBeGreaterThanOrEqual(def.id === 'orange' ? 3 : 4.5);
     }
+    expect(contrast(DARK_DEFAULT_ACCENT.hex, DARK_DEFAULT_ACCENT.onAccentText)).toBeGreaterThanOrEqual(4.5);
   });
 });
