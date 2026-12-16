@@ -105,11 +105,6 @@ jest.mock('react-native-reanimated', () => {
     return toValue;
   }
 
-  // A sequence settles on its last step (ThemeProvider's light/dark crossfade).
-  function withSequence(...steps) {
-    return steps[steps.length - 1];
-  }
-
   function interpolate(value, input, output) {
     for (let i = 0; i < input.length - 1; i += 1) {
       if (value <= input[i + 1]) {
@@ -148,7 +143,6 @@ jest.mock('react-native-reanimated', () => {
     withTiming,
     withRepeat,
     withSpring,
-    withSequence,
     interpolate,
     interpolateColor,
     Extrapolation: { CLAMP: 'clamp' },

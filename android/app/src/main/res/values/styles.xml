@@ -2,9 +2,8 @@
      <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
           <!-- Customize your theme here. -->
           <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
-          <!-- Midnight Violet (2026-12-16): the window/splash background is the
-               default dark theme's #0D0B26 (light is still selectable in-app). Before
-               that, the lavender light theme's #F5F3FE. Originally:
+          <!-- 2026 redesign: the window/splash background is the lavender light
+               theme's #F5F3FE (dark mode is still selectable in-app). Originally:
                the app was fixed to one dark theme. Without this, DayNight falls back to
                a white window background on a light-mode system, which shows
                through as a white band wherever an RN view doesn't fully cover
@@ -20,7 +19,7 @@
                fixed dark theme. `android:navigationBarColor` below is just the
                pre-edge-to-edge fallback. -->
           <item name="android:navigationBarColor">@color/bootsplash_background</item>
-          <item name="android:windowLightNavigationBar">false</item>
+          <item name="android:windowLightNavigationBar">true</item>
           <item name="android:enforceNavigationBarContrast">false</item>
      </style>
 

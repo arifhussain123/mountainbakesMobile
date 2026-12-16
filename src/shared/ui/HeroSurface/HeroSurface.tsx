@@ -1,8 +1,7 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useAppTheme } from '@/shared/theme';
-import { HERO_CHIP, HERO_GRADIENT, HERO_GRADIENT_DARK } from '@/shared/theme/design';
-import { GlowBloom } from '../GlowBloom';
+import { HERO_CHIP, HERO_GRADIENT } from '@/shared/theme/design';
 import { Sphere3D } from '../Sphere3D';
 
 export interface HeroSurfaceProps extends ViewProps {
@@ -15,10 +14,7 @@ export interface HeroSurfaceProps extends ViewProps {
  * sphere peeking out of the top-right corner and a small lilac ball at the
  * bottom-right. Text on it is white (`HERO_CHIP` for nested tiles).
  *
- * Dark mode (Midnight Violet) is the brighter "featured" violet from the
- * Figma file and the web's `mb-hero`: the spheres give way to a white bloom
- * top-right, a pink one bottom-left and a gradient edge (`GlowBloom`), with a
- * violet glow under the card.
+ * The same in light and dark (only the drop shadow deepens in dark).
  */
 export function HeroSurface({ plain, style, children, ...rest }: HeroSurfaceProps) {
   const theme = useAppTheme();
@@ -28,13 +24,11 @@ export function HeroSurface({ plain, style, children, ...rest }: HeroSurfaceProp
   return (
     <View style={[styles.shadow, theme.isDark && styles.shadowDark, { borderRadius: radius }, outer]} {...rest}>
       <LinearGradient
-        colors={[...(theme.isDark ? HERO_GRADIENT_DARK : HERO_GRADIENT)]}
+        colors={[...HERO_GRADIENT]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.clip, { borderRadius: radius, padding: theme.spacing.lg }, inner]}>
-        {theme.isDark ? (
-          <GlowBloom variant="hero" radius={radius} />
-        ) : plain ? null : (
+        {plain ? null : (
           <>
             <Sphere3D size={118} tone="saffron" style={{ right: -38, top: -44 }} />
             <Sphere3D size={40} tone="lilac" style={{ right: -10, bottom: -12 }} />
@@ -81,6 +75,6 @@ const styles = StyleSheet.create({
     shadowRadius: 22,
     elevation: 8,
   },
-  shadowDark: { shadowColor: '#6D3FF0', shadowOpacity: 0.55, shadowRadius: 24 },
+  shadowDark: { shadowColor: '#000000', shadowOpacity: 0.45 },
   clip: { overflow: 'hidden' },
 });

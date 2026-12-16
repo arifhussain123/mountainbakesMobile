@@ -59,7 +59,7 @@ export function PillButton({ label, onPress, showArrow, loading, disabled, testI
         style={[
           styles.base,
           { backgroundColor: theme.colors.primary, borderRadius: theme.radii.pill, opacity: isDisabled ? 0.5 : 1 },
-          isDisabled ? null : [ACCENT_GLOW, { shadowColor: theme.colors.primary }],
+          isDisabled ? null : ACCENT_GLOW,
           height !== undefined ? { height } : null,
         ]}>
         <AccentFill borderRadius={999} />

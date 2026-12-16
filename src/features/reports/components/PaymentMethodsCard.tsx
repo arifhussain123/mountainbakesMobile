@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { primaryGradient, useAppTheme } from '@/shared/theme';
+import { PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
 import { Card } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import type { SalesAnalyticsPaymentMethod } from '@/api';
@@ -57,7 +57,7 @@ export function PaymentMethodsCard({ methods, onPressMethod }: PaymentMethodsCar
                 <View style={[styles.track, { backgroundColor: track }]}>
                   {pct > 0 ? (
                     gradient ? (
-                      <LinearGradient colors={[...primaryGradient(theme.isDark)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.fill, { width: `${pct}%` }]} />
+                      <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.fill, { width: `${pct}%` }]} />
                     ) : (
                       <View style={[styles.fill, { width: `${pct}%`, backgroundColor: color }]} />
                     )
