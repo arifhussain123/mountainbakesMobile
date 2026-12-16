@@ -27,7 +27,6 @@ export function Fab({ label, onPress, bottom, icon = 'plus', accessibilityLabel 
         styles.fab,
         { bottom, backgroundColor: theme.colors.primary, opacity: pressed ? 0.88 : 1 },
         ACCENT_GLOW,
-        { shadowColor: theme.colors.primary },
       ]}>
       <AccentFill borderRadius={20} />
       <Icon name={icon} size={20} color={theme.colors.primaryText} />

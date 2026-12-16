@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 
 /**
  * The 2026 redesign's type scale (mockup `common.py` "v4 type" block). Sizes
- * and weights only — colours come from the theme at the call site. Outfit
+ * and weights only — colours come from the theme at the call site. Urbanist
  * is applied app-wide, so no fontFamily here.
  */
 export const designType = StyleSheet.create({

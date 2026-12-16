@@ -10,25 +10,8 @@
 /** Primary buttons, the active tab bubble, FABs: saffron, top-left → bottom-right. */
 export const PRIMARY_GRADIENT = ['#FF8A3D', '#F2542D'] as const;
 
-/** Midnight Violet's primary gradient (dark mode's default accent, #8255F6): top-left → bottom-right. */
-export const PRIMARY_GRADIENT_DARK = ['#A07EFF', '#7446EE'] as const;
-
-/** The primary gradient for a mode: saffron (light), violet (dark). */
-export function primaryGradient(isDark: boolean): readonly [string, string] {
-  return isDark ? PRIMARY_GRADIENT_DARK : PRIMARY_GRADIENT;
-}
-
 /** Hero/total cards (Sales today, Cash in hand…): violet, 145°. White text on it. */
 export const HERO_GRADIENT = ['#A594FF', '#7F6BF2', '#5B48D8'] as const;
-
-/**
- * Midnight Violet's glowing cards (dark mode only; Figma Theme/Card Featured and
- * Theme/Card Glow, the Dribbble reference's highlighted cards). The bright hero,
- * and the navy-to-violet stat tile that replaces the deep pastels in dark mode.
- * Blooms and edges: `GlowBloom`.
- */
-export const HERO_GRADIENT_DARK = ['#8B63FF', '#6A43EE', '#4B2BC4'] as const;
-export const TILE_GLOW_DARK = ['#2A2170', '#1D1856', '#16123F'] as const;
 
 /** Frosted chips nested inside a hero card (white-on-violet). */
 export const HERO_CHIP = {
@@ -52,7 +35,7 @@ export const PASTEL_TILES_DARK = [
   { from: '#164A33', to: '#0F3324' }, // mint
   { from: '#124650', to: '#0C3139' }, // aqua
   { from: '#5A3F12', to: '#3E2B0B' }, // amber
-  { from: '#3B2C86', to: '#291F66' }, // lilac
+  { from: '#3A3175', to: '#28215A' }, // lilac
   { from: '#5A2453', to: '#3E173A' }, // pink
 ] as const;
 
@@ -89,10 +72,10 @@ export type SphereTone = keyof typeof SPHERES;
 export const NAV_INK = '#7A685C';
 
 /** Inactive bottom-tab icons/labels in dark mode. */
-export const NAV_INK_DARK = '#8F89C0';
+export const NAV_INK_DARK = '#8A8EB3';
 
 /** The selected filter chip in dark mode: a violet pill (light uses midnight navy). */
-export const VIOLET_CHIP_GRADIENT = ['#9672FF', '#6A3FE6'] as const;
+export const VIOLET_CHIP_GRADIENT = ['#8E7CFF', '#5B48D8'] as const;
 
 /** Violet-tinted soft shadow for light-mode cards. */
 export const SOFT_SHADOW = {

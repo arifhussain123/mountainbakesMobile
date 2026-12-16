@@ -39,11 +39,7 @@ function renderAt(gridWidth: number) {
       </ThemeProvider>,
     );
   });
-  // The card's own measuring frame (not the dark-mode glow layer, which measures
-  // itself too but ignores touches and draws behind the content).
-  const frame = tree.root.find(
-    (node) => typeof node.props.onLayout === 'function' && node.props.pointerEvents !== 'none',
-  );
+  const frame = tree.root.find((node) => typeof node.props.onLayout === 'function');
   ReactTestRenderer.act(() => {
     frame.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: gridWidth, height: 60 } } });
   });
