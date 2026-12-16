@@ -21,6 +21,15 @@ export function primaryGradient(isDark: boolean): readonly [string, string] {
 /** Hero/total cards (Sales today, Cash in hand…): violet, 145°. White text on it. */
 export const HERO_GRADIENT = ['#A594FF', '#7F6BF2', '#5B48D8'] as const;
 
+/**
+ * Midnight Violet's glowing cards (dark mode only; Figma Theme/Card Featured and
+ * Theme/Card Glow, the Dribbble reference's highlighted cards). The bright hero,
+ * and the navy-to-violet stat tile that replaces the deep pastels in dark mode.
+ * Blooms and edges: `GlowBloom`.
+ */
+export const HERO_GRADIENT_DARK = ['#8B63FF', '#6A43EE', '#4B2BC4'] as const;
+export const TILE_GLOW_DARK = ['#2A2170', '#1D1856', '#16123F'] as const;
+
 /** Frosted chips nested inside a hero card (white-on-violet). */
 export const HERO_CHIP = {
   fill: 'rgba(255, 255, 255, 0.16)',

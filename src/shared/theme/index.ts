@@ -13,6 +13,7 @@ export { cardShadow } from './shadows';
 export {
   HERO_CHIP,
   HERO_GRADIENT,
+  HERO_GRADIENT_DARK,
   NAV_INK,
   NAV_INK_DARK,
   PASTEL_TILES,
@@ -22,6 +23,7 @@ export {
   primaryGradient,
   SOFT_SHADOW,
   SPHERES,
+  TILE_GLOW_DARK,
   VIOLET_CHIP_GRADIENT,
   pastelTiles,
   tileInk,
