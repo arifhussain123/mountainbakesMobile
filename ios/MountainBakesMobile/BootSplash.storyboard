@@ -40,7 +40,7 @@
     <resources>
         <image name="BootSplashLogo-7f5c71" width="200" height="200"/>
         <namedColor name="BootSplashBackground-7f5c71">
-            <color red="0.050980392156862744" green="0.043137254901960784" blue="0.14901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9607843137254902" green="0.9529411764705882" blue="0.996078431372549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

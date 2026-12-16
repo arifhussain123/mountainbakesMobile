@@ -28,9 +28,9 @@ export interface DrawerItemProps {
   showDividerBelow: boolean;
 }
 
-/** Active-row ink: violet on the lavender pill (light), white on the violet pill (dark, Midnight Violet). */
+/** Active-row ink: violet on the lavender pill (light), soft lilac on the deep-violet pill (dark). */
 const ACTIVE_INK = '#5B48D8';
-const ACTIVE_INK_DARK = '#FFFFFF';
+const ACTIVE_INK_DARK = DARK_SURFACES.brandInk;
 
 /**
  * One drawer row: icon, label, optional badge.

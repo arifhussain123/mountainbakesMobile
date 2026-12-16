@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { DARK_SURFACES, designType, HERO_CHIP, primaryGradient, useAppTheme } from '@/shared/theme';
+import { DARK_SURFACES, designType, HERO_CHIP, PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
 import { Card, HeroSurface } from '@/shared/ui';
 import { formatCount, formatCurrency, formatDisplayDate } from '@/shared/utils';
 import type { SalesAnalyticsDailyPoint } from '@/api';
@@ -97,7 +97,7 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales', hero = fa
                 point.sales === highestSales ? ', highest' : ''
               }`}>
               {active && gradientBar ? (
-                <LinearGradient colors={[...primaryGradient(theme.isDark)]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, styles.barGlow, { height: heightPct, shadowColor: primaryGradient(theme.isDark)[1] }]} />
+                <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, styles.barGlow, { height: heightPct }]} />
               ) : (
                 <View style={[styles.bar, { height: heightPct, backgroundColor: active ? theme.colors.primary : idleBar }]} />
               )}

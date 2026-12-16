@@ -1,7 +1,7 @@
 module.exports = {
   presets: ['module:@react-native/babel-preset'],
   plugins: [
-    // App font (Outfit): routes src/'s `Text`/`TextInput` imports from
+    // App font (Urbanist): routes src/'s `Text`/`TextInput` imports from
     // 'react-native' to @/shared/ui/AppText. Before module-resolver so the
     // '@/...' path it adds gets resolved too.
     './babel/appTextFont',
