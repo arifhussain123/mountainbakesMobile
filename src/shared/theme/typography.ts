@@ -4,7 +4,7 @@
  * hardcoding a family/size/weight).
  */
 export const typography = {
-  // 2026 redesign (Urbanist): SemiBold display with tight tracking, lighter overall.
+  // 2026 redesign (Outfit since 2026-12-16, was Urbanist): SemiBold display with tight tracking, lighter overall.
   screenTitle: { fontSize: 26, fontWeight: '600' as const, lineHeight: 32 },
   sectionTitle: { fontSize: 18, fontWeight: '600' as const, lineHeight: 24 },
   cardTitle: { fontSize: 16, fontWeight: '600' as const, lineHeight: 22 },

@@ -14,8 +14,8 @@ export const TINT_FILL = '#EFEBFF';
 export const MIDNIGHT_FILL = '#1E1B4B';
 
 /** Dark mode's tinted inset panel and its selected-chip violet. */
-export const TINT_FILL_DARK = '#24254A';
-export const VIOLET_FILL = '#5B48D8';
+export const TINT_FILL_DARK = '#221C5C';
+export const VIOLET_FILL = '#7048E8';
 
 /**
  * The mockup's `card tint` / `background:T['tint']` lavender inset panel in
@@ -37,41 +37,43 @@ export const FLAT_CARD: ViewStyle = { shadowOpacity: 0, elevation: 0 };
 export const SOFT_LIFT: ViewStyle = { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 };
 
 /**
- * Dark mode's extra surface tiers — straight from the mockups' DARK_CSS
+ * Dark mode's extra surface tiers, retoned to Midnight Violet on 2026-12-16
+ * (the web ERP's dark palette; the active drawer row is now the violet pill
+ * with glow, like the web sidebar). Originally from the mockups' DARK_CSS
  * (`design UIandUX/redesign-2026/common.py`, build: `MB_THEME=dark python3
  * branch.py branch.html`). Light mode doesn't need these: its inputs, sheets
  * and bars are plain white/lavender `ThemeColors` values.
  */
 export const DARK_SURFACES = {
   /** `.input`, `.search`, `.stepper`, `.check`, `.photo` — a recessed well, darker than the card. */
-  input: '#15162B',
+  input: '#110E30',
   /** Border of the checkbox / dashed photo box. */
-  control: '#3A3C66',
+  control: '#3A3478',
   /** `.iconbtn`, `.btn.secondary` — one step lighter than the card. */
-  raised: '#1F2040',
+  raised: '#221C5C',
   /** `.seg .on` — the raised option inside a segmented control. */
-  segOn: '#2E2F5C',
+  segOn: '#2E2868',
   /** `.sheet` — bottom sheets and pop-up panels. */
-  sheet: '#13142A',
+  sheet: '#15123A',
   /** `.drawer` — the side menu panel. */
-  drawer: '#15162B',
+  drawer: '#1B1452',
   /** `.tabbar` — the bottom tab bar. */
-  tabbar: '#16172D',
+  tabbar: '#151238',
   /** `.footer` — sticky form footers. */
-  footer: 'rgba(23, 24, 46, 0.94)',
+  footer: 'rgba(21, 18, 56, 0.94)',
   /** `berrySoft` — idle chart bars, `pill.brand`, the brand tooltip pill. */
-  brandSoft: '#2B2557',
+  brandSoft: '#2B2466',
   /** Ink on `brandSoft`. */
   brandInk: '#C9BEFF',
   /** `primarySoft` — the avatar circle, `btn.soft`. */
-  primarySoft: '#3A2219',
+  primarySoft: '#2E2580',
   /** `.card.tint` — tinted inset card (gradient + border). */
-  tintCard: ['#2A2556', '#211D47'] as readonly [string, string],
-  tintCardBorder: '#332D66',
+  tintCard: ['#2A2370', '#1E1950'] as readonly [string, string],
+  tintCardBorder: '#3A3180',
   /** `.navi.on` — the active drawer row. */
-  navOn: ['#2E2766', '#251F57'] as readonly [string, string],
+  navOn: ['#9672FF', '#6A3FE6'] as readonly [string, string],
   /** `.btn.dark` — the violet "dark" button. */
-  darkButton: ['#4A418F', '#2E2766'] as readonly [string, string],
+  darkButton: ['#4A3FB0', '#2E2780'] as readonly [string, string],
 } as const;
 
 /** An input / search / stepper well: white (light), recessed midnight (dark). */

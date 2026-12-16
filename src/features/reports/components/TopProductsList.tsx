@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
+import { primaryGradient, useAppTheme } from '@/shared/theme';
 import { Card, ListThumb, SegmentedControl, type SegmentedOption } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import type { SalesAnalyticsTopProduct } from '@/api';
@@ -63,7 +63,7 @@ export function TopProductsList({ products }: TopProductsListProps) {
                 </View>
                 <View style={[styles.barTrack, { backgroundColor: track }]}>
                   {gradient ? (
-                    <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.barFill, { width }]} />
+                    <LinearGradient colors={[...primaryGradient(theme.isDark)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.barFill, { width }]} />
                   ) : (
                     <View style={[styles.barFill, { width, backgroundColor: theme.colors.primary }]} />
                   )}
