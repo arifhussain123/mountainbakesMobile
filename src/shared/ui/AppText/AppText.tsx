@@ -1,5 +1,5 @@
 /**
- * App-wide font (2026 redesign — Urbanist).
+ * App-wide font (Outfit — Midnight Violet, 2026-12-16; was Urbanist).
  *
  * React Native has no global default font, and ~400 screens import `Text` /
  * `TextInput` straight from 'react-native' with inline `fontWeight`s. Rather
@@ -8,7 +8,7 @@
  *
  * Custom fonts don't synthesize weights reliably (Android fakes bold, iOS
  * needs each face registered), so each `fontWeight` is mapped to its own
- * bundled face (`assets/fonts/Urbanist-*.ttf`) and the weight itself is reset
+ * bundled face (`assets/fonts/Outfit-*.ttf`) and the weight itself is reset
  * to 'normal'. A nested <Text> without its own weight inherits its parent's
  * face, the same as RN's own style inheritance. An explicit `fontFamily`
  * (icon fonts, monospace) is always left alone.
@@ -17,10 +17,10 @@ import { createContext, useContext } from 'react';
 import { StyleSheet, Text as RNText, TextInput as RNTextInput, type TextStyle } from 'react-native';
 
 export const FONT = {
-  regular: 'Urbanist-Regular',
-  medium: 'Urbanist-Medium',
-  semibold: 'Urbanist-SemiBold',
-  bold: 'Urbanist-Bold',
+  regular: 'Outfit-Regular',
+  medium: 'Outfit-Medium',
+  semibold: 'Outfit-SemiBold',
+  bold: 'Outfit-Bold',
 } as const;
 
 const BY_WEIGHT: Record<string, string> = {

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useAppTheme, type ThemeModeSetting } from '@/shared/theme';
+import { DARK_DEFAULT_ACCENT, useAppTheme, type ThemeModeSetting } from '@/shared/theme';
 import { FormBottomSheet, Icon } from '@/shared/ui';
 import { useAppearanceSheetStore } from './store/appearanceSheetStore';
 
@@ -73,6 +73,8 @@ export function AppearanceSheet() {
       <View style={[styles.swatchRow, { marginTop: 10 }]}>
         {theme.accentOptions.map((option) => {
           const active = theme.accent === option.id;
+          // The default accent is violet in dark mode, so its swatch follows the mode.
+          const swatch = option.id === 'orange' && theme.isDark ? DARK_DEFAULT_ACCENT : option;
           return (
             <Pressable
               key={option.id}
@@ -85,11 +87,11 @@ export function AppearanceSheet() {
                 style={[
                   styles.swatch,
                   {
-                    backgroundColor: option.hex,
+                    backgroundColor: swatch.hex,
                     borderColor: active ? theme.colors.text : 'transparent',
                   },
                 ]}>
-                {active ? <Icon name="check" size={18} color={option.onAccentText} /> : null}
+                {active ? <Icon name="check" size={18} color={swatch.onAccentText} /> : null}
               </View>
               <Text style={[theme.typography.label, { color: theme.colors.textSecondary, marginTop: 4 }]}>{option.label}</Text>
             </Pressable>

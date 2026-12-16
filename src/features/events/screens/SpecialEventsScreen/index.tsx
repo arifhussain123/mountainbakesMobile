@@ -130,6 +130,7 @@ export function SpecialEventsScreen() {
                     styles.heroButton,
                     { backgroundColor: theme.colors.primary, opacity: pressed ? 0.85 : 1 },
                     ACCENT_GLOW,
+                    { shadowColor: theme.colors.primary },
                   ]}>
                   <AccentFill borderRadius={14} />
                   <Icon name="plus" size={18} color="#FFFFFF" />

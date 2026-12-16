@@ -1,4 +1,4 @@
-export { lightColors, darkColors, buildColors, ON_DARK_CHIP } from './colors';
+export { lightColors, darkColors, buildColors, DARK_DEFAULT_ACCENT, ON_DARK_CHIP } from './colors';
 export type { ThemeColors, ThemeMode } from './colors';
 export { ACCENTS, ACCENT_LIST, DEFAULT_ACCENT, isAccentId } from './accents';
 export type { AccentId, AccentDef } from './accents';
@@ -13,13 +13,17 @@ export { cardShadow } from './shadows';
 export {
   HERO_CHIP,
   HERO_GRADIENT,
+  HERO_GRADIENT_DARK,
   NAV_INK,
   NAV_INK_DARK,
   PASTEL_TILES,
   PASTEL_TILES_DARK,
   PRIMARY_GRADIENT,
+  PRIMARY_GRADIENT_DARK,
+  primaryGradient,
   SOFT_SHADOW,
   SPHERES,
+  TILE_GLOW_DARK,
   VIOLET_CHIP_GRADIENT,
   pastelTiles,
   tileInk,

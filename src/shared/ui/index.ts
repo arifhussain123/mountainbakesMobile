@@ -35,6 +35,8 @@ export { FormBottomSheet } from './FormBottomSheet';
 export type { FormBottomSheetProps } from './FormBottomSheet';
 export { useFormBottomSheetScroll } from './FormBottomSheet';
 
+export { GlowBloom, GLOW } from './GlowBloom';
+export type { GlowBloomProps, GlowVariant } from './GlowBloom';
 export { GlowLayer, WARM_GLOW_RGB } from './GlowLayer';
 export type { GlowLayerProps } from './GlowLayer';
 

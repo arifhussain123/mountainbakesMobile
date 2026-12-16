@@ -34,7 +34,7 @@ export function PrimaryButton({ label, onPress, loading, disabled, inactive, tes
           borderRadius: theme.radii.pill,
           opacity: isDisabled || inactive ? 0.5 : pressed ? 0.85 : 1,
         },
-        isDisabled || inactive ? null : ACCENT_GLOW,
+        isDisabled || inactive ? null : [ACCENT_GLOW, { shadowColor: theme.colors.primary }],
       ]}>
       <AccentFill borderRadius={999} />
       {loading ? (

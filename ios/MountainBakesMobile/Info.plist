@@ -58,10 +58,10 @@
 	</array>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Urbanist-Regular.ttf</string>
-		<string>Urbanist-Medium.ttf</string>
-		<string>Urbanist-SemiBold.ttf</string>
-		<string>Urbanist-Bold.ttf</string>
+		<string>Outfit-Regular.ttf</string>
+		<string>Outfit-Medium.ttf</string>
+		<string>Outfit-SemiBold.ttf</string>
+		<string>Outfit-Bold.ttf</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
