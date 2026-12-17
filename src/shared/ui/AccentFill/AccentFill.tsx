@@ -7,7 +7,7 @@ export interface AccentFillProps {
 }
 
 /**
- * The 2026 redesign's saffron gradient (#FF8A3D → #F2542D), laid behind a
+ * The 2026 redesign's saffron gradient (#F0455A → #C8102E), laid behind a
  * primary button's content, in light and dark. Only for the default orange
  * accent — any other accent keeps the parent's flat `theme.colors.primary`
  * fill, so this renders nothing.
@@ -28,7 +28,7 @@ export function AccentFill({ borderRadius }: AccentFillProps) {
 
 /** The soft saffron glow under a primary button. */
 export const ACCENT_GLOW = {
-  shadowColor: '#F2542D',
+  shadowColor: '#C8102E',
   shadowOffset: { width: 0, height: 10 },
   shadowOpacity: 0.32,
   shadowRadius: 14,

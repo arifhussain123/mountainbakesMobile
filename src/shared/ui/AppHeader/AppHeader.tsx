@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   titleBlock: { flex: 1, minWidth: 0 },
   actions: { flexDirection: 'row', gap: 8 },
   actionButton: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
-  actionLift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
+  actionLift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
   badge: {
     position: 'absolute',
     top: -2,

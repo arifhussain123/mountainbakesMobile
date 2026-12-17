@@ -43,7 +43,7 @@ export function CountProgressFooter({ countedCount, heldCount, hiddenAtZero, dif
 
 const styles = StyleSheet.create({
   footer: { paddingTop: 12, paddingHorizontal: 16, paddingBottom: 14, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
-  lift: { shadowColor: '#171A35', shadowOffset: { width: 0, height: -8 }, shadowOpacity: 0.06, shadowRadius: 24, elevation: 8 },
+  lift: { shadowColor: '#35171D', shadowOffset: { width: 0, height: -8 }, shadowOpacity: 0.06, shadowRadius: 24, elevation: 8 },
   tint: { flexDirection: 'row', gap: 8, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 14 },
   actionsRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
   flex1: { flex: 1 },

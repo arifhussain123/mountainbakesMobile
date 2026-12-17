@@ -110,7 +110,7 @@ export function HelpDeskListScreen() {
               onPress={() => openNewQuery()}
               style={[
                 styles.tint,
-                { backgroundColor: tintFill(theme), borderColor: theme.isDark ? DARK_SURFACES.tintCardBorder : '#E2DBFF' },
+                { backgroundColor: tintFill(theme), borderColor: theme.isDark ? DARK_SURFACES.tintCardBorder : '#FAEAE0' },
               ]}>
               <ListThumb icon="headset" index={1} />
               <View style={styles.grow}>

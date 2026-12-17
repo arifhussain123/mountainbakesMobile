@@ -51,9 +51,9 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales', hero = fa
   // On the violet hero everything is white / frosted, in both modes.
   const ink = hero ? HERO_CHIP.text : theme.colors.text;
   const faint = hero ? HERO_CHIP.textMuted : theme.colors.textFaint;
-  const idleBar = hero ? 'rgba(255, 255, 255, 0.28)' : theme.isDark ? DARK_SURFACES.brandSoft : '#E4E1FB';
-  const pillBg = hero ? HERO_CHIP.fill : theme.isDark ? DARK_SURFACES.brandSoft : '#EFEBFF';
-  const pillInk = hero ? HERO_CHIP.text : theme.isDark ? DARK_SURFACES.brandInk : '#5B48D8';
+  const idleBar = hero ? 'rgba(255, 255, 255, 0.28)' : theme.isDark ? DARK_SURFACES.brandSoft : '#FAEBE2';
+  const pillBg = hero ? HERO_CHIP.fill : theme.isDark ? DARK_SURFACES.brandSoft : '#FCF3EE';
+  const pillInk = hero ? HERO_CHIP.text : theme.isDark ? DARK_SURFACES.brandInk : '#D01131';
   // The saffron gradient is the default (orange) accent's look; other accents keep a flat primary bar.
   const gradientBar = theme.accent === 'orange';
   const Surface = hero ? HeroSurface : Card;
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   averageLine: { position: 'absolute', left: 0, right: 0, borderTopWidth: 1, borderStyle: 'dashed' },
   barColumn: { flex: 1, height: '100%', justifyContent: 'flex-end' },
   bar: { width: '100%', borderTopLeftRadius: 10, borderTopRightRadius: 10, borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
-  barGlow: { shadowColor: '#F2542D', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 16, elevation: 4 },
+  barGlow: { shadowColor: '#C8102E', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 16, elevation: 4 },
   labelsRow: { flexDirection: 'row', marginTop: -6 },
   label: { flex: 1, textAlign: 'center', fontSize: 10, fontWeight: '600', overflow: 'visible' },
 });

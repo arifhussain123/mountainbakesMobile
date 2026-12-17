@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'flex-end',
   },
-  heroLift: { shadowColor: '#5B48D8', shadowOffset: { width: 0, height: 16 }, shadowOpacity: 0.3, shadowRadius: 24, elevation: 8 },
+  heroLift: { shadowColor: '#D01131', shadowOffset: { width: 0, height: 16 }, shadowOpacity: 0.3, shadowRadius: 24, elevation: 8 },
   heroInner: { width: '100%', alignSelf: 'center', paddingHorizontal: 24, paddingBottom: 28, gap: 14 },
   // width/height/borderRadius come from LoginScreen's keyboard-driven animated style.
   logo: { borderWidth: 4, borderColor: 'rgba(255, 255, 255, 0.95)' },

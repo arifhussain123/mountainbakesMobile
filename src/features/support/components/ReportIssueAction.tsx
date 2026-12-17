@@ -33,7 +33,7 @@ export function ReportIssueAction({ referenceId }: ReportIssueActionProps) {
       style={[
         styles.button,
         // 2026 redesign: a white secondary pill with the faint lavender border (light).
-        { borderColor: theme.isDark ? theme.colors.border : '#E6E1FA', backgroundColor: theme.isDark ? 'transparent' : theme.colors.surface },
+        { borderColor: theme.isDark ? theme.colors.border : '#FAEAE1', backgroundColor: theme.isDark ? 'transparent' : theme.colors.surface },
       ]}>
       <Icon name="flag" size={16} color={theme.colors.textSecondary} />
       <Text style={[styles.label, { color: theme.colors.textSecondary }]}>

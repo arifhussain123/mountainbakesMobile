@@ -53,7 +53,7 @@ export const StockCard = memo(function StockCardView({ row }: StockCardProps) {
   const columns = stockCardColumns(row);
 
   // A barely-there divider between the seven columns inside the lavender strip.
-  const columnRule = theme.isDark ? theme.colors.cardBorder : 'rgba(91, 72, 216, 0.12)';
+  const columnRule = theme.isDark ? theme.colors.cardBorder : 'rgba(208, 17, 49, 0.12)';
   const toneColor = (tone: StockFigureTone) =>
     tone === 'positive' ? theme.colors.success : tone === 'negative' ? theme.colors.danger : theme.colors.text;
 

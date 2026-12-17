@@ -211,7 +211,7 @@ export function ReportsScreen() {
               onPress={() => packingRangeSheetRef.current?.present()}
               style={[
                 styles.rangeChip,
-                { backgroundColor: theme.colors.cardFill, borderColor: theme.isDark ? theme.colors.border : '#E6E1FA' },
+                { backgroundColor: theme.colors.cardFill, borderColor: theme.isDark ? theme.colors.border : '#FAEAE1' },
               ]}>
               <Icon name="calendar" size={16} color={theme.colors.textFaint} />
               <Text style={[styles.rangeText, { color: theme.colors.text }]} numberOfLines={1}>

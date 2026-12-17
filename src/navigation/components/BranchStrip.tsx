@@ -31,7 +31,7 @@ export function BranchStrip({ branchName }: BranchStripProps) {
   return (
     <View style={{ paddingHorizontal: ROW_HORIZONTAL_PADDING, marginBottom: BRANCH_STRIP_MARGIN_BOTTOM }}>
       <LinearGradient
-        colors={theme.isDark ? [...DARK_SURFACES.tintCard] : ['#EFEBFF', '#E2DBFF']}
+        colors={theme.isDark ? [...DARK_SURFACES.tintCard] : ['#FCF3EE', '#FAEAE0']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.card, theme.isDark ? { borderWidth: 1, borderColor: DARK_SURFACES.tintCardBorder } : null]}>

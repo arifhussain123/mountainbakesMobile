@@ -20,7 +20,7 @@ export function IssueStarterChips({ onPick }: IssueStarterChipsProps) {
           accessibilityRole="button"
           accessibilityLabel={`Insert starter: ${starter.replace(' — ', '')}`}
           onPress={() => onPick(starter)}
-          style={[styles.chip, { backgroundColor: theme.colors.cardFill, borderColor: theme.isDark ? theme.colors.cardBorder : '#E6E1FA' }]}>
+          style={[styles.chip, { backgroundColor: theme.colors.cardFill, borderColor: theme.isDark ? theme.colors.cardBorder : '#FAEAE1' }]}>
           <Icon name="plus" size={14} color={theme.colors.textFaint} />
           <Text style={[styles.label, { color: theme.colors.textSecondary }]}>{starter.replace(' — ', '')}</Text>
         </Pressable>

@@ -6,8 +6,8 @@
  * Production's does, so there is no `useAccentStore` equivalent here.
  */
 export const colors = {
-  bg: '#0B0C12',
-  bgGlowPurple: 'rgba(88,70,210,.30)',
+  bg: '#120B0C',
+  bgGlowPurple: 'rgba(208,17,49,.30)',
   bgGlowTeal: 'rgba(24,110,140,.22)',
   text: '#F5F1EC',
   textSoft: '#CFC6BE',
@@ -16,21 +16,21 @@ export const colors = {
   textGhost: '#6E655E',
   // 2026 redesign: same saffron as the shared theme; bands/legends retuned so they read on the
   // new white cards (light, the default) and still work on dark. Contrast: white on each band >= 4.8:1.
-  accent: '#F2542D',
+  accent: '#C8102E',
   onAccent: '#1C1917',
   income: '#34C38A',
   danger: '#FF5A5F',
   warning: '#F5B800',
   discrepancy: '#FF8A5C',
-  info: '#608CFF',
-  incomeHeader: '#6C5CE7',
-  incomeBar: '#6E5BD0',
-  incomeBarLegend: '#6E5BD0',
+  info: '#D01131',
+  incomeHeader: '#D01131',
+  incomeBar: '#D01131',
+  incomeBarLegend: '#D01131',
   receivedBar: '#E0793A',
   expenseHeader: '#C2410C',
   expenseBar: '#B5652F',
   expenseBarLegend: '#B5652F',
-  navyCard: '#2A2E5C',
+  navyCard: '#5C2A34',
   surface: 'rgba(255,255,255,.05)',
   surfaceBorder: 'rgba(255,255,255,.08)',
   divider: 'rgba(255,255,255,.06)',

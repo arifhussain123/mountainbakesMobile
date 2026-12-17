@@ -10,7 +10,7 @@ export interface OnboardingArtProps {
 }
 
 /** The light lavender tint panels sit on (mockup `card tint`). */
-const TINT = ['#EFEBFF', '#E2DBFF'] as const;
+const TINT = ['#FCF3EE', '#FAEAE0'] as const;
 const HONEY = '#FFD36E';
 
 /**
@@ -29,7 +29,7 @@ export function OnboardingArt({ art, height }: OnboardingArtProps) {
         {theme.isDark ? (
           <View style={[styles.disc, { width: disc * 0.92, height: disc * 0.92, borderRadius: disc, backgroundColor: theme.colors.primary }]} />
         ) : (
-          <Sphere3D size={Math.round(disc * 0.92)} tone="lilac" style={styles.centered} />
+          <Sphere3D size={Math.round(disc * 0.92)} tone="ruby" style={styles.centered} />
         )}
         <View style={styles.clockStack}>
           <Icon name="clock" size={48} color={theme.isDark ? theme.colors.primaryText : HONEY} />
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   disc: { position: 'absolute' },
   centered: { position: 'relative' },
   tile: { width: 150, height: 150, borderRadius: 48, alignItems: 'center', justifyContent: 'center' },
-  tileLift: { shadowColor: '#5B48D8', shadowOffset: { width: 0, height: 24 }, shadowOpacity: 0.35, shadowRadius: 30, elevation: 10 },
+  tileLift: { shadowColor: '#D01131', shadowOffset: { width: 0, height: 24 }, shadowOpacity: 0.35, shadowRadius: 30, elevation: 10 },
   clockStack: { position: 'absolute', alignItems: 'center', gap: 4 },
   clockTime: { fontSize: 56, lineHeight: 60, fontWeight: '600' },
   clockCaption: { fontSize: 13, fontWeight: '600', letterSpacing: 2 },

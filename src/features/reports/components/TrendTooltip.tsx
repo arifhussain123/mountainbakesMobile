@@ -19,8 +19,8 @@ export interface TrendTooltipProps {
  */
 export function TrendTooltip({ point, onStep, canStepPrev, canStepNext }: TrendTooltipProps) {
   const theme = useAppTheme();
-  const pillBg = theme.isDark ? DARK_SURFACES.brandSoft : '#EFEBFF';
-  const pillInk = theme.isDark ? DARK_SURFACES.brandInk : '#5B48D8';
+  const pillBg = theme.isDark ? DARK_SURFACES.brandSoft : '#FCF3EE';
+  const pillInk = theme.isDark ? DARK_SURFACES.brandInk : '#D01131';
 
   return (
     <View style={styles.row}>
@@ -68,5 +68,5 @@ const styles = StyleSheet.create({
   amount: { fontSize: 16, lineHeight: 21, fontWeight: '700', fontVariant: ['tabular-nums'] },
   meta: { fontSize: 12, lineHeight: 16, fontWeight: '500' },
   stepButton: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  lift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
+  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
 });

@@ -62,11 +62,12 @@ describe('buildColors', () => {
     expect(dark.text).toBe('#F3F2FF');
   });
 
-  it('light mode is the 2026 redesign\'s lavender theme (same tokens as the web\'s phone view)', () => {
+  it('light mode is Red & Gold (same tokens as the website): cream canvas, wine text, crimson accent', () => {
     const light = buildColors('light', 'orange');
-    expect(light.background).toBe('#F5F3FE');
-    expect(light.text).toBe('#171A35');
-    expect(light.border).toBe('#E6E1FA');
+    expect(light.background).toBe('#FDF6EE');
+    expect(light.text).toBe('#2A0F14');
+    expect(light.border).toBe('#F0DCCF');
+    expect(light.primary).toBe('#C8102E');
   });
 });
 

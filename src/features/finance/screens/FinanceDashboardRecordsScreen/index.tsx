@@ -102,7 +102,7 @@ export function FinanceDashboardRecordsScreen() {
             />
             {data ? (
               <View style={[styles.total, { backgroundColor: fin.navyCard, borderRadius: theme.radii.md }]} accessible accessibilityLabel={`${data.total} records, total ${moneyWords(data.amount)}`}>
-                <Text style={[styles.totalLabel, { color: '#D9D2F5' }]}>
+                <Text style={[styles.totalLabel, { color: '#F5DFD2' }]}>
                   {data.total} {data.total === 1 ? 'RECORD' : 'RECORDS'} · TOTAL
                 </Text>
                 <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={[styles.totalValue, { color: fin.text }]}>

@@ -29,7 +29,7 @@ export function TopProductsList({ products }: TopProductsListProps) {
   const sorted = useMemo(() => sortTopProducts(products, sort), [products, sort]);
   const maxRevenue = Math.max(1, ...products.map((p) => p.sales));
   const maxQty = Math.max(1, ...products.map((p) => p.qty));
-  const track = theme.isDark ? theme.colors.border : '#EEF0F8';
+  const track = theme.isDark ? theme.colors.border : '#F8F2EE';
   const gradient = !theme.isDark && theme.accent === 'orange';
 
   return (

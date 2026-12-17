@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 17, lineHeight: 22, fontWeight: '600', letterSpacing: -0.2 },
   navRow: { flexDirection: 'row', gap: 6 },
   nav: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  navLift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
+  navLift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   weekCell: { width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 4 },
   weekday: { fontSize: 12, lineHeight: 16, fontWeight: '500' },

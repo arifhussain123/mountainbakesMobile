@@ -31,7 +31,7 @@ export interface ReportsHeaderProps {
 export function ReportsHeader({ rangeLabel, includesTodayNote, period, onChangePeriod, onStep, onOpenExport, onPressRange }: ReportsHeaderProps) {
   const theme = useAppTheme();
   const canStep = period !== 'custom';
-  const fieldBorder = theme.isDark ? theme.colors.border : '#E6E1FA';
+  const fieldBorder = theme.isDark ? theme.colors.border : '#FAEAE1';
 
   return (
     <View>
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
   h1: { flex: 1, fontSize: 32, lineHeight: 38, fontWeight: '600', letterSpacing: -1 },
   actions: { flexDirection: 'row', gap: 8 },
-  lift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
+  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
   label: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
   fieldRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   field: { flex: 1, minWidth: 0, height: 52, borderRadius: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },

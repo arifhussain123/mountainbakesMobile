@@ -25,7 +25,7 @@ export function SalesVsExpensesBar({ dayLabel, sales, discounts, expenses, net }
 
   const rows = [
     { label: 'Sales', kind: 'Total', value: sales, color: '#FFFFFF' },
-    { label: 'Discounts', kind: 'Deduction', value: discounts, color: '#FF8A3D' },
+    { label: 'Discounts', kind: 'Deduction', value: discounts, color: '#F0455A' },
     { label: 'Expenses', kind: 'Deduction', value: expenses, color: '#FFD36E' },
     { label: 'Net', kind: 'Result', value: net, color: '#A8EBC4' },
   ];

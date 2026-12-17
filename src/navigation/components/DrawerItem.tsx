@@ -28,16 +28,16 @@ export interface DrawerItemProps {
   showDividerBelow: boolean;
 }
 
-/** Active-row ink: violet on the lavender pill (light), soft lilac on the deep-violet pill (dark). */
-const ACTIVE_INK = '#5B48D8';
+/** Active-row ink: wine on the gold pill (light), soft lilac on the deep-violet pill (dark). */
+const ACTIVE_INK = '#3D0612';
 const ACTIVE_INK_DARK = DARK_SURFACES.brandInk;
 
 /**
  * One drawer row: icon, label, optional badge.
  *
  * 2026 redesign `.navi`, both modes: rows are rounded 14pt pills inset from
- * the drawer edge, no dividers or chevrons. The active one is a lavender
- * gradient with violet ink (light) or a deep-violet gradient with lilac ink
+ * the drawer edge, no dividers or chevrons. The active one is a raised gold
+ * pill with wine ink (light, Red & Gold) or a deep-violet gradient with lilac ink
  * (dark — the mockups' DARK_CSS `.navi.on`).
  */
 export function DrawerItem({
@@ -72,13 +72,13 @@ export function DrawerItem({
           <>
             {active ? (
               <LinearGradient
-                colors={dark ? [...DARK_SURFACES.navOn] : ['#EFEBFF', '#E2DBFF']}
+                colors={dark ? [...DARK_SURFACES.navOn] : ['#FFE08A', '#F8B92B', '#D98E04']}
                 start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={[StyleSheet.absoluteFill, styles.pill]}
+                end={dark ? { x: 1, y: 1 } : { x: 0, y: 1 }}
+                style={[StyleSheet.absoluteFill, styles.pill, !dark && styles.goldLift]}
               />
             ) : pressed ? (
-              <View style={[StyleSheet.absoluteFill, styles.pill, { backgroundColor: dark ? DARK_SURFACES.raised : '#F3F0FF' }]} />
+              <View style={[StyleSheet.absoluteFill, styles.pill, { backgroundColor: dark ? DARK_SURFACES.raised : '#FBEFE6' }]} />
             ) : null}
             <Icon name={icon} size={iconSize} color={iconColor} />
             <Text
@@ -108,6 +108,8 @@ export function DrawerItem({
 }
 
 const styles = StyleSheet.create({
+  // Figma "Raised Gold": a dark-gold ledge under the pill.
+  goldLift: { borderBottomWidth: 3, borderBottomColor: '#A86400' },
   row: { flexDirection: 'row', alignItems: 'center' },
   pillRow: { marginHorizontal: 10, paddingHorizontal: 12 },
   pill: { borderRadius: 14 },

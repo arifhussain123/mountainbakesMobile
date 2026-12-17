@@ -51,7 +51,7 @@ export const ExportMenu = forwardRef<BottomSheetModal, ExportMenuProps>(({ onExp
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 22, borderWidth: 1 },
-  lift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.08, shadowRadius: 18, elevation: 3 },
+  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.08, shadowRadius: 18, elevation: 3 },
   grow: { flex: 1, minWidth: 0, gap: 2 },
   title: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
   xs: { fontSize: 12, lineHeight: 16, fontWeight: '500' },

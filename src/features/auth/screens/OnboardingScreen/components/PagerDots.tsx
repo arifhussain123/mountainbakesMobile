@@ -10,7 +10,7 @@ export interface PagerDotsProps {
 
 function Dot({ index, scrollProgress }: { index: number; scrollProgress: SharedValue<number> }) {
   const theme = useAppTheme();
-  const idle = theme.isDark ? theme.colors.border : '#DCD6F5';
+  const idle = theme.isDark ? theme.colors.border : '#F5E1D6';
 
   const style = useAnimatedStyle(() => {
     const input = [index - 1, index, index + 1];

@@ -35,7 +35,7 @@ export interface ListThumbProps {
 export function ListThumb({ text, icon, index = 0, size = 44, style }: ListThumbProps) {
   const theme = useAppTheme();
   const box = { width: size, height: size, borderRadius: Math.round(size * 0.34) };
-  const ink = theme.isDark ? theme.colors.text : '#2A2466';
+  const ink = theme.isDark ? theme.colors.text : '#662431';
   const content = icon ? (
     <Icon name={icon} size={Math.round(size * 0.45)} color={ink} />
   ) : (
@@ -54,7 +54,7 @@ export function ListThumb({ text, icon, index = 0, size = 44, style }: ListThumb
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  lift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.1, shadowRadius: 12, elevation: 2 },
+  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.1, shadowRadius: 12, elevation: 2 },
   liftDark: { shadowColor: '#000000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 2 },
   text: { fontSize: 14, fontWeight: '600' },
 });
