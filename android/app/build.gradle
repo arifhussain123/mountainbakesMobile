@@ -89,8 +89,8 @@ android {
         applicationId "com.mountainbakes.branch"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "0.0.2"
         // Google Maps SDK key for the Branch Locations map — the same key the
         // app's Places search uses, kept in one place: src/config/googleMaps.json.
         // An empty key still builds; the screen then hides the map.

@@ -144,7 +144,7 @@ export function MonthlyReturnsSummaryCard({
                         {
                           borderRadius: theme.radii.md,
                           borderColor: selected ? theme.colors.primary : theme.colors.cardBorder,
-                          backgroundColor: selected ? theme.colors.surface : theme.isDark ? theme.colors.cardFill : '#FBFAFF',
+                          backgroundColor: selected ? theme.colors.surface : theme.isDark ? theme.colors.cardFill : '#FEFCFB',
                           borderWidth: selected ? 2 : 1,
                         },
                       ]}>

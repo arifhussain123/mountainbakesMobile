@@ -8,14 +8,14 @@ interface ThemeLike {
 }
 
 /** Lavender for the mockup's `card tint` / tinted inner box (light mode). */
-export const TINT_FILL = '#EFEBFF';
+export const TINT_FILL = '#FCF3EE';
 
 /** Midnight navy for selected chips and the current pager page (light mode). */
-export const MIDNIGHT_FILL = '#1E1B4B';
+export const MIDNIGHT_FILL = '#4B1B25';
 
 /** Dark mode's tinted inset panel and its selected-chip violet. */
 export const TINT_FILL_DARK = '#24254A';
-export const VIOLET_FILL = '#5B48D8';
+export const VIOLET_FILL = '#D01131';
 
 /**
  * The mockup's `card tint` / `background:T['tint']` lavender inset panel in
@@ -34,7 +34,7 @@ export function midnightFill(theme: ThemeLike): string {
 export const FLAT_CARD: ViewStyle = { shadowOpacity: 0, elevation: 0 };
 
 /** The soft violet lift under round icon buttons and pastel tiles (light mode). */
-export const SOFT_LIFT: ViewStyle = { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 };
+export const SOFT_LIFT: ViewStyle = { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 };
 
 /**
  * Dark mode's extra surface tiers — straight from the mockups' DARK_CSS
@@ -81,5 +81,5 @@ export function inputFill(theme: ThemeLike): string {
 
 /** Bottom sheets and pop-up panels: soft lavender (light), deep midnight (dark). */
 export function sheetFill(theme: ThemeLike): string {
-  return theme.isDark ? DARK_SURFACES.sheet : '#F7F5FF';
+  return theme.isDark ? DARK_SURFACES.sheet : '#FEF9F7';
 }

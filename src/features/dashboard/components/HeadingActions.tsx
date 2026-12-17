@@ -16,7 +16,7 @@ export interface HeadingActionsProps {
 export function HeadingActions({ compareActive, onToggleCompare, onExport, exporting }: HeadingActionsProps) {
   const theme = useAppTheme();
   const idleBg = theme.isDark ? theme.colors.cardFill : theme.colors.surface;
-  const onBg = theme.isDark ? midnightFill(theme) : '#2E2A5C';
+  const onBg = theme.isDark ? midnightFill(theme) : '#5C2A34';
   const onInk = '#FFFFFF';
 
   return (

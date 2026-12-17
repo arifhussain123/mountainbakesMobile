@@ -36,7 +36,7 @@ export function NewQueryScreen() {
     }
   };
 
-  const fieldBorder = theme.isDark ? theme.colors.border : '#E6E1FA';
+  const fieldBorder = theme.isDark ? theme.colors.border : '#FAEAE1';
 
   return (
     // 2026 redesign B25: the New query sheet's pale lavender surface (light); dark keeps the app background.

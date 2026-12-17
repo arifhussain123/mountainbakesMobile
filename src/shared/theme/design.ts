@@ -7,11 +7,11 @@
  * thumbnails and nav ink have a `_DARK` twin (the mockups' DARK_CSS).
  */
 
-/** Primary buttons, the active tab bubble, FABs: saffron, top-left → bottom-right. */
-export const PRIMARY_GRADIENT = ['#FF8A3D', '#F2542D'] as const;
+/** Primary buttons, the active tab bubble, FABs: raised crimson, top-left → bottom-right. */
+export const PRIMARY_GRADIENT = ['#F0455A', '#C8102E'] as const;
 
 /** Hero/total cards (Sales today, Cash in hand…): violet, 145°. White text on it. */
-export const HERO_GRADIENT = ['#A594FF', '#7F6BF2', '#5B48D8'] as const;
+export const HERO_GRADIENT = ['#E3263F', '#B8102C', '#7C0A20'] as const;
 
 /** Frosted chips nested inside a hero card (white-on-violet). */
 export const HERO_CHIP = {
@@ -23,11 +23,13 @@ export const HERO_CHIP = {
 
 /** Pastel stat tiles — cycle through these (dark navy text on all of them). */
 export const PASTEL_TILES = [
-  { from: '#C9F4DA', to: '#9FE3BC' }, // mint
-  { from: '#C6F4F7', to: '#9EE6EE' }, // aqua
-  { from: '#FFDDA0', to: '#FFC266' }, // amber
-  { from: '#DCD3FF', to: '#BCAEFF' }, // lilac
-  { from: '#FBD3F6', to: '#F3A9EC' }, // pink
+  // Red & Gold: every light tile is the raised white-to-cream card (PastelTile
+  // adds the gold ball and red sphere); five entries so `toneFor` still works.
+  { from: '#FFFFFF', to: '#FFF4EC' },
+  { from: '#FFFFFF', to: '#FFF4EC' },
+  { from: '#FFFFFF', to: '#FFF4EC' },
+  { from: '#FFFFFF', to: '#FFF4EC' },
+  { from: '#FFFFFF', to: '#FFF4EC' },
 ] as const;
 
 /** Dark mode's stat tiles: the same five hues, deep and muted (white text on all). */
@@ -46,7 +48,7 @@ export function pastelTiles(isDark: boolean) {
 
 /** Label/value ink on a stat tile: navy on pastel (light), white on the deep tiles (dark). */
 export function tileInk(isDark: boolean): { text: string; muted: string } {
-  return isDark ? { text: '#FFFFFF', muted: 'rgba(255, 255, 255, 0.62)' } : { text: '#171A35', muted: 'rgba(23, 26, 53, 0.62)' };
+  return isDark ? { text: '#FFFFFF', muted: 'rgba(255, 255, 255, 0.62)' } : { text: '#2A0F14', muted: '#7A5A55' };
 }
 
 export type PastelTone = 0 | 1 | 2 | 3 | 4;
@@ -60,8 +62,8 @@ export function toneFor(key: string): PastelTone {
 
 /** 3D sphere/ball colour stops: highlight → body → shade. */
 export const SPHERES = {
-  saffron: ['#FFE9C2', '#FFAD4D', '#F2542D', '#B8321A'],
-  lilac: ['#FFFFFF', '#D6CCFF', '#8E7CFF', '#5B48D8'],
+  saffron: ['#FFF8DC', '#FFD866', '#F0A818', '#A86400'], // gold (Figma "Switch Knob On")
+  ruby: ['#FFFFFF', '#FF8A9A', '#E3263F', '#7C0A20'],
   mint: ['#F2FFF7', '#A8EBC4', '#3FBF7F', '#1E8C5A'],
   gold: ['#FFF0A8', '#FFC92E', '#E5A400', '#B37E00'],
 } as const;
@@ -69,19 +71,19 @@ export const SPHERES = {
 export type SphereTone = keyof typeof SPHERES;
 
 /** Warm taupe for inactive bottom-tab icons/labels (light mode). */
-export const NAV_INK = '#7A685C';
+export const NAV_INK = '#7A5A55';
 
 /** Inactive bottom-tab icons/labels in dark mode. */
 export const NAV_INK_DARK = '#8A8EB3';
 
 /** The selected filter chip in dark mode: a violet pill (light uses midnight navy). */
-export const VIOLET_CHIP_GRADIENT = ['#8E7CFF', '#5B48D8'] as const;
+export const VIOLET_CHIP_GRADIENT = ['#F0455A', '#A00D25'] as const;
 
 /** Violet-tinted soft shadow for light-mode cards. */
 export const SOFT_SHADOW = {
-  shadowColor: '#4C3CAA',
+  shadowColor: '#7A0C22',
   shadowOffset: { width: 0, height: 10 },
-  shadowOpacity: 0.08,
+  shadowOpacity: 0.1,
   shadowRadius: 18,
   elevation: 3,
 } as const;

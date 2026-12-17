@@ -27,7 +27,7 @@ export function RecordPreview({ reference, showOpenRecord, announceOnMount }: Re
   // 2026 redesign B25: the found record sits on a tint card — lavender (light), deep violet (dark).
   const tint = theme.isDark
     ? { backgroundColor: tintFill(theme), borderColor: DARK_SURFACES.tintCardBorder }
-    : { backgroundColor: '#EFEBFF', borderColor: '#E2DBFF' };
+    : { backgroundColor: '#FCF3EE', borderColor: '#FAEAE0' };
 
   return (
     <View style={[styles.card, tint]}>
@@ -46,7 +46,7 @@ export function RecordPreview({ reference, showOpenRecord, announceOnMount }: Re
         {reference.fields.map((field, index) => (
           <View
             key={field.label}
-            style={[styles.fieldRow, index > 0 && { borderTopWidth: 1, borderTopColor: theme.isDark ? theme.colors.border : 'rgba(91, 72, 216, 0.10)' }]}>
+            style={[styles.fieldRow, index > 0 && { borderTopWidth: 1, borderTopColor: theme.isDark ? theme.colors.border : 'rgba(208, 17, 49, 0.10)' }]}>
             <Text style={[styles.sm, { color: theme.colors.textSecondary }]}>{field.label}</Text>
             <Text style={[styles.sm, styles.value, { color: theme.colors.text }]}>{field.value}</Text>
           </View>

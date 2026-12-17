@@ -241,7 +241,7 @@ export function DailySaleRecordListScreen() {
   ];
 
   const isGeneratingToday = generatingDate === today;
-  const offlineFill = theme.isDark ? theme.colors.cardFill : '#EEF0F8';
+  const offlineFill = theme.isDark ? theme.colors.cardFill : '#F8F2EE';
 
   const tiles = summary
     ? [

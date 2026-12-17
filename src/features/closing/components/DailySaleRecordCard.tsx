@@ -106,7 +106,7 @@ export function DailySaleRecordCard({ record, isGenerating, onGenerate, onOpenMa
         </View>
 
         {!notGenerated ? (
-          <View style={[styles.grid, { backgroundColor: theme.isDark ? theme.colors.border : '#EEF0F8' }]}>
+          <View style={[styles.grid, { backgroundColor: theme.isDark ? theme.colors.border : '#F8F2EE' }]}>
             {minis.map((m) => (
               <MiniStat key={m.label} label={m.label} value={bare(m.value)} valueColor={m.color} style={styles.mini} />
             ))}

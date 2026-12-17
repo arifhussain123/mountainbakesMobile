@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 20,
     paddingVertical: 12,
-    shadowColor: '#171A35',
+    shadowColor: '#35171D',
     shadowOffset: { width: 0, height: -8 },
     shadowOpacity: 0.06,
     shadowRadius: 12,

@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   wideTile: { flex: 1, minWidth: 0, borderRadius: 24, padding: 14, gap: 4 },
   tile: { flexBasis: '30%', flexGrow: 1, minWidth: 0, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 11, gap: 2 },
-  lift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 14, elevation: 2 },
+  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 14, elevation: 2 },
   k: { fontSize: 12, lineHeight: 16, fontWeight: '600' },
   v: { fontWeight: '700', letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
   s: { fontSize: 11, lineHeight: 15, fontWeight: '500' },

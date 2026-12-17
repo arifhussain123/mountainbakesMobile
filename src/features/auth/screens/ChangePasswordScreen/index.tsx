@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   head: { alignItems: 'center', gap: 8, marginBottom: 6 },
   // Redesign: a glossy violet tile (the hero gradient) instead of a bordered glass badge.
   badge: { width: 64, height: 64, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  badgeLift: { shadowColor: '#5B48D8', shadowOffset: { width: 0, height: 14 }, shadowOpacity: 0.3, shadowRadius: 20, elevation: 6 },
+  badgeLift: { shadowColor: '#D01131', shadowOffset: { width: 0, height: 14 }, shadowOpacity: 0.3, shadowRadius: 20, elevation: 6 },
   h1: { fontSize: 28, lineHeight: 34, fontWeight: '600', letterSpacing: -0.8 },
   p: { fontSize: 15, lineHeight: 21 },
   center: { textAlign: 'center' },

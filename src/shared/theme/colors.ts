@@ -48,33 +48,33 @@ export interface ThemeColors {
 type BaseTokens = Omit<ThemeColors, 'primary' | 'primaryText' | 'primaryPressed'>;
 
 /**
- * 2026 redesign — "lavender 3D" light theme (Figma file dTwAoYFfccfAV8o3fjwq9m;
- * generator + mockups in `design UIandUX/redesign-2026/`, tokens from its
- * common.py "v5 colour" block). Lavender canvas, white cards with a faint
- * violet border, midnight-navy text, violet accent for data series. The hero
- * gradient, pastel stat tiles and 3D shapes live in `design.ts`.
+ * Red & Gold 3D (2026-12-16; the ERP Figma file 5cjCYJZul139DiQeFqXtgN, page
+ * "Red & Gold", same tokens as the website): a cream canvas, white-to-cream
+ * raised cards with a warm hairline, dark wine text, a crimson accent and gold
+ * highlights. The hero gradient, stat-tile art and 3D spheres live in
+ * `design.ts`.
  */
 const lightBase: BaseTokens = {
-  background: '#F5F3FE',
+  background: '#FDF6EE',
   surface: '#FFFFFF',
   cardFill: '#FFFFFF',
-  cardBorder: '#ECE8FB',
-  text: '#171A35',
-  textSecondary: '#5B6080',
-  textMuted: '#5B6080',
-  textFaint: '#8E92AD',
-  textLabel: '#A9ACC4',
-  border: '#E6E1FA',
+  cardBorder: '#F3E0D5',
+  text: '#2A0F14',
+  textSecondary: '#7A5A55',
+  textMuted: '#7A5A55',
+  textFaint: '#A88A84',
+  textLabel: '#B9A29C',
+  border: '#F0DCCF',
   success: '#12A26B',
   warning: '#C27A0A',
   danger: '#E5484D',
-  secondary: '#6C5CE7',
-  info: '#3D7BFA',
+  secondary: '#7A0C22',
+  info: '#D01131',
   infoAlt: '#5B8DEF',
-  violet: '#8E7CFF',
-  orange: '#FF8A3D',
-  lavender: '#C9BFF0',
-  overlay: 'rgba(23, 26, 53, 0.45)',
+  violet: '#C8102E',
+  orange: '#F8B92B',
+  lavender: '#F5E1D5',
+  overlay: 'rgba(42, 15, 20, 0.45)',
 };
 
 /**

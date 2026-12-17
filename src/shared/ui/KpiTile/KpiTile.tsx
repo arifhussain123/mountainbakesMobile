@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   cell: { flex: 1, minWidth: 0 },
   ring: { borderWidth: 2, borderRadius: 26 },
   tile: { flexGrow: 1, borderRadius: 24, padding: 14, gap: 4 },
-  lift: { shadowColor: '#4C3CAA', shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.1, shadowRadius: 24, elevation: 3 },
+  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.1, shadowRadius: 24, elevation: 3 },
   liftDark: { shadowColor: '#000000', shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.35, shadowRadius: 24, elevation: 3 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   label: { flex: 1, minWidth: 0 },

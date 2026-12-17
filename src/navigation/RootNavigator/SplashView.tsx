@@ -81,7 +81,7 @@ export function SplashView() {
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, textStyle]}>
           <LinearGradient colors={[...HERO_GRADIENT]} start={{ x: 0.15, y: 0 }} end={{ x: 0.85, y: 1 }} style={StyleSheet.absoluteFill} />
           <Sphere3D size={220} tone="saffron" style={{ right: -60, top: 90 }} />
-          <Sphere3D size={64} tone="lilac" style={{ left: 46, top: 170 }} />
+          <Sphere3D size={64} tone="ruby" style={{ left: 46, top: 170 }} />
           <Sphere3D size={140} tone="gold" style={{ left: -40, bottom: 140 }} />
           <Sphere3D size={34} tone="mint" style={{ right: 54, bottom: 230 }} />
         </Animated.View>

@@ -53,7 +53,7 @@ export function CashDepositSheetContent({ onClose }: CashDepositSheetContentProp
       <View
         style={[
           styles.totalCard,
-          { backgroundColor: tintFill(theme, theme.colors.cardFill), borderColor: theme.isDark ? theme.colors.cardBorder : '#E2DBFF' },
+          { backgroundColor: tintFill(theme, theme.colors.cardFill), borderColor: theme.isDark ? theme.colors.cardBorder : '#FAEAE0' },
         ]}>
         <View style={styles.totalText}>
           <Text style={[designType.h3, { color: theme.colors.text }]}>Total amount</Text>
@@ -89,7 +89,7 @@ export function CashDepositSheetContent({ onClose }: CashDepositSheetContentProp
         <View
           style={[
             styles.photoBox,
-            { borderColor: theme.isDark ? theme.colors.border : '#CDD2E4', backgroundColor: theme.isDark ? theme.colors.cardFill : '#FAFBFE' },
+            { borderColor: theme.isDark ? theme.colors.border : '#E4D5CD', backgroundColor: theme.isDark ? theme.colors.cardFill : '#FEFBFA' },
           ]}>
           <SmallButton size="sm" kind="soft" icon="camera" label="Camera" onPress={() => void form.capturePhoto('camera')} disabled={form.isPickingPhoto} />
           <SmallButton size="sm" kind="secondary" icon="image" label="Gallery" onPress={() => void form.capturePhoto('gallery')} disabled={form.isPickingPhoto} />

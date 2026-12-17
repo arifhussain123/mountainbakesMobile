@@ -74,7 +74,7 @@ function CountBubble({ count, active }: { count: number; active: boolean }) {
       </LinearGradient>
     );
   }
-  const fill = theme.isDark ? theme.colors.border : '#EEF0F8';
+  const fill = theme.isDark ? theme.colors.border : '#F8F2EE';
   return <View style={[styles.bubble, { backgroundColor: fill }]}>{text}</View>;
 }
 

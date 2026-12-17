@@ -19,7 +19,7 @@ export interface SegmentedControlProps<T extends string = string> {
  */
 export function SegmentedControl<T extends string = string>({ options, value, onChange, style }: SegmentedControlProps<T>) {
   const theme = useAppTheme();
-  const track = theme.isDark ? theme.colors.cardFill : '#E9E4FD';
+  const track = theme.isDark ? theme.colors.cardFill : '#FBEEE6';
   const on = theme.isDark ? DARK_SURFACES.segOn : theme.colors.surface;
 
   return (
@@ -48,6 +48,6 @@ const styles = StyleSheet.create({
   // Dark mockup: a hairline round the track; padding drops by the border so the height stays the same.
   trackDark: { borderWidth: 1, padding: 3 },
   item: { flex: 1, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
-  lift: { shadowColor: '#171A35', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 2 },
+  lift: { shadowColor: '#35171D', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 2 },
   text: { fontSize: 13, fontWeight: '600' },
 });

@@ -10,8 +10,8 @@ export interface HeroSurfaceProps extends ViewProps {
 }
 
 /**
- * The 2026 redesign's hero/total card: violet gradient, a glossy saffron
- * sphere peeking out of the top-right corner and a small lilac ball at the
+ * The hero/total card (Red & Gold): the crimson gradient, a glossy gold sphere
+ * peeking out of the top-right corner and a small ruby ball at the
  * bottom-right. Text on it is white (`HERO_CHIP` for nested tiles).
  *
  * The same in light and dark (only the drop shadow deepens in dark).
@@ -31,7 +31,7 @@ export function HeroSurface({ plain, style, children, ...rest }: HeroSurfaceProp
         {plain ? null : (
           <>
             <Sphere3D size={118} tone="saffron" style={{ right: -38, top: -44 }} />
-            <Sphere3D size={40} tone="lilac" style={{ right: -10, bottom: -12 }} />
+            <Sphere3D size={40} tone="ruby" style={{ right: -10, bottom: -12 }} />
           </>
         )}
         {children}
@@ -40,7 +40,7 @@ export function HeroSurface({ plain, style, children, ...rest }: HeroSurfaceProp
   );
 }
 
-/** Text colours for content on a hero: white on the violet gradient, in both modes. */
+/** Text colours for content on a hero: white on the crimson gradient, in both modes. */
 export function useHeroInk(): { ink: string; muted: string } {
   return { ink: HERO_CHIP.text, muted: HERO_CHIP.textMuted };
 }
@@ -69,7 +69,7 @@ function splitStyle(style: ViewProps['style']) {
 
 const styles = StyleSheet.create({
   shadow: {
-    shadowColor: '#5B48D8',
+    shadowColor: '#7A0C22',
     shadowOffset: { width: 0, height: 16 },
     shadowOpacity: 0.32,
     shadowRadius: 22,
