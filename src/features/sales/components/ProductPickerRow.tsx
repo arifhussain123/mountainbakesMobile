@@ -41,6 +41,7 @@ export function ProductPickerRow({
   // The row's own discount, back out of the amount the form already worked out.
   const lineDiscount = product ? Math.max(0, product.price * qty - lineAmount) : 0;
   const stepperBorder = insufficient ? theme.colors.danger : theme.colors.border;
+  const isPercent = discountInput.trim().endsWith('%');
 
   return (
     <Card style={[FLAT_CARD, styles.card]}>
@@ -85,15 +86,34 @@ export function ProductPickerRow({
 
       <View style={[styles.discountRow, { borderTopColor: theme.colors.border }]}>
         <Text style={[designType.xs, { color: theme.colors.textSecondary }]}>Discount</Text>
-        <TextInput
-          value={discountInput}
-          onChangeText={onChangeDiscount}
-          placeholder="0"
-          placeholderTextColor={theme.colors.textFaint}
-          keyboardType="numeric"
-          accessibilityLabel="Item discount"
-          style={[styles.discountInput, { borderColor: theme.colors.border, color: theme.colors.text, backgroundColor: theme.colors.surface }]}
-        />
+        {/* The number keyboard has no % key, so the field carries its own: one tap
+            turns "10" into "10%" (of the line) and back. The New Sale scroll keeps
+            taps "handled", so the keyboard stays up. */}
+        <View style={styles.discountField}>
+          <TextInput
+            value={discountInput}
+            onChangeText={onChangeDiscount}
+            placeholder="0 or 10%"
+            placeholderTextColor={theme.colors.textFaint}
+            keyboardType="numeric"
+            accessibilityLabel="Item discount"
+            style={[styles.discountInput, { borderColor: theme.colors.border, color: theme.colors.text, backgroundColor: theme.colors.surface }]}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Percent discount"
+            accessibilityState={{ selected: isPercent }}
+            onPress={() => onChangeDiscount(togglePercent(discountInput))}
+            hitSlop={4}
+            style={[
+              styles.percentKey,
+              isPercent
+                ? { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary }
+                : { backgroundColor: '#FFFFFF', borderColor: theme.colors.border },
+            ]}>
+            <Text style={[styles.percentText, { color: isPercent ? theme.colors.primaryText : '#000000' }]}>%</Text>
+          </Pressable>
+        </View>
       </View>
 
       {insufficient ? (
@@ -103,6 +123,13 @@ export function ProductPickerRow({
       ) : null}
     </Card>
   );
+}
+
+/** "10" → "10%", "10%" → "10"; never a double %. */
+export function togglePercent(input: string): string {
+  const t = input.trim();
+  const bare = t.replace(/%+$/, '');
+  return t.endsWith('%') ? bare : `${bare}%`;
 }
 
 const styles = StyleSheet.create({
@@ -119,5 +146,8 @@ const styles = StyleSheet.create({
   qtyText: { fontSize: 14, fontWeight: '600', fontVariant: ['tabular-nums'] },
   amountCol: { flex: 1, minWidth: 0, alignItems: 'flex-end' },
   discountRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, borderTopWidth: 1, paddingTop: 10 },
+  discountField: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  percentKey: { width: 36, height: 36, borderWidth: 1.5, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  percentText: { fontSize: 16, fontWeight: '700' },
   discountInput: { width: 110, height: 36, borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 0, fontSize: 14, fontWeight: '600', textAlign: 'right' },
 });
