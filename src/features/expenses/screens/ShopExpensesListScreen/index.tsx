@@ -11,7 +11,7 @@ import { AppHeader, EmptyState, ErrorState, Fab, FormBottomSheet, HeroSurface, L
 import { useDebouncedValue } from '@/shared/hooks';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
-import { ExpenseCard } from '../../components';
+import { ExpenseTable } from '../../components';
 import { describeExpensesWindow } from '../../expensesWindow';
 import { NewShopExpenseSheetContent } from '../NewShopExpenseScreen';
 import { styles } from './styles';
@@ -100,7 +100,7 @@ export function ShopExpensesListScreen() {
             />
           ) : undefined
         }
-        renderItem={({ item, index }) => <ExpenseCard item={item} index={index} isLast={index === expenses.length - 1} />}
+        renderItem={({ item }) => <ExpenseTable expense={item} />}
         onEndReachedThreshold={0.5}
         onEndReached={() => {
           if (list.hasNextPage && !list.isFetchingNextPage) void list.fetchNextPage();

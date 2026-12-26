@@ -60,3 +60,23 @@ export async function getExpensesTotal(params: { from: string; search?: string }
   const values = res.rows[0]?.values ?? {};
   return { amount: Number(values['sum:amount'] ?? 0) || 0, count: Number(values.count ?? 0) || 0 };
 }
+
+export interface ExpenseDayTotal {
+  date: string;
+  category: string;
+  amount: number;
+}
+
+/** Expenses since `from`, one total per business date and category, summed in the database. */
+export async function getExpensesByDay(from: string): Promise<ExpenseDayTotal[]> {
+  const res = await apiClient.get<DataEngineAggregateResponse>('/data/expenses/aggregate', {
+    'businessDate.gte': from,
+    metrics: 'sum:amount',
+    groupBy: 'businessDate,category',
+  });
+  return res.rows.map((r) => ({
+    date: String(r.group?.businessDate ?? '').slice(0, 10),
+    category: String(r.group?.category ?? ''),
+    amount: Number(r.values['sum:amount'] ?? 0) || 0,
+  }));
+}

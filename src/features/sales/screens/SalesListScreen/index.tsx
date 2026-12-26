@@ -12,7 +12,7 @@ import { EmptyState, ErrorState, Fab, FAB_CLEARANCE, type FilterChipOption, Filt
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { summarizeItemsSold, summarizeOrders } from '../../calculations';
-import { PaymentMethodTileGrid, SaleCard, SalesDateChipRow, SalesHeroCard, SortSheet, SORT_OPTIONS, type SortField } from '../../components';
+import { PaymentMethodTileGrid, SalesDateChipRow, SalesHeroCard, SaleTable, SortSheet, SORT_OPTIONS, type SortField } from '../../components';
 import { styles } from './styles';
 
 const PAYMENT_FILTERS = ['All', 'cash', 'easypaisa', 'foodpanda', 'bank_account'] as const;
@@ -177,7 +177,7 @@ export function SalesListScreen() {
             <EmptyState icon="sales" title="No sales recorded" message="Sales for this date will appear here." />
           ) : undefined
         }
-        renderItem={({ item }) => <SaleCard order={item} onPress={() => navigation.navigate(Routes.SALE_DETAIL, { orderId: item.id })} />}
+        renderItem={({ item }) => <SaleTable order={item} onPress={() => navigation.navigate(Routes.SALE_DETAIL, { orderId: item.id })} />}
         ListFooterComponent={
           salesData.isFetchingNextPage ? (
             <View style={{ paddingVertical: 16 }}>

@@ -13,8 +13,9 @@ export type { ProductPickerModalProps } from './ProductPickerModal';
 export { ProductPickerRow } from './ProductPickerRow';
 export type { ProductPickerRowProps } from './ProductPickerRow';
 
-export { SaleCard, paymentMethodColor, PAYMENT_LABEL } from './SaleCard';
-export type { SaleCardProps } from './SaleCard';
+export { PAYMENT_LABEL, paymentMethodColor } from './payment';
+export { SaleTable } from './SaleTable';
+export type { SaleTableProps } from './SaleTable';
 
 export { SalesDateChipRow } from './SalesDateChipRow';
 export type { SalesDateChipRowProps } from './SalesDateChipRow';

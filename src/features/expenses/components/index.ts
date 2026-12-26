@@ -1,1 +1,2 @@
-export { ExpenseCard } from './ExpenseCard';
+export { ExpenseTable } from './ExpenseTable';
+export type { ExpenseTableProps } from './ExpenseTable';

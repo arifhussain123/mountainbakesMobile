@@ -6,7 +6,7 @@ import { Card, Icon } from '@/shared/ui';
 import type { StockRowWithDemand } from '../calculations';
 import { stockBalanceTone, stockCardColumns, type StockFigureTone } from '../stockCardColumns';
 
-/** Icon-only "Report an issue" — see `ExpenseCard`'s identical helper for why this is a compact variant rather than `ReportIssueAction`'s full labeled button. `stockCode` is a per-PRODUCT catalog id (Step 0), never unsynced. */
+/** Icon-only "Report an issue" — a compact variant of `ReportIssueAction`, whose labeled button is too tall for a dense list row. `stockCode` is a per-PRODUCT catalog id (Step 0), never unsynced. */
 function ReportIssueIconButton({ referenceId }: { referenceId: string }) {
   const theme = useAppTheme();
   return (

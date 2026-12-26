@@ -38,6 +38,7 @@ export function useCreatePosSale() {
       // A completed sale moves stock and every revenue figure on the dashboard —
       // invalidate broadly rather than guessing which date/period was showing.
       void queryClient.invalidateQueries({ queryKey: ['orders'] });
+      void queryClient.invalidateQueries({ queryKey: ['dayOrders'] });
       void queryClient.invalidateQueries({ queryKey: ['stock'] });
       void queryClient.invalidateQueries({ queryKey: ['stockHistoryDay'] });
       void queryClient.invalidateQueries({ queryKey: ['stockHistorySeries'] });
