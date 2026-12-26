@@ -8,6 +8,7 @@ import { navigateToRecord } from '@/navigation/helpers';
 import { Routes } from '@/navigation/routes';
 import type { IconName } from '@/shared/ui';
 import type { AppNotification, NotificationType } from '@/api';
+import { useAuthStore } from '@/state/authStore';
 
 export interface NotificationTypeConfig {
   icon: IconName;
@@ -30,6 +31,13 @@ const openPurchaseDemand = (demandId: string) =>
   navigateToRecord(Routes.PRODUCTION_DRAWER, {
     screen: Routes.PRODUCTION_WHATSAPP_STACK,
     params: { screen: Routes.PRODUCTION_WHATSAPP_DEMAND_DETAIL, params: { demandId }, initial: false },
+  });
+
+/** A Store purchase order: Admin (asked to approve it) and the Store keeper (told the answer) have it in different drawers. */
+const openStoreOrder = (orderId: string) =>
+  navigateToRecord(useAuthStore.getState().user?.role === 'super_admin' ? Routes.SUPER_ADMIN_DRAWER : Routes.STORE_DRAWER, {
+    screen: Routes.STORE_ORDERS_STACK,
+    params: { screen: Routes.STORE_ORDER_DETAIL, params: { orderId }, initial: false },
   });
 
 export const NOTIFICATION_TYPES: Record<NotificationType, NotificationTypeConfig> = {
@@ -86,7 +94,8 @@ export const NOTIFICATION_TYPES: Record<NotificationType, NotificationTypeConfig
     icon: 'wallet',
     openRecord: () => navigateToRecord(Routes.FINANCE_DRAWER, { screen: Routes.FINANCE_SUPPLIER_PAYMENTS_STACK }),
   },
-  // Store module — this app has no Store screens, so these show as plain alerts.
+  // Dry Items Store: a purchase order opens; the rest of the Store is on the website.
+  store_purchase_order: { icon: 'file-list', openRecord: openStoreOrder },
   store_demand: { icon: 'stock', openRecord: null },
   store_demand_reviewed: { icon: 'stock', openRecord: null },
   store_issue: { icon: 'stock', openRecord: null },

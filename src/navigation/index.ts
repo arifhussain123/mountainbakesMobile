@@ -28,6 +28,7 @@ export type {
   RecipientsStackParamList,
   SuperAdminBottomTabParamList,
   SuperAdminDrawerParamList,
+  StoreStackParamList,
   SuperAdminEventsStackParamList,
   SuperAdminSupportStackParamList,
   SuperAdminLedgerStackParamList,

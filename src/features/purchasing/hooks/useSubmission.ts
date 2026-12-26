@@ -18,10 +18,13 @@ export type SubmissionOutcome<T> =
  *     reused while the body is unchanged (a retry after a timeout is the same
  *     request); an edited body gets a fresh key, and a success retires it.
  *
+ * `mint` replaces the default key where the server wants another shape (the
+ * Store's UUIDs); pass a stable function.
+ *
  * `run(body, call)` hands `call` the key; endpoints without replay protection
  * simply ignore it and still get the double-tap guard.
  */
-export function useSubmission(prefix: string) {
+export function useSubmission(prefix: string, mint?: () => string) {
   const inFlight = useRef(false);
   const current = useRef<SubmissionKey | null>(null);
   const [pending, setPending] = useState(false);
@@ -31,7 +34,7 @@ export function useSubmission(prefix: string) {
       if (inFlight.current) return { kind: 'busy' };
       inFlight.current = true;
       setPending(true);
-      const k = keyForBody(current.current, body, () => generateIdempotencyKey(prefix));
+      const k = keyForBody(current.current, body, mint ?? (() => generateIdempotencyKey(prefix)));
       current.current = k;
       try {
         const value = await call(k.key);
@@ -44,7 +47,7 @@ export function useSubmission(prefix: string) {
         setPending(false);
       }
     },
-    [prefix],
+    [prefix, mint],
   );
 
   const reset = useCallback(() => {

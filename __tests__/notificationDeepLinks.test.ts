@@ -18,8 +18,15 @@ jest.mock('@/navigation/routes', () => ({
     PRODUCTION_WHATSAPP_CONVERSATIONS: 'ProductionWhatsAppConversations',
     FINANCE_DRAWER: 'FinanceDrawer',
     FINANCE_SUPPLIER_PAYMENTS_STACK: 'FinanceSupplierPaymentsStack',
+    SUPER_ADMIN_DRAWER: 'SuperAdminDrawer',
+    STORE_DRAWER: 'StoreDrawer',
+    STORE_ORDERS_STACK: 'StoreOrdersStack',
+    STORE_ORDER_DETAIL: 'StoreOrderDetail',
   },
 }));
+
+let mockRole = 'store_user';
+jest.mock('@/state/authStore', () => ({ useAuthStore: { getState: () => ({ user: { role: mockRole } }) } }));
 
 import { NOTIFICATION_TYPES, notificationTypeConfig, openNotificationRecord } from '@/features/notifications/deepLinks';
 import type { NotificationType } from '@/api';
@@ -110,6 +117,15 @@ describe('openNotificationRecord', () => {
   it("routes purchase_payment to Finance's Supplier Payments queue", () => {
     expect(openNotificationRecord({ type: 'purchase_payment', relatedId: 'payment-uuid' })).toBe(true);
     expect(mockNavigateToRecord).toHaveBeenCalledWith('FinanceDrawer', { screen: 'FinanceSupplierPaymentsStack' });
+  });
+
+  it.each([['super_admin', 'SuperAdminDrawer'], ['store_user', 'StoreDrawer']])("opens a Store purchase order in %s's own drawer, with the list beneath it", (role, drawer) => {
+    mockRole = role;
+    expect(openNotificationRecord({ type: 'store_purchase_order', relatedId: 'po-uuid' })).toBe(true);
+    expect(mockNavigateToRecord).toHaveBeenCalledWith(drawer, {
+      screen: 'StoreOrdersStack',
+      params: { screen: 'StoreOrderDetail', params: { orderId: 'po-uuid' }, initial: false },
+    });
   });
 
   it('falls back to a plain bell with no deep link for a type this build does not know (never crashes)', () => {

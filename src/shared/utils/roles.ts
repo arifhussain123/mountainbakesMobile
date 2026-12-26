@@ -8,6 +8,7 @@ const ROLE_LABEL: Record<UserRole, string> = {
   finance_manager: 'Finance Manager',
   accountant: 'Accountant',
   finance_auditor: 'Finance Auditor',
+  store_user: 'Store Keeper',
 };
 
 /** The server's role string as a person reads it; an unknown role is shown as-is rather than guessed at. */

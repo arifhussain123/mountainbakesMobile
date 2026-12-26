@@ -191,6 +191,16 @@ export const queryKeys = {
   restrictionRequests: (type: string | null) => ['restrictions', 'requests', type] as const,
   restrictionMonitor: () => ['restrictions', 'monitor'] as const,
   restrictionEvents: (ruleCode: string | null) => ['restrictions', 'events', ruleCode] as const,
+  // Dry Items Store — one `store` root, refreshed together after any write.
+  storeRoot: () => ['store'] as const,
+  storeMe: () => ['store', 'me'] as const,
+  storeSuppliers: (includeInactive: boolean) => ['store', 'suppliers', includeInactive] as const,
+  storeSupplierHistory: (id: string) => ['store', 'supplierHistory', id] as const,
+  storePurchaseOrders: (query: unknown) => ['store', 'purchaseOrders', query] as const,
+  storePurchaseOrder: (id: string) => ['store', 'purchaseOrder', id] as const,
+  storePlanItems: () => ['store', 'planItems'] as const,
+  storePackages: () => ['store', 'packages'] as const,
+
   // WhatsApp Purchasing — everything under one `purchasing` root, so a
   // decision on one demand can refresh the list, the counts and the detail
   // with a single invalidation.
