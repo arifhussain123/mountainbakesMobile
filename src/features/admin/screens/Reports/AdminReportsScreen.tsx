@@ -24,6 +24,7 @@ import {
   FilterChipRow,
   Icon,
   LoadingSkeleton,
+  PageBanner,
   Screen,
   type DropdownOption,
   type FilterChipOption,
@@ -331,7 +332,12 @@ export function AdminReportsScreen() {
         keyExtractor={(r) => `${r.date}|${r.branchId}|${r.packingMaterialId ?? r.materialName}`}
         renderItem={renderPackingRow}
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.xl * 3, gap: 8 }}
-        ListHeaderComponent={header}
+        ListHeaderComponent={
+          <View style={{ gap: theme.spacing.lg }}>
+            <PageBanner title="All branches at a glance" note={s ? `${s.from.slice(0, 10)} – ${s.to.slice(0, 10)}` : 'Loading…'} />
+            {header}
+          </View>
+        }
         ListEmptyComponent={
           showPackingRows && packing.data ? (
             <EmptyState title="No packing material requests" message="Nothing was requested for this range and filter." />

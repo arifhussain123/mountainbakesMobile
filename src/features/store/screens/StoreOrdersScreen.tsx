@@ -6,7 +6,7 @@ import { STORE_PO_STATUS_LABELS, useStorePurchaseOrders } from '@/api';
 import { Routes, type StoreStackParamList } from '@/navigation';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { designType, useAppTheme } from '@/shared/theme';
-import { AppHeader, Card, EmptyState, ErrorState, FilterChipRow, LoadingSkeleton, Pill, PrimaryButton, Screen, SecondaryButton } from '@/shared/ui';
+import { AppHeader, Card, EmptyState, ErrorState, FilterChipRow, LoadingSkeleton, PageBanner, Pill, Screen, SecondaryButton } from '@/shared/ui';
 import { pageStyle, useStoreHeaderActions, useStoreSession } from '../components/StoreParts';
 import { ORDER_TABS, STATUS_KIND, day, isLate, orderTotal, plural, type OrderTab } from '../utils/storeModel';
 
@@ -45,7 +45,11 @@ export function StoreOrdersScreen() {
         onRefresh={() => void q.refetch()}
         ListHeaderComponent={
           <View style={styles.head}>
-            <PrimaryButton label="New order" onPress={() => navigation.navigate(Routes.STORE_NEW_ORDER)} />
+            <PageBanner
+              title={counts ? `${plural(open, 'order')} open` : 'Orders to suppliers'}
+              note="What was ordered and what came"
+              actions={[{ label: 'New order', icon: 'plus', main: true, onPress: () => navigation.navigate(Routes.STORE_NEW_ORDER) }]}
+            />
             <FilterChipRow options={options} value={tab} onChange={(t) => { setTab(t); setLimit(PAGE); }} />
           </View>
         }

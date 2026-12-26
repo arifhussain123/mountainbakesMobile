@@ -5,7 +5,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { usePrepareSpecialOrder, useProductionOrders, useProductionStock, useSpecialOrders } from '@/api';
 import { Routes, useTabBarHeight, type ProductionOrdersStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, Card, EmptyState, ErrorState, LoadingSkeleton, Screen, SearchBar } from '@/shared/ui';
+import { AppHeader, Card, EmptyState, ErrorState, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { ProductionOrderCard, SpecialOrderCard } from '../../components';
 import { styles } from './styles';
@@ -125,6 +125,9 @@ export function ProductionOrdersListScreen() {
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
         ListHeaderComponent={
           <View>
+            <View style={{ marginBottom: theme.spacing.lg }}>
+              <PageBanner title={isLoading ? 'Orders to review' : `${pendingOrders.length} ${pendingOrders.length === 1 ? 'order' : 'orders'} to review`} note="Demand from every branch" />
+            </View>
             {openSpecialOrders.length > 0 ? (
               <View style={{ marginBottom: theme.spacing.lg }}>
                 <Text style={[theme.typography.cardTitle, { color: theme.colors.text }]}>Special Orders</Text>

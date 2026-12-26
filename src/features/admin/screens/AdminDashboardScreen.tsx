@@ -23,7 +23,8 @@ import {
 } from '@/features/finance';
 import { Routes, useTabBarHeight } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, LoadingSkeleton, Screen } from '@/shared/ui';
+import { useAuthStore } from '@/state';
+import { AppHeader, LoadingSkeleton, PageBanner, Screen } from '@/shared/ui';
 import {
   Banner,
   DashSection,
@@ -64,6 +65,7 @@ type Navigate = (name: string, params?: unknown) => void;
  */
 export function AdminDashboardScreen() {
   const theme = useAppTheme();
+  const displayName = useAuthStore((state) => state.user?.displayName ?? undefined);
   const tabBarHeight = useTabBarHeight();
   const navigation = useNavigation();
   const go = navigation.navigate as unknown as Navigate;
@@ -180,6 +182,7 @@ export function AdminDashboardScreen() {
       <ScrollView
         contentContainerStyle={{ padding: theme.spacing.lg, paddingTop: 0, gap: theme.spacing.xl, paddingBottom: theme.spacing.lg + tabBarHeight }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.colors.primary} />}>
+        <PageBanner greet={displayName} note={context} />
         <View style={{ gap: 6 }}>
           <FilterCard
             month={month}

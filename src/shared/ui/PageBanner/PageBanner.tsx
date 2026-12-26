@@ -34,7 +34,7 @@ function nextPhoto(): number {
 const PHOTO_HEIGHT = 150;
 
 /**
- * The top of a Branch screen (Figma "Page banner", phone size): a bakery photo
+ * The top of a main screen, for every login (Figma "Page banner", phone size): a bakery photo
  * fading into a pale card with the date, the heading, one line of news and the
  * screen's main buttons. The photo changes each time the screen is opened.
  */

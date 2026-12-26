@@ -21,6 +21,7 @@ import {
   ErrorState,
   Icon,
   LoadingSkeleton,
+  PageBanner,
   Screen,
   SearchBar,
   TextField,
@@ -396,7 +397,12 @@ export function AdminBranchStockScreen() {
           />
         )}
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight, gap: 10 }}
-        ListHeaderComponent={header}
+        ListHeaderComponent={
+          <View style={{ gap: theme.spacing.lg }}>
+            <PageBanner title={single ? shortBranch(branchName) : 'All branches'} note="Balances at every branch" />
+            {header}
+          </View>
+        }
         ListEmptyComponent={
           showLedger ? (
             <EmptyState title="No products found" message={search.trim() ? 'Try a different search term.' : 'This branch has no active products.'} />

@@ -4,7 +4,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useLedgerPage } from '@/api';
 import { useTabBarHeight } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, Card, EmptyState, ErrorState, FormBottomSheet, LoadingSkeleton, Screen, StatCard } from '@/shared/ui';
+import { AppHeader, Card, EmptyState, ErrorState, FormBottomSheet, LoadingSkeleton, PageBanner, Screen, StatCard } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { LedgerEntryRow } from '../../components';
@@ -44,6 +44,9 @@ export function FinanceLedgerListScreen() {
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
         ListHeaderComponent={
           <View>
+            <View style={{ marginBottom: theme.spacing.lg }}>
+              <PageBanner title="The cash book" note="Every posted entry, with opening and closing balance" />
+            </View>
             <FinanceDateRangeFilter value={preset} onChange={setPreset} />
             {isLoading ? <LoadingSkeleton height={100} /> : null}
             {error ? <ErrorState message={mapErrorToMessage(error)} onRetry={() => void refetch()} /> : null}
