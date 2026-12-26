@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, Share, Text, View } from 'react-native';
 import { useNavigation, type NavigationProp, type ParamListBase } from '@react-navigation/native';
-import { format } from 'date-fns';
 import {
   getBusinessDate,
   getSalesAnalyticsExportCsv,
@@ -18,7 +17,7 @@ import { useAppearanceHeaderActions } from '@/features/appearance';
 import { useNotificationBellAction } from '@/features/notifications';
 import { openDrawer, Routes, useTabBarHeight } from '@/navigation';
 import { designType, useAppTheme } from '@/shared/theme';
-import { AppHeader, type DatePeriod, EmptyState, ErrorState, IconButton, InfoBanner, KpiTile, LoadingSkeleton, Screen, SectionHeader, SegmentedControl, type SegmentedOption } from '@/shared/ui';
+import { AppHeader, type DatePeriod, EmptyState, ErrorState, IconButton, InfoBanner, KpiTile, LoadingSkeleton, PageBanner, Screen, SectionHeader, SegmentedControl, type SegmentedOption } from '@/shared/ui';
 import { formatCount, formatCurrency, formatDisplayDate, formatDisplayTime, formatPercent } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { useNetworkStatus } from '@/shared/hooks';
@@ -30,7 +29,6 @@ import { getAnalyticsWindow } from '../../utils';
 import { styles } from './styles';
 
 const PERIOD_LABEL: Record<DatePeriod, string> = { daily: 'Today', weekly: 'This Week', monthly: 'This Month' };
-const PERIOD_TITLE: Record<DatePeriod, string> = { daily: "Today's overview", weekly: "This week's overview", monthly: "This month's overview" };
 // The same three periods the old DateFilter offered — `reports/summary?period=` has no others.
 const PERIOD_OPTIONS: SegmentedOption<DatePeriod>[] = [
   { value: 'daily', label: 'Today' },
@@ -41,12 +39,6 @@ const TOP_SELLERS_OPTIONS: SegmentedOption<TopSellersMetric>[] = [
   { value: 'sales', label: 'Sales' },
   { value: 'qty', label: 'Qty' },
 ];
-
-/** `Mon 12 Oct 2026` — the title block's eyebrow. */
-function eyebrowDate(isoDate: string): string {
-  const d = new Date(`${isoDate}T00:00:00`);
-  return Number.isNaN(d.getTime()) ? isoDate : format(d, 'EEE d MMM yyyy');
-}
 
 /** "x% of sales", or a plain caption when there are no sales to compare against. */
 function shareOfSales(part: number, sales: number, fallback: string): string {
@@ -74,6 +66,7 @@ export function HomeDashboardScreen() {
   const appearanceActions = useAppearanceHeaderActions();
   const bellAction = useNotificationBellAction();
   const branchName = useAuthStore((state) => state.user?.branchName ?? undefined);
+  const displayName = useAuthStore((state) => state.user?.displayName ?? undefined);
   const branchId = useAuthStore((state) => state.user?.branchId ?? 'unassigned');
   const [period, setPeriod] = useState<DatePeriod>('daily');
   const [compare, setCompare] = useState(false);
@@ -182,18 +175,24 @@ export function HomeDashboardScreen() {
       <ScrollView
         contentContainerStyle={[styles.body, { paddingBottom: theme.spacing.lg + tabBarHeight }]}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.colors.primary} />}>
-        {/* ── Title block: date eyebrow, "Today's overview", refresh ── */}
-        <View style={styles.titleRow}>
-          <View style={styles.titleCol}>
-            <Text style={[designType.eyebrow, { color: theme.colors.textFaint }]}>{eyebrowDate(today)}</Text>
-            <Text accessibilityRole="header" style={[designType.h1, { color: theme.colors.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-              {PERIOD_TITLE[period]}
-            </Text>
-          </View>
+        <PageBanner
+          greet={displayName}
+          note={
+            data
+              ? `${PERIOD_LABEL[period]}: ${data.summary.totalPending} ${data.summary.totalPending === 1 ? 'order' : 'orders'} waiting`
+              : undefined
+          }
+          actions={[
+            // `initial: false` keeps the Sales list under the form, so Back lands there.
+            { label: 'New sale', icon: 'plus', main: true, onPress: () => navigation.navigate(Routes.SALES_TAB, { screen: Routes.NEW_SALE, initial: false }) },
+            { label: 'New order', icon: 'orders', onPress: () => navigation.navigate(Routes.ORDERS_TAB) },
+          ]}
+        />
+
+        <View style={styles.periodRow}>
+          <SegmentedControl options={PERIOD_OPTIONS} value={period} onChange={setPeriod} style={styles.periodSeg} />
           <IconButton icon="refresh" accessibilityLabel="Refresh dashboard" onPress={onRefresh} loading={refreshing} />
         </View>
-
-        <SegmentedControl options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
 
         {isLoading && !data ? (
           <View style={styles.stack}>

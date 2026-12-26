@@ -126,3 +126,6 @@ export type { PageTitleProps } from './PageTitle';
 
 export { BackBar, TopBar } from './TopBar';
 export type { BackBarProps, TopBarAction, TopBarProps } from './TopBar';
+
+export { PageBanner } from './PageBanner';
+export type { PageBannerAction, PageBannerProps } from './PageBanner';

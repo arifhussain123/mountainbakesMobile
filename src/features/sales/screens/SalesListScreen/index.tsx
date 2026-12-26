@@ -8,7 +8,7 @@ import { exportSalesCsv, getBusinessDate, getBusinessDayBounds, useOrders, useSa
 import { Routes, openDrawer, useTabBarHeight, type SalesStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
 import { useDebouncedValue } from '@/shared/hooks';
-import { EmptyState, ErrorState, Fab, FAB_CLEARANCE, type FilterChipOption, FilterChipRow, Icon, LoadingSkeleton, PageTitle, Screen, SearchBar, TopBar } from '@/shared/ui';
+import { EmptyState, ErrorState, Fab, FAB_CLEARANCE, type FilterChipOption, FilterChipRow, Icon, LoadingSkeleton, PageBanner, Screen, SearchBar, TopBar } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { summarizeItemsSold, summarizeOrders } from '../../calculations';
@@ -114,12 +114,18 @@ export function SalesListScreen() {
               onMenu={openDrawer}
               subtitle={`Sales on ${selectedDate} · ${recordedCount ?? orders.length} recorded`}
               actions={[
-                { icon: 'file-spreadsheet', onPress: () => void handleExport(), accessibilityLabel: 'Export sales', loading: exporting },
                 { icon: 'refresh', onPress: () => void refetch(), accessibilityLabel: 'Refresh sales' },
               ]}
             />
 
-            <PageTitle eyebrow={dateLabel} title={isToday ? "Today's sales" : 'Sales'} />
+            <PageBanner
+              title={isToday ? "Today's sales" : 'Sales'}
+              note={`${dateLabel} · ${recordedCount ?? orders.length} recorded`}
+              actions={[
+                { label: 'New sale', icon: 'plus', main: true, onPress: () => navigation.navigate(Routes.NEW_SALE) },
+                { label: 'Export', icon: 'file-spreadsheet', onPress: () => void handleExport(), loading: exporting },
+              ]}
+            />
 
             <SalesDateChipRow
               dateLabel={dateLabel}

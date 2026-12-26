@@ -11,7 +11,7 @@ import { getCachedResponse, setCachedResponse } from '@/shared/offline';
 import { useOfflineQueueStore } from '@/state';
 import { Routes, openDrawer, useTabBarHeight, type StockStackParamList } from '@/navigation';
 import { useAppTheme, useResponsive } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, FormBottomSheet, IconButton, InfoBanner, LoadingSkeleton, Screen, SearchBar, SmallButton } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, FormBottomSheet, IconButton, InfoBanner, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { useDebouncedValue } from '@/shared/hooks';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { formatDisplayTime } from '@/shared/utils';
@@ -103,22 +103,6 @@ export function StockScreen() {
         actions={[...appearanceActions, bellAction, { icon: 'menu', onPress: openDrawer, accessibilityLabel: 'Open menu' }]}
       />
       <View style={styles.headerPad}>
-        <View style={styles.actionRow}>
-          <SmallButton
-            label="Stock check"
-            icon="check"
-            kind="soft"
-            size="sm"
-            accessibilityLabel="Stock Check"
-            onPress={() => navigation.navigate(Routes.STOCK_CHECK)}
-          />
-          <IconButton
-            icon="info"
-            accessibilityLabel="What do these columns mean?"
-            onPress={() => infoSheetRef.current?.present()}
-          />
-        </View>
-
         {showingCache ? (
           <InfoBanner kind="info" style={styles.banner}>
             {`Offline · Last updated ${formatDisplayTime(new Date(cached!.updatedAt).toISOString())}`}
@@ -141,6 +125,14 @@ export function StockScreen() {
         contentContainerStyle={{ paddingHorizontal: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
         ListHeaderComponent={
           <View style={styles.listHeader}>
+            <PageBanner
+              title="Branch stock"
+              note={isLoading && listed.length === 0 ? dateLabel : `${listed.filter((row) => row.balance > 0).length} products in stock · ${listed.filter((row) => row.balance <= 0).length} with none left`}
+              actions={[
+                { label: 'Stock check', icon: 'check', main: true, onPress: () => navigation.navigate(Routes.STOCK_CHECK) },
+                { label: 'Return stock', icon: 'rotate-ccw', onPress: () => navigation.navigate(Routes.RETURN_STOCK_LIST) },
+              ]}
+            />
             <StockSummaryGrid totals={totals} productCount={searched.length} />
             <InfoBanner kind="brand">
               Opening carries over from yesterday; new stock lands when you verify a delivery. Products with no stock and no movement are hidden.
@@ -150,6 +142,7 @@ export function StockScreen() {
                 <SearchBar value={search} onChangeText={setSearch} placeholder="Search products…" />
               </View>
               <IconButton icon="sort" accessibilityLabel="Sort" dot={!isDefaultSort} onPress={() => sortSheetRef.current?.present()} />
+              <IconButton icon="info" accessibilityLabel="What do these columns mean?" onPress={() => infoSheetRef.current?.present()} />
             </View>
             {isLoading ? <LoadingSkeleton height={100} /> : null}
             {error && !showingCache ? <ErrorState message={mapErrorToMessage(error)} onRetry={() => void refetch()} /> : null}

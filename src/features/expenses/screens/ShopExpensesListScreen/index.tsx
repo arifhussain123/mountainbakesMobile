@@ -7,7 +7,7 @@ import { useNotificationBellAction } from '@/features/notifications';
 import { useSummaryFocusRefresh } from '@/features/discounts/hooks';
 import { openDrawer } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, Fab, FormBottomSheet, HeroSurface, LoadingSkeleton, Screen, SearchBar } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, Fab, FormBottomSheet, HeroSurface, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { useDebouncedValue } from '@/shared/hooks';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
@@ -62,6 +62,11 @@ export function ShopExpensesListScreen() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: theme.spacing.xs, paddingBottom: 112 }}
         ListHeaderComponent={
           <View style={styles.header}>
+            <PageBanner
+              title="Shop expenses"
+              note={`${windowText}${countText}`}
+              actions={[{ label: 'New expense', icon: 'plus', main: true, onPress: () => sheetRef.current?.present() }]}
+            />
             <HeroSurface
               accessible
               accessibilityLabel={`Total ${term ? 'matching, ' : ''}this month: ${totalText}`}

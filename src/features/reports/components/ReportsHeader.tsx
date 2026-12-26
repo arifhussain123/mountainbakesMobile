@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { openDrawer } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { type FilterChipOption, FilterChipRow, Icon, IconButton, type IconName } from '@/shared/ui';
+import { type FilterChipOption, FilterChipRow, Icon, IconButton, type IconName, PageBanner } from '@/shared/ui';
 import type { UiReportPeriod } from '../ranges';
 
 const PERIOD_OPTIONS: FilterChipOption<UiReportPeriod>[] = [
@@ -24,8 +24,8 @@ export interface ReportsHeaderProps {
 }
 
 /**
- * 2026 redesign B23 header — "Reports" h1 with round icon buttons (export,
- * menu), the period chips, then a Period field (calendar icon + resolved
+ * 2026 redesign B23 header — "Reports" h1 with the menu button, the page
+ * banner (with Export), the period chips, then a Period field (calendar icon + resolved
  * range) flanked by the previous/next step arrows.
  */
 export function ReportsHeader({ rangeLabel, includesTodayNote, period, onChangePeriod, onStep, onOpenExport, onPressRange }: ReportsHeaderProps) {
@@ -38,9 +38,16 @@ export function ReportsHeader({ rangeLabel, includesTodayNote, period, onChangeP
       <View style={styles.titleRow}>
         <Text style={[styles.h1, { color: theme.colors.text }]}>Reports</Text>
         <View style={styles.actions}>
-          <IconButton icon="file-spreadsheet" accessibilityLabel="Export report" onPress={onOpenExport} />
           <IconButton icon="menu" accessibilityLabel="Open menu" onPress={openDrawer} />
         </View>
+      </View>
+
+      <View style={{ marginTop: theme.spacing.md }}>
+        <PageBanner
+          title={`${PERIOD_OPTIONS.find((o) => o.value === period)?.label ?? 'Branch'} report`}
+          note={rangeLabel}
+          actions={[{ label: 'Export', icon: 'file-spreadsheet', main: true, onPress: onOpenExport }]}
+        />
       </View>
 
       <View style={{ marginTop: theme.spacing.lg }}>
