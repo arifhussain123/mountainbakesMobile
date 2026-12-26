@@ -22,7 +22,7 @@ export interface KpiTileProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** The redesign's `kpi()` tile: a pastel gradient with a label, a 22pt tabular value and an optional sub-line. */
+/** The redesign's `kpi()` tile: a flat card with a label, a 22pt tabular value and an optional sub-line. */
 export function KpiTile({ label, value, sub, valueColor, icon, tone, index = 0, dot, onPress, selected, accessibilityLabel, style }: KpiTileProps) {
   const theme = useAppTheme();
   const { muted, text: ink } = tileInk(theme.isDark);
@@ -71,8 +71,8 @@ const styles = StyleSheet.create({
   cell: { flex: 1, minWidth: 0 },
   ring: { borderWidth: 2, borderRadius: 26 },
   tile: { flexGrow: 1, borderRadius: 24, padding: 14, gap: 4 },
-  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.1, shadowRadius: 24, elevation: 3 },
-  liftDark: { shadowColor: '#000000', shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.35, shadowRadius: 24, elevation: 3 },
+  lift: { shadowColor: '#11211F', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 8, elevation: 1 },
+  liftDark: { shadowColor: '#000000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 8, elevation: 1 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   label: { flex: 1, minWidth: 0 },
   dot: { width: 7, height: 7, borderRadius: 2 },

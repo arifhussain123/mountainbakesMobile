@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
+import { BAR_GRADIENT, useAppTheme } from '@/shared/theme';
 import { Card, ListThumb, SegmentedControl, type SegmentedOption } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import type { SalesAnalyticsTopProduct } from '@/api';
@@ -29,7 +29,7 @@ export function TopProductsList({ products }: TopProductsListProps) {
   const sorted = useMemo(() => sortTopProducts(products, sort), [products, sort]);
   const maxRevenue = Math.max(1, ...products.map((p) => p.sales));
   const maxQty = Math.max(1, ...products.map((p) => p.qty));
-  const track = theme.isDark ? theme.colors.border : '#F8F2EE';
+  const track = theme.isDark ? theme.colors.border : '#EDF3F2';
   const gradient = !theme.isDark && theme.accent === 'orange';
 
   return (
@@ -63,7 +63,7 @@ export function TopProductsList({ products }: TopProductsListProps) {
                 </View>
                 <View style={[styles.barTrack, { backgroundColor: track }]}>
                   {gradient ? (
-                    <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.barFill, { width }]} />
+                    <LinearGradient colors={[...BAR_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={[styles.barFill, { width }]} />
                   ) : (
                     <View style={[styles.barFill, { width, backgroundColor: theme.colors.primary }]} />
                   )}

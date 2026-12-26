@@ -21,7 +21,7 @@ export const designType = StyleSheet.create({
   amt: { fontSize: 16, fontWeight: '700', letterSpacing: -0.2, fontVariant: ['tabular-nums'] },
 });
 
-/** Text on the violet hero card: its eyebrow, the big figure and the small lines. */
+/** Text on the teal hero card: its eyebrow, the big figure and the small lines. */
 export const heroType = StyleSheet.create({
   eyebrow: { fontSize: 12, lineHeight: 15, fontWeight: '600', letterSpacing: 0.6 },
   amount: { fontSize: 34, lineHeight: 40, fontWeight: '600', letterSpacing: -1, fontVariant: ['tabular-nums'] },

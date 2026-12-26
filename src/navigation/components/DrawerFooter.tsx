@@ -113,7 +113,7 @@ function FooterAvatar({ initials }: { initials: string }) {
     );
   }
   return (
-    <LinearGradient colors={['#D01131', '#D01131']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.avatar}>
+    <LinearGradient colors={['#0B5D5A', '#0B5D5A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.avatar}>
       <Text style={[styles.avatarText, { color: '#FFFFFF' }]} maxFontSizeMultiplier={1.2}>{initials}</Text>
     </LinearGradient>
   );
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   identityText: { flex: 1, minWidth: 0, justifyContent: 'center' },
   avatar: { width: FOOTER_AVATAR_SIZE, height: FOOTER_AVATAR_SIZE, borderRadius: FOOTER_AVATAR_SIZE / 2, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontSize: 14, fontWeight: '600' },
-  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
+  lift: { shadowColor: '#11211F', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
   button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   buttonWithLabel: { paddingHorizontal: 12, gap: 6 },
 });

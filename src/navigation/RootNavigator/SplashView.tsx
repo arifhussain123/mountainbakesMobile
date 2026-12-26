@@ -3,7 +3,7 @@ import { Platform, StyleSheet, Text, View, Image as RNImage } from 'react-native
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
 import { HERO_GRADIENT, useAppTheme, useResponsive } from '@/shared/theme';
-import { Screen, Sphere3D } from '@/shared/ui';
+import { Screen } from '@/shared/ui';
 import { useAuthStore } from '@/state';
 import { images } from '@/assets';
 
@@ -27,9 +27,9 @@ import { images } from '@/assets';
  * below starts at that native size/scale and tweens to the responsive final
  * size over 300ms, per this task's own spec.
  *
- * 2026 redesign (B01, light mode): a violet gradient with 3D spheres, white
- * title and a honey tagline. The native splash is plain lavender, so the
- * violet layer fades in over the same 300ms handoff instead of cutting in.
+ * 2026 redesign (B01, light mode): a deep teal gradient, white
+ * title and a champagne tagline. The native splash is a plain light canvas, so the
+ * teal layer fades in over the same 300ms handoff instead of cutting in.
  * Dark mode keeps the earlier warm-glow look.
  */
 const NATIVE_BOOTSPLASH_LOGO_SIZE = Platform.select({ ios: 200, android: 288, default: 200 });
@@ -72,18 +72,14 @@ export function SplashView() {
   const textStyle = useAnimatedStyle(() => ({ opacity: textOpacity.value }));
 
   const titleColor = violet ? '#FFFFFF' : theme.colors.text;
-  const taglineColor = violet ? '#FFD36E' : theme.colors.textMuted;
-  const loaderColor = violet ? '#FFD36E' : theme.colors.primary;
+  const taglineColor = violet ? '#E2C382' : theme.colors.textMuted;
+  const loaderColor = violet ? '#E2C382' : theme.colors.primary;
 
   return (
-    <Screen glow={violet ? undefined : 'warm'} contentStyle={styles.container}>
+    <Screen contentStyle={styles.container}>
       {violet ? (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, textStyle]}>
           <LinearGradient colors={[...HERO_GRADIENT]} start={{ x: 0.15, y: 0 }} end={{ x: 0.85, y: 1 }} style={StyleSheet.absoluteFill} />
-          <Sphere3D size={220} tone="saffron" style={{ right: -60, top: 90 }} />
-          <Sphere3D size={64} tone="ruby" style={{ left: 46, top: 170 }} />
-          <Sphere3D size={140} tone="gold" style={{ left: -40, bottom: 140 }} />
-          <Sphere3D size={34} tone="mint" style={{ right: 54, bottom: 230 }} />
         </Animated.View>
       ) : null}
       <Animated.View style={blockStyle}>

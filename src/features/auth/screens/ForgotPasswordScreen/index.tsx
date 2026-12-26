@@ -18,7 +18,7 @@ export function ForgotPasswordScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
 
   return (
-    <Screen glow="warm">
+    <Screen>
       <View style={[styles.header, { paddingHorizontal: theme.spacing.lg }]}>
         <IconButton icon="chevron-left" accessibilityLabel="Go back" onPress={() => navigation.goBack()} />
       </View>

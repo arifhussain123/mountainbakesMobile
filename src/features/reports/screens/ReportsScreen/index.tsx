@@ -120,7 +120,7 @@ export function ReportsScreen() {
 
   const comparison = data?.analytics.comparison;
   const revenueDelta = comparison && comparison.changePct !== null ? { pct: comparison.changePct, direction: comparison.direction } : undefined;
-  // 2026 redesign B23: Revenue, orders, net and expenses sit on the violet hero; the pastel tiles carry the rest.
+  // 2026 redesign B23: Revenue, orders, net and expenses sit on the teal hero; the pastel tiles carry the rest.
   const kpis: KpiItem[] = data
     ? [
         { id: 'avg', label: 'Avg order value', value: formatCurrency(computeAvgOrderValue(data.summary.totalRevenue, data.summary.totalOrders, data.summary.totalCancelled)), icon: 'bar-chart' },
@@ -211,7 +211,7 @@ export function ReportsScreen() {
               onPress={() => packingRangeSheetRef.current?.present()}
               style={[
                 styles.rangeChip,
-                { backgroundColor: theme.colors.cardFill, borderColor: theme.isDark ? theme.colors.border : '#FAEAE1' },
+                { backgroundColor: theme.colors.cardFill, borderColor: theme.isDark ? theme.colors.border : '#D5E5E3' },
               ]}>
               <Icon name="calendar" size={16} color={theme.colors.textFaint} />
               <Text style={[styles.rangeText, { color: theme.colors.text }]} numberOfLines={1}>

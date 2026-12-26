@@ -46,7 +46,7 @@ export function ShopExpensesListScreen() {
 
   const totalText = totalQ.data ? formatCurrency(totalQ.data.amount) : totalQ.isError ? '—' : '…';
 
-  // White on the violet hero (light); the accent's own on-colour on dark mode's flat accent hero.
+  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const onHero = '#FFFFFF';
   const countText = count !== undefined ? ` · ${count} ${count === 1 ? 'expense' : 'expenses'}` : '';
 

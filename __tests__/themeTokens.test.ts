@@ -11,8 +11,9 @@ describe('buildColors', () => {
     const def = ACCENTS[id];
     for (const mode of ['light', 'dark'] as const) {
       const colors = buildColors(mode, id);
-      expect(colors.primary).toBe(def.hex);
-      expect(colors.primaryPressed).toBe(def.pressedHex);
+      const fill = (mode === 'dark' && def.dark) || def;
+      expect(colors.primary).toBe(fill.hex);
+      expect(colors.primaryPressed).toBe(fill.pressedHex);
       expect(colors.primaryText).toBe(def.onAccentText);
     }
   });
@@ -55,19 +56,19 @@ describe('buildColors', () => {
     expect(light.surface).not.toBe(dark.surface);
   });
 
-  it('dark mode is the 2026 redesign\'s midnight theme (same tokens as the web\'s phone-width dark view)', () => {
+  it('dark mode is the teal design on a near-black teal canvas', () => {
     const dark = buildColors('dark', 'orange');
-    expect(dark.background).toBe('#0E0F1F');
-    expect(dark.surface).toBe('#1A1B33');
-    expect(dark.text).toBe('#F3F2FF');
+    expect(dark.background).toBe('#081110');
+    expect(dark.surface).toBe('#10201E');
+    expect(dark.text).toBe('#E9F3F1');
   });
 
-  it('light mode is Red & Gold (same tokens as the website): cream canvas, wine text, crimson accent', () => {
+  it('light mode is deep teal (same tokens as the website): cool off-white canvas, near-black text, teal accent', () => {
     const light = buildColors('light', 'orange');
-    expect(light.background).toBe('#FDF6EE');
-    expect(light.text).toBe('#2A0F14');
-    expect(light.border).toBe('#F0DCCF');
-    expect(light.primary).toBe('#C8102E');
+    expect(light.background).toBe('#F5F8F8');
+    expect(light.text).toBe('#11211F');
+    expect(light.border).toBe('#E1E9E8');
+    expect(light.primary).toBe('#0B5D5A');
   });
 });
 
@@ -83,10 +84,7 @@ describe('ACCENT_LIST', () => {
     expect(ACCENT_LIST.map((a) => a.id)).toEqual(['orange', 'blue', 'green', 'purple', 'rose']);
   });
 
-  // Orange is the 2026 redesign's saffron with WHITE text (as designed) — 3.45:1, which clears
-  // WCAG AA for large/bold text and UI components (3:1) but not body text. It is only used on bold
-  // button/badge labels. Every other accent still has to clear full AA.
-  it('every accent\'s onAccentText clears WCAG AA (>=4.5:1; orange >=3:1) contrast against its own hex', () => {
+  it('every accent\'s onAccentText clears WCAG AA (>=4.5:1) contrast against its own hex', () => {
     const luminance = (hex: string): number => {
       const n = parseInt(hex.replace('#', ''), 16);
       const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
@@ -102,7 +100,7 @@ describe('ACCENT_LIST', () => {
       return (hi + 0.05) / (lo + 0.05);
     };
     for (const def of ACCENT_LIST) {
-      expect(contrast(def.hex, def.onAccentText)).toBeGreaterThanOrEqual(def.id === 'orange' ? 3 : 4.5);
+      expect(contrast(def.hex, def.onAccentText)).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

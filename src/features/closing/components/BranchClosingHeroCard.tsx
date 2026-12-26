@@ -18,9 +18,9 @@ export interface BranchClosingHeroCardProps {
  * working underneath ("cash takings − cash expenses").
  */
 export function BranchClosingHeroCard({ net, sales, expenses, cashInHand, cashSales, cashExpenses }: BranchClosingHeroCardProps) {
-  // White on the violet hero (light); the accent's own on-colour on dark mode's flat accent hero.
+  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const onHero = '#FFFFFF';
-  const honey = '#FFD36E';
+  const honey = '#E2C382';
 
   const cols = [
     { key: 'sales', label: 'Sales', value: formatCurrency(sales), color: onHero },

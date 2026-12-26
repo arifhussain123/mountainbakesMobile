@@ -1,17 +1,23 @@
 /**
- * 2026 redesign ("lavender 3D") — the gradients, pastel tiles and 3D-shape
- * colours that don't fit `ThemeColors`' flat-token shape. Source: the Figma
- * file dTwAoYFfccfAV8o3fjwq9m / `design UIandUX/redesign-2026/common.py`.
- *
- * Both modes use the hero gradient, primary gradient and spheres; the tiles,
- * thumbnails and nav ink have a `_DARK` twin (the mockups' DARK_CSS).
+ * The gradients, stat tiles and shadows that don't fit `ThemeColors`' flat-token
+ * shape. Source: the ERP Figma file's Branch section (deep teal and champagne),
+ * the same values as the website.
  */
 
-/** Primary buttons, the active tab bubble, FABs: raised crimson, top-left → bottom-right. */
-export const PRIMARY_GRADIENT = ['#F0455A', '#C8102E'] as const;
+/** Primary buttons, the active tab and FABs, top-left → bottom-right. */
+export const PRIMARY_GRADIENT = ['#12807A', '#0B5D5A'] as const;
 
-/** Hero/total cards (Sales today, Cash in hand…): violet, 145°. White text on it. */
-export const HERO_GRADIENT = ['#E3263F', '#B8102C', '#7C0A20'] as const;
+/** Hero/total cards (Sales today, Cash in hand…): deep teal, 145°. White text on it. */
+export const HERO_GRADIENT = ['#12807A', '#0D6965', '#084F4C'] as const;
+
+/** The highlight colour on a teal hero (discounts, difference), and expense bars. */
+export const CHAMPAGNE = '#E2C382';
+export const CHAMPAGNE_GRADIENT = ['#E2C382', '#D8B26A'] as const;
+
+/** Horizontal share bars, left → right. */
+export const BAR_GRADIENT = ['#0E6B66', '#4AA9A1'] as const;
+/** Upright bars that are not selected, top → bottom. */
+export const TINT_BAR_GRADIENT = ['#B9DEDA', '#A0D0CA'] as const;
 
 /** Frosted chips nested inside a hero card (white-on-violet). */
 export const HERO_CHIP = {
@@ -21,24 +27,22 @@ export const HERO_CHIP = {
   textMuted: 'rgba(255, 255, 255, 0.80)',
 } as const;
 
-/** Pastel stat tiles — cycle through these (dark navy text on all of them). */
+/** Stat tiles: plain white cards. Five entries so `toneFor` still works. */
 export const PASTEL_TILES = [
-  // Red & Gold: every light tile is the raised white-to-cream card (PastelTile
-  // adds the gold ball and red sphere); five entries so `toneFor` still works.
-  { from: '#FFFFFF', to: '#FFF4EC' },
-  { from: '#FFFFFF', to: '#FFF4EC' },
-  { from: '#FFFFFF', to: '#FFF4EC' },
-  { from: '#FFFFFF', to: '#FFF4EC' },
-  { from: '#FFFFFF', to: '#FFF4EC' },
+  { from: '#FFFFFF', to: '#FFFFFF' },
+  { from: '#FFFFFF', to: '#FFFFFF' },
+  { from: '#FFFFFF', to: '#FFFFFF' },
+  { from: '#FFFFFF', to: '#FFFFFF' },
+  { from: '#FFFFFF', to: '#FFFFFF' },
 ] as const;
 
-/** Dark mode's stat tiles: the same five hues, deep and muted (white text on all). */
+/** Dark mode's stat tiles: the plain dark card. */
 export const PASTEL_TILES_DARK = [
-  { from: '#164A33', to: '#0F3324' }, // mint
-  { from: '#124650', to: '#0C3139' }, // aqua
-  { from: '#5A3F12', to: '#3E2B0B' }, // amber
-  { from: '#3A3175', to: '#28215A' }, // lilac
-  { from: '#5A2453', to: '#3E173A' }, // pink
+  { from: '#10201E', to: '#10201E' },
+  { from: '#10201E', to: '#10201E' },
+  { from: '#10201E', to: '#10201E' },
+  { from: '#10201E', to: '#10201E' },
+  { from: '#10201E', to: '#10201E' },
 ] as const;
 
 /** The tile set for a mode. */
@@ -46,9 +50,9 @@ export function pastelTiles(isDark: boolean) {
   return isDark ? PASTEL_TILES_DARK : PASTEL_TILES;
 }
 
-/** Label/value ink on a stat tile: navy on pastel (light), white on the deep tiles (dark). */
+/** Label/value ink on a stat tile. */
 export function tileInk(isDark: boolean): { text: string; muted: string } {
-  return isDark ? { text: '#FFFFFF', muted: 'rgba(255, 255, 255, 0.62)' } : { text: '#2A0F14', muted: '#7A5A55' };
+  return isDark ? { text: '#E9F3F1', muted: '#A9BDBA' } : { text: '#11211F', muted: '#556664' };
 }
 
 export type PastelTone = 0 | 1 | 2 | 3 | 4;
@@ -60,30 +64,20 @@ export function toneFor(key: string): PastelTone {
   return (Math.abs(h) % PASTEL_TILES.length) as PastelTone;
 }
 
-/** 3D sphere/ball colour stops: highlight → body → shade. */
-export const SPHERES = {
-  saffron: ['#FFF8DC', '#FFD866', '#F0A818', '#A86400'], // gold (Figma "Switch Knob On")
-  ruby: ['#FFFFFF', '#FF8A9A', '#E3263F', '#7C0A20'],
-  mint: ['#F2FFF7', '#A8EBC4', '#3FBF7F', '#1E8C5A'],
-  gold: ['#FFF0A8', '#FFC92E', '#E5A400', '#B37E00'],
-} as const;
-
-export type SphereTone = keyof typeof SPHERES;
-
-/** Warm taupe for inactive bottom-tab icons/labels (light mode). */
-export const NAV_INK = '#7A5A55';
+/** Inactive bottom-tab icons/labels (light mode). */
+export const NAV_INK = '#556664';
 
 /** Inactive bottom-tab icons/labels in dark mode. */
-export const NAV_INK_DARK = '#8A8EB3';
+export const NAV_INK_DARK = '#8CA19E';
 
-/** The selected filter chip in dark mode: a violet pill (light uses midnight navy). */
-export const VIOLET_CHIP_GRADIENT = ['#F0455A', '#A00D25'] as const;
+/** The selected filter chip in dark mode. */
+export const VIOLET_CHIP_GRADIENT = ['#1C8C84', '#0B5D5A'] as const;
 
-/** Violet-tinted soft shadow for light-mode cards. */
+/** Soft shadow for light-mode cards. */
 export const SOFT_SHADOW = {
-  shadowColor: '#7A0C22',
-  shadowOffset: { width: 0, height: 10 },
-  shadowOpacity: 0.1,
-  shadowRadius: 18,
-  elevation: 3,
+  shadowColor: '#11211F',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.05,
+  shadowRadius: 12,
+  elevation: 1,
 } as const;

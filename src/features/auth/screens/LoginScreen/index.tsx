@@ -11,7 +11,7 @@ import { images } from '@/assets';
 import { Routes, type AuthStackParamList } from '@/navigation';
 import { useNetworkStatus } from '@/shared/hooks';
 import { HERO_GRADIENT, useAppTheme, useResponsive } from '@/shared/theme';
-import { Checkbox, Icon, InfoBanner, PasswordField, PillButton, Screen, Sphere3D, TextField } from '@/shared/ui';
+import { Checkbox, Icon, InfoBanner, PasswordField, PillButton, Screen, TextField } from '@/shared/ui';
 import { useAuthStore } from '@/state';
 import { loginSchema, type LoginFormValues } from '../../loginSchema';
 import { mapLoginError } from '../../mapLoginError';
@@ -24,7 +24,7 @@ import { styles } from './styles';
 // read as "shrinking as the keyboard rises").
 const KEYBOARD_SHRINK_RANGE = 150;
 const LOGIN_LOGO_SHRUNK = 48;
-/** Redesign B02c: the violet header is 220pt tall including the status bar (rounded 36 at the bottom, in styles). */
+/** Redesign B02c: the teal header is 220pt tall including the status bar (rounded 36 at the bottom, in styles). */
 const HERO_HEIGHT = 220;
 
 export function LoginScreen() {
@@ -97,12 +97,6 @@ export function LoginScreen() {
   const onHero = theme.isDark ? theme.colors.primaryText : '#FFFFFF';
   const heroContent = (
     <>
-      {theme.isDark ? null : (
-        <>
-          <Sphere3D size={150} tone="saffron" style={{ right: -30, top: 18 }} />
-          <Sphere3D size={70} ring style={{ right: 10, bottom: -34 }} />
-        </>
-      )}
       <View style={[styles.heroInner, { maxWidth, paddingTop: insets.top }]}>
         <Animated.Image source={images.logo} style={[styles.logo, logoAnimatedStyle]} />
         <Animated.Text
@@ -116,8 +110,8 @@ export function LoginScreen() {
   );
 
   return (
-    <Screen glow="none" edges={['bottom', 'left', 'right']}>
-      {/* Light status-bar icons over the violet header; unmounting restores the theme's own style. */}
+    <Screen edges={['bottom', 'left', 'right']}>
+      {/* Light status-bar icons over the teal header; unmounting restores the theme's own style. */}
       <StatusBar barStyle="light-content" />
       <Pressable style={styles.flex} onPress={Keyboard.dismiss} accessible={false}>
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

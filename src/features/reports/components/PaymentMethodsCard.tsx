@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
+import { BAR_GRADIENT, useAppTheme } from '@/shared/theme';
 import { Card } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import type { SalesAnalyticsPaymentMethod } from '@/api';
@@ -12,20 +12,22 @@ export interface PaymentMethodsCardProps {
   onPressMethod?: (method: string) => void;
 }
 
-/** The redesign's second chart colour ("honey"), used for the runner-up method's bar. */
-const HONEY = '#FFD36E';
+/** Champagne, the one warm colour in the graphs. */
+const HONEY = '#D8B26A';
 
 /**
  * 2026 redesign B23 — Payment methods card: per method, "Cash · N orders"
- * against its amount, then a progress bar of its share of revenue (saffron
- * gradient for the biggest, honey for the next). Each row stays tappable
+ * against its amount, then a progress bar of its share of revenue (a teal
+ * gradient for the biggest). Each row stays tappable
  * when `onPressMethod` is wired. Deliberately a Reports-local component, not
  * a reuse of the Dashboard's `PaymentMethodsCard` (that one has no tap action).
  */
 export function PaymentMethodsCard({ methods, onPressMethod }: PaymentMethodsCardProps) {
   const theme = useAppTheme();
-  const palette = [theme.colors.primary, theme.isDark ? theme.colors.secondary : HONEY, theme.colors.secondary, theme.colors.success, theme.colors.info, theme.colors.violet];
-  const track = theme.isDark ? theme.colors.border : '#F8F2EE';
+  const palette = theme.isDark
+    ? [theme.colors.primary, '#84C4BD', HONEY, '#3AA89E', '#8FA3A0', '#A3D3CD']
+    : [theme.colors.primary, '#84C4BD', HONEY, '#3A9A92', '#7B8C8A', '#A3D3CD'];
+  const track = theme.isDark ? theme.colors.border : '#EDF3F2';
   const total = sumPaymentMethodRevenue(methods);
   const sorted = [...methods].sort((a, b) => b.total - a.total);
 
@@ -57,7 +59,7 @@ export function PaymentMethodsCard({ methods, onPressMethod }: PaymentMethodsCar
                 <View style={[styles.track, { backgroundColor: track }]}>
                   {pct > 0 ? (
                     gradient ? (
-                      <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.fill, { width: `${pct}%` }]} />
+                      <LinearGradient colors={[...BAR_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={[styles.fill, { width: `${pct}%` }]} />
                     ) : (
                       <View style={[styles.fill, { width: `${pct}%`, backgroundColor: color }]} />
                     )

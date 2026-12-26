@@ -90,7 +90,7 @@ export function SpecialEventsScreen() {
     });
 
   const next = stats.next;
-  // White on the violet hero (light); the accent's own on-colour on dark mode's flat accent hero.
+  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const onHero = '#FFFFFF';
   const openDemand = (eventId: string) => navigation.navigate(Routes.EVENT_DEMAND, { eventId });
 
@@ -112,7 +112,7 @@ export function SpecialEventsScreen() {
                   <Text style={[styles.eyebrow, { color: onHero, opacity: 0.8 }]}>
                     Next event · {next.daysRemaining === 0 ? 'today' : `in ${next.daysRemaining} days`}
                   </Text>
-                  <Icon name="sparkle" size={20} color={'#FFD36E'} />
+                  <Icon name="sparkle" size={20} color={'#E2C382'} />
                 </View>
                 <Text style={[styles.heroTitle, { color: onHero }]} numberOfLines={2}>
                   {next.name}

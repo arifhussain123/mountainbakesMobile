@@ -1,24 +1,20 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { pastelTiles, useAppTheme, type PastelTone } from '@/shared/theme';
-import { Sphere3D } from '../Sphere3D';
+import { HERO_GRADIENT, pastelTiles, useAppTheme, type PastelTone } from '@/shared/theme';
 
 export interface PastelTileProps extends ViewProps {
   tone: PastelTone;
   /** Render a plain View with the caller's own style instead (e.g. a solid-accent highlight tile). */
   off?: boolean;
+  /** The one leading figure of a group: teal, with white text (`HERO_CHIP`) inside. */
+  strong?: boolean;
 }
 
-/** Navy-on-pastel text colours for a tile's label/sub-line (light mode). Dark tiles: `tileInk(true)`. */
-export const PASTEL_INK = { text: '#2A0F14', muted: '#7A5A55' } as const;
+/** Text colours for a tile's label/sub-line (light mode). Dark tiles: `tileInk(true)`. */
+export const PASTEL_INK = { text: '#11211F', muted: '#556664' } as const;
 
-/**
- * A stat tile. Light (Red & Gold): the raised white-to-cream card with a warm
- * hairline and the Figma card art: a small gold ball and a ruby sphere peeking
- * in at the bottom-right. Dark keeps the deep tones (`PASTEL_TILES_DARK`).
- * Text inside should use `tileInk(theme.isDark)`.
- */
-export function PastelTile({ tone, off, style, children, ...rest }: PastelTileProps) {
+/** A stat tile: a flat card with a thin hairline. Text inside should use `tileInk(theme.isDark)`. */
+export function PastelTile({ tone, off, strong, style, children, ...rest }: PastelTileProps) {
   const theme = useAppTheme();
   if (off) {
     return (
@@ -28,34 +24,22 @@ export function PastelTile({ tone, off, style, children, ...rest }: PastelTilePr
     );
   }
   const t = pastelTiles(theme.isDark)[tone];
-  if (!theme.isDark) {
-    // Android draws the elevation lift outside the clip; iOS drops it (overflow
-    // hidden keeps the ruby sphere inside the rounded corner).
+  const faceBorder = theme.isDark ? theme.colors.cardBorder : '#E1E9E8';
+  if (strong) {
     return (
-      <LinearGradient colors={[t.from, t.to]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[{ borderRadius: 20 }, style, styles.face]} {...rest}>
-        <Sphere3D size={11} style={{ right: 40, bottom: 7 }} />
-        <Sphere3D size={44} tone="ruby" style={{ right: -20, bottom: -20 }} />
+      <LinearGradient colors={[...HERO_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.base, style]} {...rest}>
         {children}
       </LinearGradient>
     );
   }
   return (
-    <LinearGradient colors={[t.from, t.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[{ borderRadius: 20 }, style, { borderWidth: 0 }]} {...rest}>
+    <View style={[styles.base, style, styles.face, { backgroundColor: t.from, borderColor: faceBorder }]} {...rest}>
       {children}
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // Figma "Card": a warm hairline and a soft wine-tinted lift.
-  face: {
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: '#F3E0D5',
-    shadowColor: '#7A0C22',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.1,
-    shadowRadius: 14,
-    elevation: 3,
-  },
+  base: { borderRadius: 20 },
+  face: { borderWidth: 1, shadowColor: '#11211F', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 8, elevation: 1 },
 });

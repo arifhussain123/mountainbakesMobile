@@ -17,7 +17,7 @@ export function DonutRing({ size, stroke, parts, children }: DonutRingProps) {
   const theme = useAppTheme();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const track = theme.isDark ? theme.colors.border : '#FCF2EC';
+  const track = theme.isDark ? theme.colors.border : '#EDF3F2';
   let offset = 0;
 
   return (

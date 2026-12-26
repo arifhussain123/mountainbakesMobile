@@ -23,14 +23,14 @@ export function SmallButton({ label, onPress, kind = 'secondary', size = 'xs', i
   const theme = useAppTheme();
   const palette = {
     soft: {
-      bg: theme.isDark ? `${theme.colors.primary}24` : '#FFEDE5',
-      border: theme.isDark ? 'transparent' : 'rgba(242, 84, 45, 0.15)',
-      ink: theme.isDark ? theme.colors.primary : '#E2471F',
+      bg: theme.isDark ? `${theme.colors.primary}24` : '#E4F1EF',
+      border: theme.isDark ? 'transparent' : 'rgba(11, 93, 90, 0.15)',
+      ink: theme.isDark ? theme.colors.primary : '#0B5D5A',
     },
     secondary: { bg: theme.isDark ? 'transparent' : theme.colors.surface, border: theme.colors.border, ink: theme.colors.text },
     danger: {
-      bg: theme.isDark ? `${theme.colors.danger}24` : '#FDE8E8',
-      border: theme.isDark ? 'transparent' : 'rgba(229, 72, 77, 0.15)',
+      bg: theme.isDark ? `${theme.colors.danger}24` : '#FBE7E8',
+      border: theme.isDark ? 'transparent' : 'rgba(180, 35, 50, 0.15)',
       ink: theme.colors.danger,
     },
   }[kind];

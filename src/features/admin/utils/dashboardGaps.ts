@@ -150,8 +150,8 @@ export function filterStockRows(rows: ProductionCurrentStockRow[], search: strin
 
 /** The web's `--dash-*` colours the production charts below add to `dashboardChartColors`. */
 const EXTRA = {
-  light: { produced: '#7E3E1B', repaired: '#009589', waiting: '#7D6BB0', verified: '#2A669F', other: '#2A669F', none: '#C9C4BC' },
-  dark: { produced: '#B58D47', repaired: '#009B8F', waiting: '#866EC5', verified: '#32669A', other: '#4984BF', none: '#5E554C' },
+  light: { produced: '#3A9A92', repaired: '#84C4BD', waiting: '#7B8F9C', verified: '#1F6470', other: '#1F6470', none: '#C9D5D3' },
+  dark: { produced: '#5CC0B6', repaired: '#A3D3CD', waiting: '#8EA3B0', verified: '#4B95A3', other: '#4B95A3', none: '#3C524F' },
 } as const;
 
 export function liveProductionColors(isDark: boolean) {

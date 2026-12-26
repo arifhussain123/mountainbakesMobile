@@ -21,7 +21,7 @@ const KPI_ICON: Partial<Record<CashSummaryTile['key'], IconName>> = { pending: '
 /**
  * The month-to-date Cash Transfer summary at the top of Cash Transfers
  * (redesign `15 Cash Transfers`), with the same eight server figures as the
- * web's Branch → Cash Transfer Details: Total Transferred on the violet hero
+ * web's Branch → Cash Transfer Details: Total Transferred on the teal hero
  * with its Cash / Easypaisa / Bank split and the separate Fuel figure, then
  * Finance's decision — Awaiting Finance and Approved as pastel kpi tiles, and
  * Rejected beside them once there is any. It always covers this branch's

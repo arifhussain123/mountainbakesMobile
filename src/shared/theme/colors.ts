@@ -48,63 +48,55 @@ export interface ThemeColors {
 type BaseTokens = Omit<ThemeColors, 'primary' | 'primaryText' | 'primaryPressed'>;
 
 /**
- * Red & Gold 3D (2026-12-16; the ERP Figma file 5cjCYJZul139DiQeFqXtgN, page
- * "Red & Gold", same tokens as the website): a cream canvas, white-to-cream
- * raised cards with a warm hairline, dark wine text, a crimson accent and gold
- * highlights. The hero gradient, stat-tile art and 3D spheres live in
+ * Deep teal and champagne (2026-12-26; the ERP Figma file, Branch section, same
+ * tokens as the website): a cool off-white canvas, flat white cards with a thin
+ * hairline, near-black green text, one deep teal accent. Gradients live in
  * `design.ts`.
  */
 const lightBase: BaseTokens = {
-  background: '#FDF6EE',
+  background: '#F5F8F8',
   surface: '#FFFFFF',
   cardFill: '#FFFFFF',
-  cardBorder: '#F3E0D5',
-  text: '#2A0F14',
-  textSecondary: '#7A5A55',
-  textMuted: '#7A5A55',
-  textFaint: '#A88A84',
-  textLabel: '#B9A29C',
-  border: '#F0DCCF',
-  success: '#12A26B',
-  warning: '#C27A0A',
-  danger: '#E5484D',
-  secondary: '#7A0C22',
-  info: '#D01131',
-  infoAlt: '#5B8DEF',
-  violet: '#C8102E',
-  orange: '#F8B92B',
-  lavender: '#F5E1D5',
-  overlay: 'rgba(42, 15, 20, 0.45)',
+  cardBorder: '#E1E9E8',
+  text: '#11211F',
+  textSecondary: '#556664',
+  textMuted: '#556664',
+  textFaint: '#647572',
+  textLabel: '#8FA09E',
+  border: '#E1E9E8',
+  success: '#0A6B4A',
+  warning: '#8A5A00',
+  danger: '#B42332',
+  secondary: '#084744',
+  info: '#1F6470',
+  infoAlt: '#3A9A92',
+  violet: '#0B5D5A',
+  orange: '#D8B26A',
+  lavender: '#A3D3CD',
+  overlay: 'rgba(17, 33, 31, 0.45)',
 };
 
-/**
- * 2026 redesign, dark — the same lavender-3D screens on a midnight canvas
- * (`design UIandUX/redesign-2026/common.py` DARK_CSS; build the mockups with
- * `MB_THEME=dark python3 branch.py branch.html`). Deep-violet cards, light
- * lavender-white text, brighter status colours; the violet hero, saffron
- * buttons and 3D shapes are shared with light (see `design.ts`). Mirrors the
- * web's phone-width `:root.dark` block in frontend/src/app/globals.css.
- */
+/** The same design on a near-black teal canvas; mirrors the website's `.dark` block. */
 const darkBase: BaseTokens = {
-  background: '#0E0F1F',
-  surface: '#1A1B33',
-  cardFill: '#1A1B33',
-  cardBorder: '#2A2B4D',
-  text: '#F3F2FF',
-  textSecondary: '#B7B9D6',
-  textMuted: '#B7B9D6',
-  textFaint: '#8A8EB3',
-  textLabel: '#6E7299',
-  border: '#2D2F52',
+  background: '#081110',
+  surface: '#10201E',
+  cardFill: '#10201E',
+  cardBorder: '#203533',
+  text: '#E9F3F1',
+  textSecondary: '#A9BDBA',
+  textMuted: '#A9BDBA',
+  textFaint: '#8CA19E',
+  textLabel: '#6F8582',
+  border: '#243A37',
   success: '#3DD68C',
   warning: '#F5B544',
   danger: '#FF6B70',
-  secondary: '#8E7CFF',
-  info: '#7AA5FF',
-  infoAlt: '#608CFF',
-  violet: '#B3A6FF',
-  orange: '#FF8A5C',
-  lavender: '#C9BFF0',
+  secondary: '#84C4BD',
+  info: '#6FB7C4',
+  infoAlt: '#8FCAD4',
+  violet: '#5DB9B0',
+  orange: '#E2C382',
+  lavender: '#A3D3CD',
   overlay: 'rgba(0, 0, 0, 0.62)',
 };
 
@@ -114,7 +106,8 @@ export type ThemeMode = 'light' | 'dark';
 export function buildColors(mode: ThemeMode, accent: AccentId): ThemeColors {
   const base = mode === 'dark' ? darkBase : lightBase;
   const a = ACCENTS[accent];
-  return { ...base, primary: a.hex, primaryPressed: a.pressedHex, primaryText: a.onAccentText };
+  const dark = mode === 'dark' ? a.dark : undefined;
+  return { ...base, primary: dark?.hex ?? a.hex, primaryPressed: dark?.pressedHex ?? a.pressedHex, primaryText: a.onAccentText };
 }
 
 /** Default-accent (orange) palettes — kept for any call site that still wants a fixed theme object rather than going through `useTheme()`/`buildColors`. */

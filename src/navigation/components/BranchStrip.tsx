@@ -11,7 +11,7 @@ export interface BranchStripProps {
 /**
  * The role shell's context line (the branch, or "Production · All branches").
  * 2026 redesign `.card.tint`: a rounded lavender card with a home glyph
- * (light), a deep-violet gradient card with a violet hairline (dark). A label, not a picker: `SessionUser.branchId`/
+ * (light), a deep-teal gradient card with a violet hairline (dark). A label, not a picker: `SessionUser.branchId`/
  * `branchName` are singular, with no multi-branch switching in the data model.
  */
 export function BranchStrip({ branchName }: BranchStripProps) {
@@ -31,7 +31,7 @@ export function BranchStrip({ branchName }: BranchStripProps) {
   return (
     <View style={{ paddingHorizontal: ROW_HORIZONTAL_PADDING, marginBottom: BRANCH_STRIP_MARGIN_BOTTOM }}>
       <LinearGradient
-        colors={theme.isDark ? [...DARK_SURFACES.tintCard] : ['#FCF3EE', '#FAEAE0']}
+        colors={theme.isDark ? [...DARK_SURFACES.tintCard] : ['#EEF6F5', '#D5E5E3']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.card, theme.isDark ? { borderWidth: 1, borderColor: DARK_SURFACES.tintCardBorder } : null]}>

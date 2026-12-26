@@ -29,15 +29,22 @@ export interface AccentDef {
   pressedHex: string;
   /** Text/icon color to put ON a fill of `hex` — whichever of white/near-black wins WCAG contrast against it. */
   onAccentText: string;
+  /** Lighter fill for dark mode, where `hex` would sink into the dark card. */
+  dark?: { hex: string; pressedHex: string };
 }
 
 const NEAR_BLACK = '#1C1917';
 
 export const ACCENTS: Record<AccentId, AccentDef> = {
-  // 2026 redesign saffron (#C8102E, gradient start #F0455A). White on it is ~3.5:1 — the design uses it only
-  // for bold/large button and badge text, where that passes WCAG AA-large.
-  // The default accent: Red & Gold's crimson. Its id stays 'orange' so saved choices keep working.
-  orange: { id: 'orange', label: 'Red', hex: '#C8102E', pressedHex: '#A00D25', onAccentText: '#FFFFFF' },
+  // The default accent: the website's deep teal. Its id stays 'orange' so saved choices keep working.
+  orange: {
+    id: 'orange',
+    label: 'Teal',
+    hex: '#0B5D5A',
+    pressedHex: '#084744',
+    onAccentText: '#FFFFFF',
+    dark: { hex: '#1C8C84', pressedHex: '#167069' },
+  },
   blue: { id: 'blue', label: 'Blue', hex: '#2389E2', pressedHex: '#1D74C0', onAccentText: NEAR_BLACK },
   green: { id: 'green', label: 'Green', hex: '#33AC5A', pressedHex: '#2B924C', onAccentText: NEAR_BLACK },
   purple: { id: 'purple', label: 'Purple', hex: '#8E57D8', pressedHex: '#7849B7', onAccentText: '#FFFFFF' },

@@ -3,14 +3,14 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   flex: { flex: 1 },
   scrollContent: { flexGrow: 1 },
-  // Redesign B02c: violet header, rounded 36 at the bottom, content sitting on its bottom edge.
+  // Redesign B02c: teal header, rounded 36 at the bottom, content sitting on its bottom edge.
   hero: {
     borderBottomLeftRadius: 36,
     borderBottomRightRadius: 36,
     overflow: 'hidden',
     justifyContent: 'flex-end',
   },
-  heroLift: { shadowColor: '#D01131', shadowOffset: { width: 0, height: 16 }, shadowOpacity: 0.3, shadowRadius: 24, elevation: 8 },
+  heroLift: { shadowColor: '#0B5D5A', shadowOffset: { width: 0, height: 16 }, shadowOpacity: 0.3, shadowRadius: 24, elevation: 8 },
   heroInner: { width: '100%', alignSelf: 'center', paddingHorizontal: 24, paddingBottom: 28, gap: 14 },
   // width/height/borderRadius come from LoginScreen's keyboard-driven animated style.
   logo: { borderWidth: 4, borderColor: 'rgba(255, 255, 255, 0.95)' },

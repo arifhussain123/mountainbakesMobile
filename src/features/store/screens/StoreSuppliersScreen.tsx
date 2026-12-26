@@ -49,7 +49,7 @@ export function StoreSuppliersScreen() {
         ListHeaderComponent={
           <View style={styles.head}>
             {q.data ? (
-              <HeroSurface plain style={styles.hero}>
+              <HeroSurface style={styles.hero}>
                 {figures.map(([value, label]) => (
                   <View key={label} style={styles.figure}>
                     <Text style={[designType.kpiV, { color: ink }]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>

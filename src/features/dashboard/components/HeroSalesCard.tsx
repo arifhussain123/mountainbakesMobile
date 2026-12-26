@@ -23,7 +23,7 @@ export interface HeroSalesCardProps {
  * Net (sales − expenses), Orders and Avg order in a row underneath.
  */
 export function HeroSalesCard({ periodLabel, sales, netAmount, orders, averageOrder, comparison }: HeroSalesCardProps) {
-  // White on the violet hero (light); the accent's own on-colour on dark mode's flat accent hero.
+  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const onHero = '#FFFFFF';
   const muted = HERO_CHIP.textMuted;
 

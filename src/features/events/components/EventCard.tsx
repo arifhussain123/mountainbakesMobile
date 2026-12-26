@@ -51,7 +51,7 @@ export function EventCard({ event, onPress, index, isLast }: EventCardProps) {
   const theme = useAppTheme();
   const isFirst = index === 0;
   const { day, month } = dateParts(event.eventDate);
-  const blockFill = theme.isDark ? `${theme.colors.primary}1F` : '#FFEDE5';
+  const blockFill = theme.isDark ? `${theme.colors.primary}1F` : '#E4F1EF';
 
   const subParts = event.eventDate
     ? [event.hijriLabel ?? formatDisplayDate(event.eventDate), event.dateIsEstimated ? 'estimated' : null].filter(Boolean)
