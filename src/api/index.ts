@@ -27,3 +27,4 @@ export type { ProductionOrdersDataQuery } from './services/productionOrderServic
 export * from './hooks';
 export * from './types';
 export * from './purchasingTypes';
+export * from './storeTypes';

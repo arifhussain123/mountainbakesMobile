@@ -11,8 +11,8 @@ import { useNavBadges } from '../useNavBadges';
 type DrawerNavigation = Parameters<NavItem['navigate']>[0];
 
 /**
- * What a Super Admin drawer group row opens (Catalog, Branches, Finance,
- * Admin): its pages as drawer rows — the same rows, badges and section labels
+ * What a Super Admin drawer group row opens (Catalog, Branches, Dry Items
+ * Store, Finance, Admin): its pages as drawer rows — the same rows, badges and section labels
  * as the drawer itself, at the drawer's largest row size since there is room.
  * Tapping one goes exactly where its old drawer row did.
  */
@@ -59,6 +59,7 @@ export function SuperAdminHubScreen({ hubKey }: { hubKey: string }) {
 // One per group row, so each drawer screen has a component of its own.
 export const CatalogHubScreen = () => <SuperAdminHubScreen hubKey="catalogHub" />;
 export const BranchesHubScreen = () => <SuperAdminHubScreen hubKey="branchesHub" />;
+export const StoreHubScreen = () => <SuperAdminHubScreen hubKey="storeHub" />;
 export const FinanceHubScreen = () => <SuperAdminHubScreen hubKey="financeHub" />;
 export const AdminHubScreen = () => <SuperAdminHubScreen hubKey="adminHub" />;
 

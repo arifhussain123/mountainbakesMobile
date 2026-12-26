@@ -14,7 +14,9 @@ export type UserRole =
   | 'finance_admin'
   | 'finance_manager'
   | 'accountant'
-  | 'finance_auditor';
+  | 'finance_auditor'
+  // Dry Items Store keeper: sees the Store and nothing else.
+  | 'store_user';
 
 export interface SessionUser {
   id: string;
@@ -3919,13 +3921,14 @@ export type NotificationType =
   | 'purchase_payment'
   | 'purchase_payment_reviewed'
   // Store module (relatedId: the store demand, or the store query for
-  // store_query/store_query_reply). No Store screens in this app yet.
+  // store_query/store_query_reply).
   | 'store_demand'
   | 'store_demand_reviewed'
   | 'store_issue'
   | 'store_issue_received'
   | 'store_query'
-  | 'store_query_reply';
+  | 'store_query_reply'
+  | 'store_purchase_order';
 
 export interface AppNotification {
   id: string;

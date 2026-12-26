@@ -254,7 +254,27 @@ export type SuperAdminDailySaleStackParamList = {
   [Routes.SUPER_ADMIN_DAILY_SALE_DETAIL]: { recordId: string };
 };
 
+/** Dry Items Store — Suppliers and Purchase orders. */
+export type StoreStackParamList = {
+  [Routes.STORE_SUPPLIERS]: undefined;
+  [Routes.STORE_SUPPLIER_DETAIL]: { supplierId: string };
+  [Routes.STORE_ORDERS]: undefined;
+  /** `saved`: what to say on arriving from New order. */
+  [Routes.STORE_ORDER_DETAIL]: { orderId: string; saved?: string };
+  [Routes.STORE_NEW_ORDER]: { supplierId: string } | undefined;
+  [Routes.STORE_RECEIVE_ORDER]: { orderId: string };
+};
+
+export type StoreDrawerParamList = {
+  [Routes.STORE_SUPPLIERS_STACK]: NavigatorScreenParams<StoreStackParamList> | undefined;
+  [Routes.STORE_ORDERS_STACK]: NavigatorScreenParams<StoreStackParamList> | undefined;
+  [Routes.PROFILE]: undefined;
+};
+
 export type SuperAdminDrawerParamList = {
+  [Routes.SUPER_ADMIN_STORE_HUB]: undefined;
+  [Routes.STORE_SUPPLIERS_STACK]: NavigatorScreenParams<StoreStackParamList> | undefined;
+  [Routes.STORE_ORDERS_STACK]: NavigatorScreenParams<StoreStackParamList> | undefined;
   [Routes.SUPER_ADMIN_EVENTS_STACK]: NavigatorScreenParams<SuperAdminEventsStackParamList> | undefined;
   [Routes.SUPER_ADMIN_SUPPORT_STACK]: NavigatorScreenParams<SuperAdminSupportStackParamList> | undefined;
   [Routes.SUPER_ADMIN_LEDGER_STACK]: NavigatorScreenParams<SuperAdminLedgerStackParamList> | undefined;
@@ -297,6 +317,7 @@ export type RootStackParamList = {
   [Routes.PRODUCTION_DRAWER]: NavigatorScreenParams<ProductionDrawerParamList> | undefined;
   [Routes.FINANCE_DRAWER]: NavigatorScreenParams<FinanceDrawerParamList> | undefined;
   [Routes.SUPER_ADMIN_DRAWER]: NavigatorScreenParams<SuperAdminDrawerParamList> | undefined;
+  [Routes.STORE_DRAWER]: NavigatorScreenParams<StoreDrawerParamList> | undefined;
   [Routes.UNSUPPORTED_ROLE]: undefined;
   [Routes.COMING_SOON]: { title: string };
   // Modal, reachable from any screen (Help Desk's own list push there too) —

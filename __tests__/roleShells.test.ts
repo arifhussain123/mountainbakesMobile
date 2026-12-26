@@ -34,6 +34,7 @@ describe('getRoleShell', () => {
     expect(getRoleShell('production_user').route).toBe(Routes.PRODUCTION_DRAWER);
     expect(getRoleShell('accountant').route).toBe(Routes.FINANCE_DRAWER);
     expect(getRoleShell('super_admin').route).toBe(Routes.SUPER_ADMIN_DRAWER);
+    expect(getRoleShell('store_user').route).toBe(Routes.STORE_DRAWER);
     expect(getRoleShell('someone_new').route).toBe(Routes.UNSUPPORTED_ROLE);
     expect(getRoleShell(undefined).route).toBe(Routes.UNSUPPORTED_ROLE);
   });
@@ -91,6 +92,16 @@ describe('role separation', () => {
     expect(accountant.navItems.map((i) => i.key)).toEqual(finance.navItems.map((i) => i.key).filter((k) => k !== 'dailyLedger'));
     expect(accountant.tabItems.map((t) => t.label)).toEqual(['Dashboard', 'Income', 'Payroll', 'More']);
     expect(accountant.navItems.flatMap(targetsOf)).not.toContain(Routes.FINANCE_LEDGER_TAB);
+  });
+
+  it('a Store keeper gets the two Dry Items Store pages and nothing else', () => {
+    const store = ROLE_SHELLS.store_user!;
+    expect(store.navItems.map((i) => i.label)).toEqual(['Suppliers', 'Purchase Orders']);
+    expect(store.navItems.flatMap(targetsOf)).toEqual([Routes.STORE_SUPPLIERS_STACK, Routes.STORE_ORDERS_STACK]);
+    expect(store.tabItems).toEqual([]);
+    for (const role of ['branch_manager', 'production_user', 'finance_admin', 'accountant'] as const) {
+      expect(ROLE_SHELLS[role]!.navItems.flatMap(targetsOf)).not.toContain(Routes.STORE_ORDERS_STACK);
+    }
   });
 
   it('the two shells share no route at all', () => {

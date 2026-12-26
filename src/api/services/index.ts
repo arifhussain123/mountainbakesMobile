@@ -35,6 +35,7 @@ import * as specialEventService from './specialEventService';
 import * as specialOrderService from './specialOrderService';
 import * as stockService from './stockService';
 import * as stockReturnService from './stockReturnService';
+import * as storeService from './storeService';
 import * as supportService from './supportService';
 import * as supplierPaymentsService from './supplierPaymentsService';
 
@@ -76,6 +77,7 @@ export {
   specialOrderService,
   stockService,
   stockReturnService,
+  storeService,
   supportService,
   supplierPaymentsService,
 };

@@ -74,6 +74,7 @@ const ROLE_TONE: Record<UserRole, PillTone> = {
   finance_manager: 'success',
   accountant: 'success',
   finance_auditor: 'success',
+  store_user: 'secondary',
 };
 
 /** Web: `role.replace('_', ' ')`, capitalised. */

@@ -1,4 +1,4 @@
-import { getBusinessDate, queryClient, queryKeys } from '@/api';
+import { STORE_ORDERS_WAITING_QUERY, getBusinessDate, queryClient, queryKeys } from '@/api';
 import type {
   BackupHealth,
   BackupHealthStatus,
@@ -18,6 +18,7 @@ import type {
   ProductionStockListResponse,
   PurchasingSummary,
   SpecialEventListResponse,
+  StorePurchaseOrderPage,
   SupplierPaymentListResponse,
   SupportTicketListResponse,
 } from '@/api';
@@ -216,6 +217,8 @@ export function computeSuperAdminBadges(): NavBadges {
   if (queryClient.getQueryData<MessagingProviderStatus>(queryKeys.messagingProvider())?.live === false) badges.recipientsTestMode = 1;
   // "New" = flagged today. The server keeps no seen/unseen state for an admin.
   if (queryClient.getQueryData<number>(queryKeys.suspiciousSignInCount(today))) badges.suspiciousSignIns = 1;
+
+  setIfPositive(badges, 'storeOrders', queryClient.getQueryData<StorePurchaseOrderPage>(queryKeys.storePurchaseOrders(STORE_ORDERS_WAITING_QUERY))?.counts.pending_approval);
 
   const backup = queryClient.getQueryData<BackupHealth>(queryKeys.backupHealth());
   if (backup && [backup.daily, backup.weekly, backup.monthly].some((t) => BACKUP_ALERT_STATUSES.includes(t.status))) {

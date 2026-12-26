@@ -2,7 +2,7 @@ import type { SessionUser, UserRole } from '@/api/types';
 import { branchScopeLabel } from '@/shared/utils';
 import { useAuthStore } from '@/state';
 import { computeBranchBadges, computeFinanceBadges, computeNoBadges, computeProductionBadges, computeSuperAdminBadges, type NavBadges } from './navBadgeCounts';
-import { ACCOUNTANT_NAV_ITEMS, BRANCH_NAV_ITEMS, FINANCE_NAV_ITEMS, PRODUCTION_NAV_ITEMS, SUPER_ADMIN_NAV_ITEMS, type NavItem } from './navItems';
+import { ACCOUNTANT_NAV_ITEMS, BRANCH_NAV_ITEMS, FINANCE_NAV_ITEMS, PRODUCTION_NAV_ITEMS, STORE_NAV_ITEMS, SUPER_ADMIN_NAV_ITEMS, type NavItem } from './navItems';
 import { Routes } from './routes';
 import { ACCOUNTANT_TAB_ITEMS, BRANCH_TAB_ITEMS, FINANCE_TAB_ITEMS, PRODUCTION_TAB_ITEMS, SUPER_ADMIN_TAB_ITEMS, type TabItem } from './tabItems';
 
@@ -12,6 +12,7 @@ export type ShellRoute =
   | typeof Routes.PRODUCTION_DRAWER
   | typeof Routes.FINANCE_DRAWER
   | typeof Routes.SUPER_ADMIN_DRAWER
+  | typeof Routes.STORE_DRAWER
   | typeof Routes.UNSUPPORTED_ROLE;
 
 export interface RoleShell {
@@ -78,6 +79,8 @@ export const ROLE_SHELLS: Partial<Record<UserRole, RoleShell>> = {
     computeBadges: computeSuperAdminBadges,
     contextLine: () => 'All branches',
   },
+  // The keeper waits on Admin, not the other way round, so no badge and no tab bar.
+  store_user: { ...NO_MENU, route: Routes.STORE_DRAWER, navItems: STORE_NAV_ITEMS, contextLine: () => 'Dry Items Store' },
 };
 
 export function getRoleShell(role: string | null | undefined): RoleShell {

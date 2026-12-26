@@ -14,6 +14,7 @@ export type NavBadgeSource =
   | 'supplierPayments'
   | 'approvals'
   | 'cashTransfers'
+  | 'storeOrders'
   | 'dailyClosing'
   | 'financeSettings'
   | 'supportCenter'
@@ -46,6 +47,7 @@ export interface NavItem {
     | 'salesOrders'
     | 'catalog'
     | 'branches'
+    | 'dryStore'
     | 'planningInsights'
     | 'finance'
     | 'financePeople'
@@ -70,7 +72,7 @@ export interface NavItem {
    */
   activeMatch: { root: string; leaf?: string; exceptLeaves?: string[] };
   /**
-   * A group row (Super Admin's Catalog, Branches, Finance, Admin): `navigate`
+   * A group row (Super Admin's Catalog, Branches, Dry Items Store, Finance, Admin): `navigate`
    * opens a page listing these, the row is active on any of them, and its
    * badge is theirs (`navItemBadge`).
    */
@@ -504,6 +506,28 @@ export const FINANCE_NAV_ITEMS: NavItem[] = [
 /** An Accountant has no Daily Ledger, by the owner's order, 2026-10-28 (the web's ACCOUNTANT_NAV). */
 export const ACCOUNTANT_NAV_ITEMS: NavItem[] = FINANCE_NAV_ITEMS.filter((item) => item.key !== 'dailyLedger');
 
+/** The Store keeper's menu: the two Store pages this app has. */
+export const STORE_NAV_ITEMS: NavItem[] = [
+  {
+    key: 'storeSuppliers',
+    label: 'Suppliers',
+    icon: 'handshake',
+    group: 'dryStore',
+    badgeSource: null,
+    navigate: goToStack(Routes.STORE_SUPPLIERS_STACK),
+    activeMatch: { root: Routes.STORE_SUPPLIERS_STACK },
+  },
+  {
+    key: 'storeOrders',
+    label: 'Purchase Orders',
+    icon: 'file-list',
+    group: 'dryStore',
+    badgeSource: 'storeOrders',
+    navigate: goToStack(Routes.STORE_ORDERS_STACK),
+    activeMatch: { root: Routes.STORE_ORDERS_STACK },
+  },
+];
+
 const superAdminItem = (
   key: string,
   label: string,
@@ -536,7 +560,8 @@ const superAdminItem = (
 /**
  * Every page Super Admin can open: the web's super-admin sidebar, in its
  * order, under eight sections, plus the finance pages the web lets
- * super_admin open (two more sections). Thirty-one is too many drawer rows
+ * super_admin open (two more sections) and the two Dry Items Store pages.
+ * Thirty-four is too many drawer rows
  * for a phone, so the drawer is `SUPER_ADMIN_NAV_ITEMS` below, which lists
  * the daily ones and reaches the rest through four group rows.
  *
@@ -563,6 +588,7 @@ export const SUPER_ADMIN_PAGES: NavItem[] = [
     badgeDot: true,
     badgeTone: 'danger',
   }),
+  ...STORE_NAV_ITEMS,
   superAdminItem('specialEvents', 'Special Events', 'calendar', 'planningInsights', { stack: Routes.SUPER_ADMIN_EVENTS_STACK }, { badgeSource: 'events' }),
   superAdminItem('reports', 'Reports', 'bar-chart', 'planningInsights', { tab: Routes.SUPER_ADMIN_REPORTS_TAB }),
   superAdminItem('financeLedger', 'Finance Ledger', 'book-open', 'finance', { stack: Routes.SUPER_ADMIN_LEDGER_STACK }, { badgeSource: 'approvals', badgeTone: 'muted' }),
@@ -621,9 +647,9 @@ const superAdminHub = (key: string, label: string, icon: IconName, group: NavIte
 });
 
 /**
- * Super Admin's drawer: twelve rows, so it fits a phone at the Branch
+ * Super Admin's drawer: thirteen rows, so it fits a phone at the Branch
  * drawer's row size instead of scrolling. The daily pages are rows of their
- * own; Catalog, Branches, Finance and Admin each open a page listing theirs.
+ * own; Catalog, Branches, Dry Items Store, Finance and Admin each open a page listing theirs.
  */
 export const SUPER_ADMIN_NAV_ITEMS: NavItem[] = [
   page('dashboard'),
@@ -632,6 +658,7 @@ export const SUPER_ADMIN_NAV_ITEMS: NavItem[] = [
   page('dailySaleRecords'),
   superAdminHub('catalogHub', 'Catalog', 'box', 'manage', Routes.SUPER_ADMIN_CATALOG_HUB, ['products', 'categories', 'priceList', 'priceHistory']),
   superAdminHub('branchesHub', 'Branches', 'store', 'manage', Routes.SUPER_ADMIN_BRANCHES_HUB, ['branches', 'branchLocations', 'branchStock']),
+  superAdminHub('storeHub', 'Dry Items Store', 'layers', 'manage', Routes.SUPER_ADMIN_STORE_HUB, ['storeSuppliers', 'storeOrders']),
   page('specialEvents', 'manage'),
   page('reports', 'manage'),
   superAdminHub('financeHub', 'Finance', 'book-open', 'money', Routes.SUPER_ADMIN_FINANCE_HUB, [
@@ -708,6 +735,7 @@ export const GROUP_LABEL: Record<NavItem['group'], string> = {
   salesOrders: 'Sales & orders',
   catalog: 'Catalog',
   branches: 'Branches',
+  dryStore: 'Dry Items Store',
   planningInsights: 'Planning & insights',
   finance: 'Finance',
   financePeople: 'Payroll & partners',

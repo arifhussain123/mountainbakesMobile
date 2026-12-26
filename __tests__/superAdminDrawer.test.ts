@@ -1,7 +1,7 @@
 /**
  * @format
  */
-import { financeCan, getBusinessDate, queryClient, queryKeys } from '@/api';
+import { STORE_ORDERS_WAITING_QUERY, financeCan, getBusinessDate, queryClient, queryKeys } from '@/api';
 import { OPEN_CASH_TRANSFERS_TARGET, PENDING_REVIEW_TARGET } from '@/features/admin/utils/ledgerActions';
 import type { BackupHealth, ProductionOrderListResponse } from '@/api';
 import { ROW_MIN_HEIGHT, computeAvailableListHeight, computeDrawerRowMetrics, countSections } from '@/navigation/components/drawerLayout';
@@ -29,7 +29,7 @@ describe('Super Admin shell', () => {
     expect(shell.contextLine({ role: 'super_admin', branchName: null })).toBe('All branches');
   });
 
-  it('is the 20 web items, in order, under the eight sections, then the web\'s finance pages under two more', () => {
+  it('is the web items, in order, under their sections, then the web\'s finance pages under two more', () => {
     const bySection: Record<string, string[]> = {};
     for (const item of SUPER_ADMIN_PAGES) (bySection[GROUP_LABEL[item.group]] ??= []).push(item.label);
     expect(bySection).toEqual({
@@ -37,6 +37,7 @@ describe('Super Admin shell', () => {
       'Sales & orders': ['Orders', 'Customers', 'Daily Sale Records'],
       Catalog: ['Products', 'Categories', 'Price List', 'Price History'],
       Branches: ['Branches', 'Branch Locations', 'Branch Stock'],
+      'Dry Items Store': ['Suppliers', 'Purchase Orders'],
       'Planning & insights': ['Special Events', 'Reports'],
       Finance: ['Finance Ledger', 'Pending Approvals', 'Cash Transfers', 'Income & Expense', 'Daily Closing'],
       'Payroll & partners': ['Payroll', 'Salary Ledger', 'Partner Transactions', 'Company Transactions'],
@@ -45,8 +46,8 @@ describe('Super Admin shell', () => {
       Admin: ['Users', 'Security', 'Database Backup', 'Settings'],
     });
     expect(Object.keys(bySection)).toEqual([...new Set(SUPER_ADMIN_PAGES.map((i) => GROUP_LABEL[i.group]))]);
-    expect(SUPER_ADMIN_PAGES).toHaveLength(32);
-    expect(new Set(SUPER_ADMIN_PAGES.map((i) => i.key)).size).toBe(32);
+    expect(SUPER_ADMIN_PAGES).toHaveLength(34);
+    expect(new Set(SUPER_ADMIN_PAGES.map((i) => i.key)).size).toBe(34);
   });
 
   it("uses the brief's icons", () => {
@@ -62,6 +63,8 @@ describe('Super Admin shell', () => {
       'store',
       'map-pin',
       'boxes',
+      'handshake',
+      'file-list',
       'calendar',
       'bar-chart',
       'book-open',
@@ -135,6 +138,8 @@ describe('Super Admin shell', () => {
       Routes.SUPER_ADMIN_REPORTS_TAB,
       Routes.PRICE_HISTORY_STACK,
       Routes.RECIPIENTS_STACK,
+      Routes.STORE_SUPPLIERS_STACK,
+      Routes.STORE_ORDERS_STACK,
       ...SHARED_STACKS,
       ...SUPER_ADMIN_SCREENS,
     ]);
@@ -255,6 +260,7 @@ describe('Super Admin badges', () => {
       ['orders', 'orders', 'count', 'accent'],
       ['dailySaleRecords', 'dailySale', 'count', 'muted'],
       ['branchStock', 'branchStockNegative', 'dot', 'danger'],
+      ['storeOrders', 'storeOrders', 'count', 'accent'],
       ['specialEvents', 'events', 'count', 'accent'],
       ['financeLedger', 'approvals', 'count', 'muted'],
       ['supportCenter', 'supportCenter', 'count', 'accent'],
@@ -277,6 +283,15 @@ describe('Super Admin badges', () => {
     queryClient.setQueryData(queryKeys.pendingApprovals(), [{ id: 'a' }]);
     queryClient.setQueryData(['supportTickets', {}], { tickets: [{ status: 'open' }, { status: 'open' }, { status: 'resolved' }], total: 3 });
     expect(computeSuperAdminBadges()).toMatchObject({ orders: 2, approvals: 1, supportCenter: 2 });
+  });
+
+  it('counts the Store orders waiting for approval, on their row and on the Dry Items Store group', () => {
+    const page = (n?: number) => ({ rows: [], total: 0, counts: n ? { pending_approval: n } : {} });
+    queryClient.setQueryData(queryKeys.storePurchaseOrders(STORE_ORDERS_WAITING_QUERY), page());
+    expect(computeSuperAdminBadges()).not.toHaveProperty('storeOrders');
+    queryClient.setQueryData(queryKeys.storePurchaseOrders(STORE_ORDERS_WAITING_QUERY), page(3));
+    expect(computeSuperAdminBadges().storeOrders).toBe(3);
+    expect(navItemBadge(SUPER_ADMIN_NAV_ITEMS.find((i) => i.key === 'storeHub')!, { storeOrders: 3 }).badgeCount).toBe(3);
   });
 
   it('raises the Database Backup red dot when any type is overdue, failed or has never run', () => {
@@ -316,13 +331,13 @@ describe('Super Admin badges', () => {
 });
 
 describe('drawer', () => {
-  it('is twelve rows like the Branch drawer: daily pages as rows, Catalog, Branches, Finance and Admin as group rows', () => {
+  it('is thirteen rows: daily pages as rows; Catalog, Branches, Dry Items Store, Finance and Admin as group rows', () => {
     const bySection: Record<string, string[]> = {};
     for (const item of SUPER_ADMIN_NAV_ITEMS) (bySection[GROUP_LABEL[item.group]] ??= []).push(item.label);
     expect(bySection).toEqual({
       Overview: ['Dashboard'],
       'Sales & orders': ['Orders', 'Customers', 'Daily Sale Records'],
-      Manage: ['Catalog', 'Branches', 'Special Events', 'Reports'],
+      Manage: ['Catalog', 'Branches', 'Dry Items Store', 'Special Events', 'Reports'],
       Money: ['Finance'],
       Support: ['Support Center', 'Recipients'],
       Admin: ['Admin'],
@@ -331,6 +346,7 @@ describe('drawer', () => {
     expect(groups).toEqual({
       Catalog: ['Products', 'Categories', 'Price List', 'Price History'],
       Branches: ['Branches', 'Branch Locations', 'Branch Stock'],
+      'Dry Items Store': ['Suppliers', 'Purchase Orders'],
       Finance: [
         'Finance Ledger', 'Pending Approvals', 'Cash Transfers', 'Income & Expense', 'Daily Closing',
         'Payroll', 'Salary Ledger', 'Partner Transactions', 'Company Transactions',
@@ -340,7 +356,7 @@ describe('drawer', () => {
     });
   });
 
-  it('still reaches every one of the 32 pages, each exactly once', () => {
+  it('still reaches every one of the 34 pages, each exactly once', () => {
     const reached = SUPER_ADMIN_NAV_ITEMS.flatMap((i) => i.children ?? [i]).map((i) => i.key);
     expect([...reached].sort()).toEqual(SUPER_ADMIN_PAGES.map((p) => p.key).sort());
   });

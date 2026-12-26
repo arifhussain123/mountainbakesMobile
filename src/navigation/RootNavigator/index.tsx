@@ -12,6 +12,7 @@ import { AuthNavigator } from '../AuthNavigator';
 import { DrawerNavigator } from '../DrawerNavigator';
 import { FinanceDrawerNavigator } from '../FinanceDrawerNavigator';
 import { ProductionDrawerNavigator } from '../ProductionDrawerNavigator';
+import { StoreDrawerNavigator } from '../StoreDrawerNavigator';
 import { SuperAdminDrawerNavigator } from '../SuperAdminDrawerNavigator';
 import { navigationRef } from '../helpers';
 import { getRoleShell, type ShellRoute } from '../roleShells';
@@ -27,6 +28,7 @@ const SHELL_COMPONENT: Record<ShellRoute, ComponentType> = {
   [Routes.PRODUCTION_DRAWER]: ProductionDrawerNavigator,
   [Routes.FINANCE_DRAWER]: FinanceDrawerNavigator,
   [Routes.SUPER_ADMIN_DRAWER]: SuperAdminDrawerNavigator,
+  [Routes.STORE_DRAWER]: StoreDrawerNavigator,
   [Routes.UNSUPPORTED_ROLE]: UnsupportedRoleView,
 };
 
@@ -65,7 +67,7 @@ function useNavigationTheme(): NavigationTheme {
  * user's role. Which shell a role gets is `ROLE_SHELLS` (`roleShells.ts`), not
  * decided here: `branch_manager` gets the branchApp.md shell, `production_user`
  * mountainbakesProduction.html's, a finance role mountainbakesFinance.html's,
- * super_admin its own, and anything else an explicit "not built for this role"
+ * super_admin and `store_user` their own, and anything else an explicit "not built for this role"
  * screen rather than one it was never designed for.
  *
  * A signed-in user with `mustChangePassword` (an admin reset them to a

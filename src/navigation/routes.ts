@@ -6,6 +6,7 @@ export const Routes = {
   PRODUCTION_DRAWER: 'ProductionDrawer',
   FINANCE_DRAWER: 'FinanceDrawer',
   SUPER_ADMIN_DRAWER: 'SuperAdminDrawer',
+  STORE_DRAWER: 'StoreDrawer',
   UNSUPPORTED_ROLE: 'UnsupportedRole',
   COMING_SOON: 'ComingSoon',
 
@@ -246,4 +247,16 @@ export const Routes = {
   // one record's read-only View. The stack mounts under SUPER_ADMIN_DAILY_SALE.
   SUPER_ADMIN_DAILY_SALE_LIST: 'SuperAdminDailySaleList',
   SUPER_ADMIN_DAILY_SALE_DETAIL: 'SuperAdminDailySaleDetail',
+
+  // Dry Items Store (web /store-suppliers, /store-purchase-orders) — the two
+  // stacks sit in both the Store keeper's drawer and Super Admin's.
+  SUPER_ADMIN_STORE_HUB: 'SuperAdminStoreHub',
+  STORE_SUPPLIERS_STACK: 'StoreSuppliersStack',
+  STORE_ORDERS_STACK: 'StoreOrdersStack',
+  STORE_SUPPLIERS: 'StoreSuppliers',
+  STORE_SUPPLIER_DETAIL: 'StoreSupplierDetail',
+  STORE_ORDERS: 'StoreOrders',
+  STORE_ORDER_DETAIL: 'StoreOrderDetail',
+  STORE_NEW_ORDER: 'StoreNewOrder',
+  STORE_RECEIVE_ORDER: 'StoreReceiveOrder',
 } as const;
