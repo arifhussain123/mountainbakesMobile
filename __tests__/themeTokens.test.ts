@@ -14,7 +14,7 @@ describe('buildColors', () => {
       const fill = (mode === 'dark' && def.dark) || def;
       expect(colors.primary).toBe(fill.hex);
       expect(colors.primaryPressed).toBe(fill.pressedHex);
-      expect(colors.primaryText).toBe(def.onAccentText);
+      expect(colors.primaryText).toBe(fill.onAccentText);
     }
   });
 
@@ -56,11 +56,13 @@ describe('buildColors', () => {
     expect(light.surface).not.toBe(dark.surface);
   });
 
-  it('dark mode is the teal design on a near-black teal canvas', () => {
+  it('dark mode is Night Mint: near-black canvas, green-grey cards, white text, mint accent', () => {
     const dark = buildColors('dark', 'orange');
-    expect(dark.background).toBe('#081110');
-    expect(dark.surface).toBe('#10201E');
-    expect(dark.text).toBe('#E9F3F1');
+    expect(dark.background).toBe('#070B0C');
+    expect(dark.surface).toBe('#18211F');
+    expect(dark.text).toBe('#FFFFFF');
+    expect(dark.primary).toBe('#A7FED9');
+    expect(dark.primaryText).toBe('#07110E');
   });
 
   it('light mode is deep teal (same tokens as the website): cool off-white canvas, near-black text, teal accent', () => {
@@ -101,6 +103,7 @@ describe('ACCENT_LIST', () => {
     };
     for (const def of ACCENT_LIST) {
       expect(contrast(def.hex, def.onAccentText)).toBeGreaterThanOrEqual(4.5);
+      if (def.dark) expect(contrast(def.dark.hex, def.dark.onAccentText)).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

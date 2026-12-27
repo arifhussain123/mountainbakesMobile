@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { G, Path } from 'react-native-svg';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import Animated, {
   runOnJS,
@@ -54,7 +54,7 @@ export function NotchTabBar({ state, descriptors, navigation }: BottomTabBarProp
   const visible = useTabBarVisibility();
 
   const tabCount = tabItems.length;
-  const { tabWidth, bubbleSize, iconSize, notchWidth, notchDepth } = getTabBarLayout(width, tabCount);
+  const { tabWidth, bubbleSize, iconSize, notchWidth, humpHeight } = getTabBarLayout(width, tabCount);
   const totalBarHeight = BAR_CONTENT_HEIGHT + insets.bottom;
 
   const focusedRouteName = state.routes[state.index]?.name;
@@ -79,7 +79,7 @@ export function NotchTabBar({ state, descriptors, navigation }: BottomTabBarProp
   // else. The spring only runs for ~300ms on an infrequent tab switch, so the
   // extra JS-thread re-renders during that window cost nothing noticeable.
   const [pathD, setPathD] = useState(() =>
-    buildNotchBarPath({ width, height: totalBarHeight, notchX: initialNotchX, notchWidth, notchDepth, cornerRadius: CORNER_RADIUS }),
+    buildNotchBarPath({ width, height: totalBarHeight, notchX: initialNotchX, notchWidth, notchDepth: -humpHeight, cornerRadius: CORNER_RADIUS }),
   );
 
   useEffect(() => {
@@ -92,10 +92,10 @@ export function NotchTabBar({ state, descriptors, navigation }: BottomTabBarProp
     () => notchX.value,
     (current, previous) => {
       if (current === previous) return;
-      const d = buildNotchBarPath({ width, height: totalBarHeight, notchX: current, notchWidth, notchDepth, cornerRadius: CORNER_RADIUS });
+      const d = buildNotchBarPath({ width, height: totalBarHeight, notchX: current, notchWidth, notchDepth: -humpHeight, cornerRadius: CORNER_RADIUS });
       runOnJS(setPathD)(d);
     },
-    [width, totalBarHeight, notchWidth, notchDepth],
+    [width, totalBarHeight, notchWidth, humpHeight],
   );
 
   useEffect(() => {
@@ -142,8 +142,11 @@ export function NotchTabBar({ state, descriptors, navigation }: BottomTabBarProp
 
   return (
     <Animated.View style={[styles.container, containerStyle, { height: totalBarHeight }]} pointerEvents="box-none">
-      <Svg width={width} height={totalBarHeight} style={StyleSheet.absoluteFill}>
+      {/* Drawn taller than the bar, so the hump above its top edge is not cut off. */}
+      <Svg width={width} height={totalBarHeight + humpHeight + 1} style={[styles.shape, { top: -humpHeight - 1 }]} pointerEvents="none">
+        <G y={humpHeight + 1}>
         <Path d={pathD} fill={theme.isDark ? DARK_SURFACES.tabbar : theme.colors.surface} stroke={theme.isDark ? theme.colors.cardBorder : theme.colors.border} strokeWidth={1} />
+        </G>
       </Svg>
 
       <View style={[styles.row, { height: BAR_CONTENT_HEIGHT }]}>
@@ -185,5 +188,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     overflow: 'visible',
   },
+  shape: { position: 'absolute', left: 0 },
   row: { flexDirection: 'row' },
 });

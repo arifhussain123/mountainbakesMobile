@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { DARK_SURFACES, useAppTheme } from '@/shared/theme';
+import { DARK_SURFACES, MINT_INK, useAppTheme } from '@/shared/theme';
 import { Icon, TextField } from '@/shared/ui';
 import { SUPPORTED_REFERENCE_PREFIXES } from '../schemas';
 
@@ -15,7 +15,7 @@ export interface ReferenceIdFieldProps {
 /** Reference ID input + Find + "Pick from recent" — auto-uppercase/trim happens on submit (`schemas.ts#normalizeReferenceId`), not as-you-type, so a branch manager can still see exactly what they typed while typing it. */
 export function ReferenceIdField({ value, onChangeText, onFind, onOpenRecent, isLookingUp, error }: ReferenceIdFieldProps) {
   const theme = useAppTheme();
-  const findInk = '#FFFFFF';
+  const findInk = theme.isDark ? MINT_INK : '#FFFFFF';
 
   return (
     // TextField brings its own 16pt top margin; New Query lays its sections out with a gap instead.

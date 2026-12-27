@@ -67,7 +67,7 @@ export function PageBanner({ title, greet, note, actions = [] }: PageBannerProps
       </View>
       <View style={styles.body}>
         <View style={styles.pill}>
-          <View style={[styles.dot, { backgroundColor: theme.colors.primary }]} />
+          <View style={[styles.dot, { backgroundColor: '#0B5D5A' }]} />
           <Text style={styles.pillText} numberOfLines={1}>{bannerClock(now)}</Text>
         </View>
         <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }]} numberOfLines={2}>
@@ -90,7 +90,7 @@ export function PageBanner({ title, greet, note, actions = [] }: PageBannerProps
                     styles.button,
                     { backgroundColor: a.main ? theme.colors.primary : '#FFFFFF', opacity: pressed ? 0.85 : 1 },
                   ]}>
-                  {a.main ? <AccentFill borderRadius={14} /> : null}
+                  {a.main ? <AccentFill borderRadius={16} /> : null}
                   {a.loading ? <ActivityIndicator size="small" color={ink} /> : <Icon name={a.icon} size={18} color={ink} />}
                   <Text style={[styles.buttonText, { color: ink }]} numberOfLines={1}>{a.label}</Text>
                 </Pressable>
@@ -104,7 +104,7 @@ export function PageBanner({ title, greet, note, actions = [] }: PageBannerProps
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 20, borderWidth: 1, overflow: 'hidden' },
+  card: { borderRadius: 24, borderWidth: 1, overflow: 'hidden' },
   photoBox: { position: 'absolute', top: 0, left: 0, right: 0, height: PHOTO_HEIGHT },
   photo: { width: '100%', height: PHOTO_HEIGHT },
   body: { paddingTop: PHOTO_HEIGHT - 20, paddingHorizontal: 16, paddingBottom: 16 },
@@ -114,6 +114,6 @@ const styles = StyleSheet.create({
   title: { marginTop: 10, fontSize: 28, lineHeight: 34, fontWeight: '700', letterSpacing: -0.6 },
   note: { marginTop: 4, fontSize: 14, lineHeight: 20, fontWeight: '500' },
   actions: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  button: { flex: 1, minWidth: 0, height: 44, borderRadius: 14, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  button: { flex: 1, minWidth: 0, height: 46, borderRadius: 16, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   buttonText: { fontSize: 14, fontWeight: '600', flexShrink: 1 },
 });

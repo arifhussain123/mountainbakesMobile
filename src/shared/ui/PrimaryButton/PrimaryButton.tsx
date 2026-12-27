@@ -30,13 +30,12 @@ export function PrimaryButton({ label, onPress, loading, disabled, inactive, tes
         styles.base,
         {
           backgroundColor: theme.colors.primary,
-          // 2026 redesign: a full pill with the saffron gradient and a soft glow (both modes).
-          borderRadius: theme.radii.pill,
+          borderRadius: theme.radii.md,
           opacity: isDisabled || inactive ? 0.5 : pressed ? 0.85 : 1,
         },
         isDisabled || inactive ? null : ACCENT_GLOW,
       ]}>
-      <AccentFill borderRadius={999} />
+      <AccentFill borderRadius={16} />
       {loading ? (
         <ActivityIndicator color={theme.colors.primaryText} />
       ) : (
@@ -48,7 +47,7 @@ export function PrimaryButton({ label, onPress, loading, disabled, inactive, tes
 
 const styles = StyleSheet.create({
   base: {
-    height: 52,
+    height: 54,
     alignItems: 'center',
     justifyContent: 'center',
   },

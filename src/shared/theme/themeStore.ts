@@ -33,8 +33,8 @@ interface ThemeState {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
-      // 2026 redesign: the lavender light theme is the app's look; Dark stays one tap away.
-      mode: 'light',
+      // Night Mint: the dark theme is the app's look; Light stays one tap away.
+      mode: 'dark',
       accent: DEFAULT_ACCENT,
       hydrated: false,
       setHydrated: () => set({ hydrated: true }),
@@ -49,13 +49,12 @@ export const useThemeStore = create<ThemeState>()(
       name: 'mountainbakes.theme',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ mode: state.mode, accent: state.accent }),
-      // v1 (2026 redesign): installs still on the old untouched default ('system', which
-      // resolved to dark on most phones) move to the new light look once. An explicit
-      // 'dark' or 'light' choice is kept.
-      version: 1,
+      // v2 (Night Mint): every install moves to the new dark look once; what the
+      // user picks after that is kept.
+      version: 2,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as { mode?: ThemeModeSetting; accent?: AccentId };
-        if (version < 1 && (state.mode == null || state.mode === 'system')) state.mode = 'light';
+        if (version < 2) state.mode = 'dark';
         return state as ThemeState;
       },
       onRehydrateStorage: () => (state) => {

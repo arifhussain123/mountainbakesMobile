@@ -14,11 +14,11 @@ const THUMBS = [
 
 /** Dark mode: the same cycle, deep. */
 const THUMBS_DARK = [
-  ['#17403C', '#12322F'],
-  ['#1B4A46', '#153A37'],
+  ['#1D4A3C', '#17332B'],
+  ['#37345C', '#282645'],
   ['#4A3B1C', '#392D15'],
-  ['#1B424B', '#15343B'],
-  ['#213532', '#1A2A28'],
+  ['#1F4459', '#183344'],
+  ['#2C3A36', '#222D2A'],
 ] as const;
 
 export interface ListThumbProps {

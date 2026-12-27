@@ -6,7 +6,7 @@ export interface PastelTileProps extends ViewProps {
   tone: PastelTone;
   /** Render a plain View with the caller's own style instead (e.g. a solid-accent highlight tile). */
   off?: boolean;
-  /** The one leading figure of a group: teal, with white text (`HERO_CHIP`) inside. */
+  /** The one leading figure of a group: mint, with dark text (`HERO_CHIP`) inside. */
   strong?: boolean;
 }
 

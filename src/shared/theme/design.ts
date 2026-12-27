@@ -1,30 +1,39 @@
 /**
  * The gradients, stat tiles and shadows that don't fit `ThemeColors`' flat-token
- * shape. Source: the ERP Figma file's Branch section (deep teal and champagne),
- * the same values as the website.
+ * shape. Source: the ERP Figma file, page "Mobile App – Night Mint".
  */
 
-/** Primary buttons, the active tab and FABs, top-left → bottom-right. */
-export const PRIMARY_GRADIENT = ['#12807A', '#0B5D5A'] as const;
+/** Text and icons on a mint surface. */
+export const MINT_INK = '#07110E';
 
-/** Hero/total cards (Sales today, Cash in hand…): deep teal, 145°. White text on it. */
-export const HERO_GRADIENT = ['#12807A', '#0D6965', '#084F4C'] as const;
+/** Primary buttons and FABs, top-left → bottom-right. Text on it: `colors.primaryText`. */
+const PRIMARY_GRADIENT_LIGHT = ['#12807A', '#0B5D5A'] as const;
+const PRIMARY_GRADIENT_DARK = ['#A7FED9', '#7DF5C6'] as const;
+export function primaryGradient(isDark: boolean): string[] {
+  return [...(isDark ? PRIMARY_GRADIENT_DARK : PRIMARY_GRADIENT_LIGHT)];
+}
 
-/** The highlight colour on a teal hero (discounts, difference), and expense bars. */
+/** Hero/total cards (Sales today, Cash in hand…): bright mint fading to near-white, in both modes. `MINT_INK` text on it. */
+export const HERO_GRADIENT = ['#A7FED9', '#CFFFEB', '#F2FFF9'] as const;
+
+/** The highlight colour on a mint hero (discounts, difference). */
+export const HERO_HIGHLIGHT = '#8A1F2A';
+
+/** Expense bars. */
 export const CHAMPAGNE = '#E2C382';
 export const CHAMPAGNE_GRADIENT = ['#E2C382', '#D8B26A'] as const;
 
 /** Horizontal share bars, left → right. */
-export const BAR_GRADIENT = ['#0E6B66', '#4AA9A1'] as const;
+export const BAR_GRADIENT = ['#12E2A3', '#A7FED9'] as const;
 /** Upright bars that are not selected, top → bottom. */
 export const TINT_BAR_GRADIENT = ['#B9DEDA', '#A0D0CA'] as const;
 
-/** Frosted chips nested inside a hero card (white-on-violet). */
+/** Frosted chips nested inside a hero card (dark text). */
 export const HERO_CHIP = {
-  fill: 'rgba(255, 255, 255, 0.16)',
-  border: 'rgba(255, 255, 255, 0.22)',
-  text: '#FFFFFF',
-  textMuted: 'rgba(255, 255, 255, 0.80)',
+  fill: 'rgba(7, 17, 14, 0.08)',
+  border: 'rgba(7, 17, 14, 0.14)',
+  text: '#07110E',
+  textMuted: 'rgba(7, 17, 14, 0.72)',
 } as const;
 
 /** Stat tiles: plain white cards. Five entries so `toneFor` still works. */
@@ -38,11 +47,11 @@ export const PASTEL_TILES = [
 
 /** Dark mode's stat tiles: the plain dark card. */
 export const PASTEL_TILES_DARK = [
-  { from: '#10201E', to: '#10201E' },
-  { from: '#10201E', to: '#10201E' },
-  { from: '#10201E', to: '#10201E' },
-  { from: '#10201E', to: '#10201E' },
-  { from: '#10201E', to: '#10201E' },
+  { from: '#18211F', to: '#18211F' },
+  { from: '#18211F', to: '#18211F' },
+  { from: '#18211F', to: '#18211F' },
+  { from: '#18211F', to: '#18211F' },
+  { from: '#18211F', to: '#18211F' },
 ] as const;
 
 /** The tile set for a mode. */
@@ -52,7 +61,7 @@ export function pastelTiles(isDark: boolean) {
 
 /** Label/value ink on a stat tile. */
 export function tileInk(isDark: boolean): { text: string; muted: string } {
-  return isDark ? { text: '#E9F3F1', muted: '#A9BDBA' } : { text: '#11211F', muted: '#556664' };
+  return isDark ? { text: '#FFFFFF', muted: '#A9B8B4' } : { text: '#11211F', muted: '#556664' };
 }
 
 export type PastelTone = 0 | 1 | 2 | 3 | 4;
@@ -68,10 +77,10 @@ export function toneFor(key: string): PastelTone {
 export const NAV_INK = '#556664';
 
 /** Inactive bottom-tab icons/labels in dark mode. */
-export const NAV_INK_DARK = '#8CA19E';
+export const NAV_INK_DARK = '#A9B8B4';
 
 /** The selected filter chip in dark mode. */
-export const VIOLET_CHIP_GRADIENT = ['#1C8C84', '#0B5D5A'] as const;
+export const VIOLET_CHIP_GRADIENT = ['#BDB7FF', '#AEA7FE'] as const;
 
 /** Soft shadow for light-mode cards. */
 export const SOFT_SHADOW = {

@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { midnightFill, useAppTheme } from '@/shared/theme';
+import { midnightFill, midnightInk, useAppTheme } from '@/shared/theme';
 import { Icon, type IconName } from '../Icon';
 
 export interface PagerButtonProps {
@@ -31,7 +31,7 @@ export function PagerButton({ label, icon, active, disabled, onPress, accessibil
       {icon ? (
         <Icon name={icon} size={16} color={theme.colors.textSecondary} />
       ) : (
-        <Text style={[styles.text, { color: active ? '#FFFFFF' : theme.colors.textSecondary }]}>{label}</Text>
+        <Text style={[styles.text, { color: active ? midnightInk(theme) : theme.colors.textSecondary }]}>{label}</Text>
       )}
     </Pressable>
   );

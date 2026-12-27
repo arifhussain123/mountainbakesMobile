@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { midnightFill, useAppTheme } from '@/shared/theme';
+import { midnightFill, midnightInk, useAppTheme } from '@/shared/theme';
 import { useClosingStockHistogram } from '../hooks';
 import type { StockRow } from '@/api';
 
@@ -21,9 +21,9 @@ export function ClosingStockHistogram({ rows }: ClosingStockHistogramProps) {
   const theme = useAppTheme();
   const dotPalette = [theme.colors.secondary, theme.colors.lavender, theme.colors.success, theme.colors.infoAlt, theme.colors.orange, theme.colors.violet];
   const [selected, setSelected] = useState<string[]>([]);
-  // The selected chip: a midnight pill on light (as FilterChipRow), the accent on dark.
+  // The selected chip: a midnight pill on light (as FilterChipRow), lavender on dark.
   const chipOn = midnightFill(theme);
-  const chipOnInk = '#FFFFFF';
+  const chipOnInk = midnightInk(theme);
 
   const toggle = (productId: string) => {
     setSelected((prev) => (prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]));

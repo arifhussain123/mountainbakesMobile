@@ -17,7 +17,7 @@ export function useStoreHeaderActions(): AppHeaderAction[] {
   return [useNotificationBellAction(), { icon: 'menu', onPress: openDrawer, accessibilityLabel: 'Open menu' }];
 }
 
-/** The red card on top of a supplier or an order. */
+/** The mint card on top of a supplier or an order. */
 export function StoreHero({ title, lines, phone, figure, figureLabel, badge }: { title: string; lines: string[]; phone?: string | null; figure: string; figureLabel?: string; badge?: ReactNode }) {
   const { ink, muted } = useHeroInk();
   return (
@@ -64,7 +64,7 @@ export function StoreRow({ title, sub, value, first, children }: { title: string
   );
 }
 
-/** A few bars with their figures; the newest is crimson. */
+/** A few bars with their figures; the newest is brightest. */
 export function StoreBars({ rows }: { rows: Array<{ key: string; label: string; value: number }> }) {
   const theme = useAppTheme();
   const max = Math.max(1, ...rows.map((r) => r.value));
@@ -76,7 +76,7 @@ export function StoreBars({ rows }: { rows: Array<{ key: string; label: string; 
         return (
           <View key={r.key} style={styles.bar} accessible accessibilityLabel={`${r.label}: ${text || 0} rupees`}>
             <Text style={[styles.barValue, { color: theme.colors.text }]} numberOfLines={1} adjustsFontSizeToFit>{text}</Text>
-            <View style={[styles.barFill, { height: Math.max(r.value ? 3 : 0, (r.value / max) * 90), backgroundColor: last ? '#0B5D5A' : theme.isDark ? '#2C5B56' : '#A9D6D0' }]} />
+            <View style={[styles.barFill, { height: Math.max(r.value ? 3 : 0, (r.value / max) * 90), backgroundColor: last ? theme.colors.primary : theme.isDark ? '#3B6658' : '#A9D6D0' }]} />
             <Text style={[designType.xs, { color: theme.colors.textSecondary }]} numberOfLines={1}>{r.label}</Text>
           </View>
         );
@@ -89,7 +89,8 @@ export const pageStyle = { padding: 16, paddingBottom: 40, gap: 14 } as const;
 
 const styles = StyleSheet.create({
   hero: { gap: 3 },
-  badge: { alignSelf: 'flex-start', marginBottom: 6 },
+  // Dark behind the pill: its bright dark-mode text would not read on the mint card.
+  badge: { alignSelf: 'flex-start', marginBottom: 6, borderRadius: 12, backgroundColor: '#07110E' },
   phone: { textDecorationLine: 'underline', paddingVertical: 8 },
   figure: { marginTop: 6 },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 12 },

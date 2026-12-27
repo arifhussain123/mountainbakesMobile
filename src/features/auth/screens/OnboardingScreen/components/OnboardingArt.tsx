@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { HERO_GRADIENT, useAppTheme } from '@/shared/theme';
+import { primaryGradient, useAppTheme } from '@/shared/theme';
 import { Icon } from '@/shared/ui';
 import type { OnboardingArt as ArtKind } from '../onboardingContent';
 
@@ -41,7 +41,7 @@ export function OnboardingArt({ art, height }: OnboardingArtProps) {
             <Icon name={art === 'orders' ? 'orders' : 'store'} size={68} color={theme.colors.primaryText} />
           </View>
         ) : (
-          <LinearGradient colors={[HERO_GRADIENT[0], HERO_GRADIENT[2]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.tile, styles.tileLift]}>
+          <LinearGradient colors={primaryGradient(false)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.tile, styles.tileLift]}>
             <Icon name={art === 'orders' ? 'orders' : 'store'} size={68} color="#FFFFFF" />
           </LinearGradient>
         )}

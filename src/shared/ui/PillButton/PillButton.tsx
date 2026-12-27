@@ -58,11 +58,11 @@ export function PillButton({ label, onPress, showArrow, loading, disabled, testI
         onPress={isDisabled ? undefined : handlePress}
         style={[
           styles.base,
-          { backgroundColor: theme.colors.primary, borderRadius: theme.radii.pill, opacity: isDisabled ? 0.5 : 1 },
+          { backgroundColor: theme.colors.primary, borderRadius: theme.radii.md, opacity: isDisabled ? 0.5 : 1 },
           isDisabled ? null : ACCENT_GLOW,
           height !== undefined ? { height } : null,
         ]}>
-        <AccentFill borderRadius={999} />
+        <AccentFill borderRadius={16} />
         {loading ? (
           <ActivityIndicator color={theme.colors.primaryText} />
         ) : (
@@ -71,7 +71,7 @@ export function PillButton({ label, onPress, showArrow, loading, disabled, testI
               {label}
             </Text>
             {showArrow ? (
-              <View style={[styles.chip, { backgroundColor: 'rgba(255, 255, 255, 0.24)' }]}>
+              <View style={[styles.chip, { backgroundColor: theme.isDark ? 'rgba(7, 17, 14, 0.12)' : 'rgba(255, 255, 255, 0.24)' }]}>
                 <Icon name="arrow-up-right" size={16} color={theme.colors.primaryText} />
               </View>
             ) : null}
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     top: 5,
     bottom: 5,
     aspectRatio: 1,
-    borderRadius: 999,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },

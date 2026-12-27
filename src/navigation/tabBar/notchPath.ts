@@ -5,7 +5,7 @@ export interface NotchPathParams {
   notchX: number;
   /** Full width of the notch opening. */
   notchWidth?: number;
-  /** How far the notch dips down from the top edge. */
+  /** How far the notch dips down from the top edge. Negative raises a hump above it instead. */
   notchDepth?: number;
   /** Top-left/top-right corner radius of the bar itself. */
   cornerRadius?: number;

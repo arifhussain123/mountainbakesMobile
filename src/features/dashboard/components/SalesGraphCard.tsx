@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View, type DimensionValue } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Svg, { Defs, Line, LinearGradient as SvgGradient, Path, Rect, Stop } from 'react-native-svg';
-import { HERO_CHIP } from '@/shared/theme';
 import { Icon } from '@/shared/ui';
+import { DonutRing } from './DonutRing';
 import { axisMax, compact, KIND_OPTIONS, smoothPath, topPoint, type GraphKind, type GraphPoint, type GraphSettings } from '../graphModel';
 
 export interface SalesGraphStat {
@@ -17,6 +17,8 @@ export interface SalesGraphCardProps {
   total: string;
   /** "4.6% less than yesterday by this time". */
   change: string | null;
+  /** This period's sales against the other one's, drawn as a ring. */
+  ring?: { pct: number; label: string } | null;
   stats: SalesGraphStat[];
   points: GraphPoint[];
   names: { value: string; top: string; before: string | null };
@@ -33,19 +35,31 @@ export interface SalesGraphCardProps {
 
 /**
  * The dark sales card (Figma "New Graphs"): the period's sales, then the graph
- * by hour or by day. Darker than the other hero cards, so the pale columns
- * stand out on it, and the same in light and dark mode.
+ * by hour or by day. Dark, so the glowing columns stand out on it, and the same in light and dark mode.
  */
-export function SalesGraphCard({ title, total, change, stats, points, names, settings, onKindChange, onOpenSettings, onExport, exporting, money, state, onRetry }: SalesGraphCardProps) {
+export function SalesGraphCard({ title, total, change, ring, stats, points, names, settings, onKindChange, onOpenSettings, onExport, exporting, money, state, onRetry }: SalesGraphCardProps) {
   const line = settings.kind === 'line';
   return (
-    <LinearGradient colors={['#0D5B57', '#07302E']} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={styles.card}>
-      <View>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.big} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-          {total}
-        </Text>
-        {change ? <Text style={styles.change}>{change}</Text> : null}
+    <LinearGradient colors={['#1F4338', '#18211F']} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={styles.card}>
+      <View style={styles.top}>
+        <View style={styles.topText}>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.big} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+            {total}
+          </Text>
+          {change ? <Text style={styles.change}>{change}</Text> : null}
+        </View>
+        {ring ? (
+          <View accessible accessibilityLabel={`${Math.round(ring.pct)} percent of ${ring.label} so far`}>
+            <DonutRing size={92} stroke={9} track="#2C3A36" parts={[{ pct: ring.pct, color: '#12E2A3' }]}>
+              <Text style={styles.ringPct}>{Math.round(ring.pct)}%</Text>
+              <Text style={styles.ringNote} numberOfLines={1}>
+                of {ring.label}
+              </Text>
+              <Text style={styles.ringNote}>so far</Text>
+            </DonutRing>
+          </View>
+        ) : null}
       </View>
       <View style={styles.stats}>
         {stats.map((s) => (
@@ -105,9 +119,9 @@ export function SalesGraphCard({ title, total, change, stats, points, names, set
       ) : (
         <>
           <View style={styles.legend}>
-            <Key color={line ? '#E9C987' : '#5FB3AB'} line={line} label={names.value} />
-            {settings.markTop && !line ? <Key color="#E5C78C" label={names.top} /> : null}
-            {names.before ? <Key color={line ? '#84C4BD' : '#FFFFFF'} line label={names.before} /> : null}
+            <Key color={line ? '#A7FED9' : '#12E2A3'} line={line} label={names.value} />
+            {settings.markTop && !line ? <Key color="#AEA7FE" label={names.top} /> : null}
+            {names.before ? <Key color="#7DD0FF" line label={names.before} /> : null}
           </View>
           <Plot points={points} settings={settings} before={names.before} money={money} label={title} />
         </>
@@ -182,30 +196,30 @@ function Plot({ points, settings, before, money, label }: { points: GraphPoint[]
             <Svg width={width} height={HEIGHT} style={styles.svg}>
               <Defs>
                 <SvgGradient id="mbBar" x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor="#8FD0C9" />
-                  <Stop offset="1" stopColor="#3A9A92" />
+                  <Stop offset="0" stopColor="#A7FED9" />
+                  <Stop offset="1" stopColor="#12E2A3" stopOpacity="0.55" />
                 </SvgGradient>
                 <SvgGradient id="mbTop" x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor="#F1D9A4" />
-                  <Stop offset="1" stopColor="#D8B26A" />
+                  <Stop offset="0" stopColor="#CFCBFF" />
+                  <Stop offset="1" stopColor="#AEA7FE" />
                 </SvgGradient>
                 <SvgGradient id="mbFade" x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor="#E9C987" stopOpacity="0.35" />
-                  <Stop offset="1" stopColor="#E9C987" stopOpacity="0" />
+                  <Stop offset="0" stopColor="#12E2A3" stopOpacity="0.35" />
+                  <Stop offset="1" stopColor="#12E2A3" stopOpacity="0" />
                 </SvgGradient>
               </Defs>
               {settings.grid ? [0, 1, 2, 3].map((i) => <Line key={i} x1="0" x2={width} y1={(HEIGHT / 4) * i + 0.5} y2={(HEIGHT / 4) * i + 0.5} stroke="#FFFFFF" strokeOpacity="0.12" />) : null}
               <Line x1="0" x2={width} y1={HEIGHT - 0.5} y2={HEIGHT - 0.5} stroke="#FFFFFF" strokeOpacity="0.25" />
               {line ? (
                 <>
-                  {other.length > 1 ? <Path d={smoothPath(other)} stroke="#84C4BD" strokeWidth="2" strokeLinecap="round" fill="none" /> : null}
+                  {other.length > 1 ? <Path d={smoothPath(other)} stroke="#7DD0FF" strokeWidth="2" strokeLinecap="round" fill="none" /> : null}
                   {now.length > 1 ? <Path d={`${nowPath} L${now[now.length - 1].x},${HEIGHT} L${now[0].x},${HEIGHT} Z`} fill="url(#mbFade)" /> : null}
-                  <Path d={nowPath} stroke="#E9C987" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  <Path d={nowPath} stroke="#A7FED9" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
                 </>
               ) : (
                 points.map((p, i) => (p.value ? <Path key={p.key} d={barPath(x(i) - bar / 2, bar, y(p.value))} fill={settings.markTop && p === top ? 'url(#mbTop)' : 'url(#mbBar)'} /> : null))
               )}
-              {!line ? points.map((p, i) => (p.before ? <Rect key={p.key} x={x(i) - bar / 2 - 1} y={y(p.before) - 1.5} width={bar + 2} height="3" rx="1.5" fill="#FFFFFF" stroke="#07302E" strokeOpacity="0.5" strokeWidth="0.75" /> : null)) : null}
+              {!line ? points.map((p, i) => (p.before ? <Rect key={p.key} x={x(i) - bar / 2 - 1} y={y(p.before) - 1.5} width={bar + 2} height="3" rx="1.5" fill="#7DD0FF" stroke="#07110E" strokeOpacity="0.5" strokeWidth="0.75" /> : null)) : null}
             </Svg>
             {settings.values
               ? points.map((p, i) =>
@@ -257,13 +271,17 @@ function Plot({ points, settings, before, money, label }: { points: GraphPoint[]
 }
 
 const styles = StyleSheet.create({
-  card: { gap: 14, borderRadius: 20, padding: 16 },
-  title: { fontSize: 14, lineHeight: 20, fontWeight: '500', color: HERO_CHIP.textMuted },
+  card: { gap: 14, borderRadius: 24, padding: 16, borderWidth: 1, borderColor: '#34433F' },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  topText: { flex: 1, minWidth: 0 },
+  ringPct: { fontSize: 17, lineHeight: 21, fontWeight: '700', color: '#FFFFFF', fontVariant: ['tabular-nums'] },
+  ringNote: { fontSize: 10, lineHeight: 13, color: '#A9B8B4', textAlign: 'center' },
+  title: { fontSize: 14, lineHeight: 20, fontWeight: '500', color: '#A9B8B4' },
   big: { fontSize: 36, lineHeight: 42, fontWeight: '600', letterSpacing: -1, color: '#FFFFFF', fontVariant: ['tabular-nums'] },
-  change: { fontSize: 13, lineHeight: 18, color: '#CFE6E3' },
+  change: { fontSize: 13, lineHeight: 18, color: '#C4D2CE' },
   stats: { flexDirection: 'row', gap: 16 },
   stat: { flexShrink: 1, minWidth: 0, gap: 2 },
-  statLabel: { fontSize: 12, lineHeight: 16, color: HERO_CHIP.textMuted },
+  statLabel: { fontSize: 12, lineHeight: 16, color: '#A9B8B4' },
   statValue: { fontSize: 16, lineHeight: 21, fontWeight: '600', color: '#FFFFFF', fontVariant: ['tabular-nums'] },
   tools: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   switch: { flexDirection: 'row', borderRadius: 12, padding: 3, backgroundColor: 'rgba(255, 255, 255, 0.14)' },
@@ -280,14 +298,14 @@ const styles = StyleSheet.create({
   key: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   keyBox: { width: 11, height: 11, borderRadius: 3 },
   keyLine: { width: 14, height: 3, borderRadius: 2 },
-  keyText: { fontSize: 12, lineHeight: 16, color: '#CFE6E3' },
+  keyText: { fontSize: 12, lineHeight: 16, color: '#C4D2CE' },
   plotRow: { flexDirection: 'row' },
   axis: { width: AXIS, height: TOP + HEIGHT + 22 },
-  axisText: { position: 'absolute', right: 6, fontSize: 11, lineHeight: 16, color: '#A3D3CD', fontVariant: ['tabular-nums'] },
+  axisText: { position: 'absolute', right: 6, fontSize: 11, lineHeight: 16, color: '#A9B8B4', fontVariant: ['tabular-nums'] },
   scroll: { flex: 1 },
   svg: { position: 'absolute', left: 0, top: TOP },
   valueText: { position: 'absolute', width: 48, textAlign: 'center', fontSize: 11, lineHeight: 16, fontWeight: '600', color: '#FFFFFF' },
-  xText: { position: 'absolute', bottom: 0, width: 48, textAlign: 'center', fontSize: 11, lineHeight: 16, color: '#A3D3CD' },
+  xText: { position: 'absolute', bottom: 0, width: 48, textAlign: 'center', fontSize: 11, lineHeight: 16, color: '#A9B8B4' },
   // The first label starts where the graph starts.
   xFirst: { left: 0, textAlign: 'left' },
   // The last label ends where the graph ends.
@@ -295,8 +313,8 @@ const styles = StyleSheet.create({
   touch: { position: 'absolute', left: 0, right: 0, top: 0, height: TOP + HEIGHT, flexDirection: 'row' },
   touchItem: { flex: 1, borderRadius: 6 },
   touchOn: { backgroundColor: 'rgba(255, 255, 255, 0.08)' },
-  dot: { position: 'absolute', width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: '#0A423F', backgroundColor: '#F1D9A4' },
+  dot: { position: 'absolute', width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: '#07110E', backgroundColor: '#A7FED9' },
   tagRow: { position: 'absolute' },
   tag: { overflow: 'hidden', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: '#FFFFFF', color: '#11211F', fontSize: 11, lineHeight: 16, fontWeight: '600' },
-  reading: { marginTop: 8, fontSize: 13, lineHeight: 18, color: '#CFE6E3' },
+  reading: { marginTop: 8, fontSize: 13, lineHeight: 18, color: '#C4D2CE' },
 });

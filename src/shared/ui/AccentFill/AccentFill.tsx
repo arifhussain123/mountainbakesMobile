@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
+import { primaryGradient, useAppTheme } from '@/shared/theme';
 
 export interface AccentFillProps {
   borderRadius: number;
@@ -18,7 +18,7 @@ export function AccentFill({ borderRadius }: AccentFillProps) {
   return (
     <LinearGradient
       pointerEvents="none"
-      colors={[...PRIMARY_GRADIENT]}
+      colors={primaryGradient(theme.isDark)}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={[StyleSheet.absoluteFill, { borderRadius }]}
@@ -26,11 +26,11 @@ export function AccentFill({ borderRadius }: AccentFillProps) {
   );
 }
 
-/** The soft shadow under a primary button. */
+/** The mint glow under a primary button. */
 export const ACCENT_GLOW = {
-  shadowColor: '#0B5D5A',
+  shadowColor: '#12E2A3',
   shadowOffset: { width: 0, height: 4 },
-  shadowOpacity: 0.18,
-  shadowRadius: 8,
-  elevation: 2,
+  shadowOpacity: 0.4,
+  shadowRadius: 14,
+  elevation: 8,
 } as const;

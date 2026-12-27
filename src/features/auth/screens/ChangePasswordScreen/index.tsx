@@ -3,7 +3,7 @@ import { Alert, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView,
 import { useChangeOwnPassword } from '@/api';
 import { mapErrorToMessage } from '@/shared/helpers';
 import LinearGradient from 'react-native-linear-gradient';
-import { HERO_GRADIENT, useAppTheme, useResponsive } from '@/shared/theme';
+import { primaryGradient, useAppTheme, useResponsive } from '@/shared/theme';
 import { Icon, InfoBanner, PasswordField, PillButton, Screen } from '@/shared/ui';
 import { useAuthStore } from '@/state';
 import {
@@ -76,7 +76,7 @@ export function ChangePasswordScreen() {
                   <Icon name="lock" size={26} color={theme.colors.primaryText} />
                 </View>
               ) : (
-                <LinearGradient colors={[HERO_GRADIENT[0], HERO_GRADIENT[2]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.badge, styles.badgeLift]}>
+                <LinearGradient colors={primaryGradient(false)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.badge, styles.badgeLift]}>
                   <Icon name="lock" size={26} color="#FFFFFF" />
                 </LinearGradient>
               )}

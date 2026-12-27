@@ -16,8 +16,8 @@ export const BAR_CONTENT_HEIGHT = 64;
 /** Top-left/top-right corner radius. Bottom corners are always square — the bar sits flush with the screen's bottom edge. */
 export const CORNER_RADIUS = 20;
 
-/** How far above the bar's flat top edge the active bubble's *center* sits — most of the circle nests inside the notch; only a small cap pokes above the edge. */
-export const BUBBLE_RAISE = 6;
+/** How far above the bar's flat top edge the active bubble's *center* sits. Negative: the center is inside the bar and the raised hump wraps its top. */
+export const BUBBLE_RAISE = -8;
 
 export function clamp(min: number, value: number, max: number): number {
   return Math.min(Math.max(value, min), max);
@@ -25,15 +25,15 @@ export function clamp(min: number, value: number, max: number): number {
 
 /**
  * How far to slide the bar+bubble container down so it's fully off-screen
- * when hidden. Must clear the bubble's own upward extent (`BUBBLE_RAISE +
- * bubbleSize/2` above the container's top edge), not just the bar's own
+ * when hidden. Must clear the hump's own upward extent (`bubbleSize/2` above
+ * the container's top edge, higher than the bubble inside it), not just the bar's own
  * height — a flat `totalBarHeight + 24` left the bubble peeking above the
  * screen's bottom edge whenever `bubbleSize` exceeded 36 (it never doesn't:
- * `bubbleSize` is always >= 48), since BUBBLE_RAISE + bubbleSize/2 is then
- * always >= 30, more than that fixed 24dp margin.
+ * `bubbleSize` is always >= 48), since bubbleSize/2 is then
+ * always >= 24, that fixed 24dp margin.
  */
 export function computeTabBarHideOffset(totalBarHeight: number, bubbleSize: number): number {
-  return totalBarHeight + BUBBLE_RAISE + bubbleSize / 2 + 8;
+  return totalBarHeight + bubbleSize / 2 + 8;
 }
 
 export interface TabBarLayout {
@@ -41,7 +41,8 @@ export interface TabBarLayout {
   bubbleSize: number;
   iconSize: number;
   notchWidth: number;
-  notchDepth: number;
+  /** How far the bar rises around the active bubble. */
+  humpHeight: number;
 }
 
 /** `tabCount` is the shell's `tabItems.length`, not a hard-coded 5, so this stays correct if a tab is ever added/removed. */
@@ -53,6 +54,6 @@ export function getTabBarLayout(width: number, tabCount: number): TabBarLayout {
     bubbleSize,
     iconSize: bubbleSize * 0.42,
     notchWidth: bubbleSize + 28,
-    notchDepth: bubbleSize * 0.55,
+    humpHeight: bubbleSize / 2,
   };
 }

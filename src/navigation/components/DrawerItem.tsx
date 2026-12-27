@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { DARK_SURFACES, PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
+import { DARK_SURFACES, MINT_INK, primaryGradient, useAppTheme } from '@/shared/theme';
 import { Icon, type IconName } from '@/shared/ui';
 import { NavBadge } from './NavBadge';
 import {
@@ -28,15 +28,12 @@ export interface DrawerItemProps {
   showDividerBelow: boolean;
 }
 
-/** Active-row ink: white on the teal pill. */
-const ACTIVE_INK = '#FFFFFF';
-
 /**
  * One drawer row: icon, label, optional badge.
  *
  * 2026 redesign `.navi`, both modes: rows are rounded 14pt pills inset from
- * the drawer edge, no dividers or chevrons. The active one is a teal
- * pill with white ink.
+ * the drawer edge, no dividers or chevrons. The active one is a mint
+ * pill with dark ink (teal and white in light mode).
  */
 export function DrawerItem({
   label,
@@ -55,7 +52,8 @@ export function DrawerItem({
   const theme = useAppTheme();
   const badgeLabel = badgeCount ? (badgeDot ? ', needs attention' : `, ${badgeCount} need action`) : '';
   const dark = theme.isDark;
-  const iconColor = active ? ACTIVE_INK : dark ? theme.colors.textMuted : theme.colors.text;
+  const activeInk = dark ? MINT_INK : '#FFFFFF';
+  const iconColor = active ? activeInk : dark ? theme.colors.textMuted : theme.colors.text;
 
   return (
     <View>
@@ -69,7 +67,7 @@ export function DrawerItem({
           <>
             {active ? (
               <LinearGradient
-                colors={dark ? [...DARK_SURFACES.navOn] : [...PRIMARY_GRADIENT]}
+                colors={dark ? [...DARK_SURFACES.navOn] : primaryGradient(false)}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={[StyleSheet.absoluteFill, styles.pill]}
@@ -81,7 +79,7 @@ export function DrawerItem({
             <Text
               style={[
                 styles.label,
-                { color: active ? ACTIVE_INK : theme.colors.text, fontSize, lineHeight, fontWeight: '600' },
+                { color: active ? activeInk : theme.colors.text, fontSize, lineHeight, fontWeight: '600' },
               ]}
               numberOfLines={1}
               ellipsizeMode="tail"
@@ -107,6 +105,6 @@ export function DrawerItem({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   pillRow: { marginHorizontal: 10, paddingHorizontal: 12 },
-  pill: { borderRadius: 14 },
+  pill: { borderRadius: 16 },
   label: { flex: 1, minWidth: 0 },
 });

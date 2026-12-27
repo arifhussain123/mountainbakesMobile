@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { HERO_HIGHLIGHT, MINT_INK } from '@/shared/theme';
 import { HeroSurface } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 
@@ -12,20 +13,18 @@ export interface BranchClosingHeroCardProps {
 }
 
 /**
- * Redesign B20 — the violet "Net for the day" hero: the net figure, then
+ * Redesign B20 — the mint "Net for the day" hero: the net figure, then
  * Sales / Expenses / Cash in hand in three columns (cash in hand picked out
- * in honey, as it is the number staff physically hand over), and the cash
+ * in maroon, as it is the number staff physically hand over), and the cash
  * working underneath ("cash takings − cash expenses").
  */
 export function BranchClosingHeroCard({ net, sales, expenses, cashInHand, cashSales, cashExpenses }: BranchClosingHeroCardProps) {
-  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
-  const onHero = '#FFFFFF';
-  const honey = '#E2C382';
+  const onHero = MINT_INK;
 
   const cols = [
     { key: 'sales', label: 'Sales', value: formatCurrency(sales), color: onHero },
     { key: 'expenses', label: 'Expenses', value: formatCurrency(expenses), color: onHero },
-    { key: 'cash', label: 'Cash in hand', value: formatCurrency(cashInHand), color: honey },
+    { key: 'cash', label: 'Cash in hand', value: formatCurrency(cashInHand), color: HERO_HIGHLIGHT },
   ];
 
   return (

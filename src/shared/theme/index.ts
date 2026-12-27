@@ -17,7 +17,9 @@ export {
   NAV_INK_DARK,
   PASTEL_TILES,
   PASTEL_TILES_DARK,
-  PRIMARY_GRADIENT,
+  HERO_HIGHLIGHT,
+  MINT_INK,
+  primaryGradient,
   SOFT_SHADOW,
   BAR_GRADIENT,
   CHAMPAGNE,
@@ -41,4 +43,4 @@ export { useResponsive, computeResponsiveMetrics, clamp as responsiveClamp, type
  */
 export { useTheme as useAppTheme } from './ThemeProvider';
 export { designType, heroType } from './designType';
-export { DARK_SURFACES, FLAT_CARD, MIDNIGHT_FILL, SOFT_LIFT, TINT_FILL, TINT_FILL_DARK, VIOLET_FILL, inputFill, midnightFill, sheetFill, tintFill } from './surfaces';
+export { DARK_SURFACES, FLAT_CARD, MIDNIGHT_FILL, SOFT_LIFT, TINT_FILL, TINT_FILL_DARK, VIOLET_FILL, inputFill, midnightFill, midnightInk, sheetFill, tintFill } from './surfaces';

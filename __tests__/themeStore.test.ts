@@ -20,6 +20,16 @@ describe('useThemeStore', () => {
     expect(state.accent).toBe('orange');
   });
 
+  it('a new install opens in the dark Night Mint look', () => {
+    expect(useThemeStore.getInitialState().mode).toBe('dark');
+  });
+
+  it('moves an older saved choice to dark once, and keeps the accent', async () => {
+    const { migrate } = useThemeStore.persist.getOptions();
+    expect(await migrate?.({ mode: 'light', accent: 'rose' }, 1)).toMatchObject({ mode: 'dark', accent: 'rose' });
+    expect(await migrate?.({ mode: 'light', accent: 'rose' }, 2)).toMatchObject({ mode: 'light' });
+  });
+
   it('setMode updates the mode', () => {
     useThemeStore.getState().setMode('light');
     expect(useThemeStore.getState().mode).toBe('light');

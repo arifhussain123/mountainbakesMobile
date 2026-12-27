@@ -30,20 +30,20 @@ export interface AccentDef {
   /** Text/icon color to put ON a fill of `hex` — whichever of white/near-black wins WCAG contrast against it. */
   onAccentText: string;
   /** Lighter fill for dark mode, where `hex` would sink into the dark card. */
-  dark?: { hex: string; pressedHex: string };
+  dark?: { hex: string; pressedHex: string; onAccentText: string };
 }
 
 const NEAR_BLACK = '#1C1917';
 
 export const ACCENTS: Record<AccentId, AccentDef> = {
-  // The default accent: the website's deep teal. Its id stays 'orange' so saved choices keep working.
+  // The default accent: bright mint on dark, the website's deep teal on light. Its id stays 'orange' so saved choices keep working.
   orange: {
     id: 'orange',
-    label: 'Teal',
+    label: 'Mint',
     hex: '#0B5D5A',
     pressedHex: '#084744',
     onAccentText: '#FFFFFF',
-    dark: { hex: '#1C8C84', pressedHex: '#167069' },
+    dark: { hex: '#A7FED9', pressedHex: '#7FE9BE', onAccentText: '#07110E' },
   },
   blue: { id: 'blue', label: 'Blue', hex: '#2389E2', pressedHex: '#1D74C0', onAccentText: NEAR_BLACK },
   green: { id: 'green', label: 'Green', hex: '#33AC5A', pressedHex: '#2B924C', onAccentText: NEAR_BLACK },

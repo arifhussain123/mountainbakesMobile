@@ -105,9 +105,9 @@ describe('column rules', () => {
     expect(stockColumnParts(product('p', 'X', -40, 12))).toEqual({ production: 0, branch: 12 });
   });
 
-  it('uses the web dashboard colours, light and dark', () => {
+  it('uses the web dashboard colours in light mode and Night Mint in dark', () => {
     expect(dashboardChartColors(false).demand).toBe('#0B5D5A');
-    expect(dashboardChartColors(true).demand).toBe('#1C8C84');
+    expect(dashboardChartColors(true).demand).toBe('#12E2A3');
     expect(dashboardChartColors(false).branchStock).toBe(dashboardChartColors(false).delivered);
   });
 });

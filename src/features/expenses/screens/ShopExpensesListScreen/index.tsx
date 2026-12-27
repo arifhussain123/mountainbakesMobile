@@ -6,7 +6,7 @@ import { useAppearanceHeaderActions } from '@/features/appearance';
 import { useNotificationBellAction } from '@/features/notifications';
 import { useSummaryFocusRefresh } from '@/features/discounts/hooks';
 import { openDrawer } from '@/navigation';
-import { useAppTheme } from '@/shared/theme';
+import { MINT_INK, useAppTheme } from '@/shared/theme';
 import { AppHeader, EmptyState, ErrorState, Fab, FormBottomSheet, HeroSurface, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { useDebouncedValue } from '@/shared/hooks';
 import { formatCurrency } from '@/shared/utils';
@@ -46,8 +46,7 @@ export function ShopExpensesListScreen() {
 
   const totalText = totalQ.data ? formatCurrency(totalQ.data.amount) : totalQ.isError ? '—' : '…';
 
-  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
-  const onHero = '#FFFFFF';
+  const onHero = MINT_INK;
   const countText = count !== undefined ? ` · ${count} ${count === 1 ? 'expense' : 'expenses'}` : '';
 
   return (

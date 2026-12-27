@@ -5,7 +5,7 @@ import type { ProductionDashboardPeriod, ProductionOrderStatus } from '@/api';
 import { useAppearanceHeaderActions } from '@/features/appearance';
 import { useNotificationBellAction } from '@/features/notifications';
 import { openDrawer, useTabBarHeight } from '@/navigation';
-import { ON_DARK_CHIP, useAppTheme } from '@/shared/theme';
+import { HERO_HIGHLIGHT, ON_DARK_CHIP, useAppTheme } from '@/shared/theme';
 import { AppHeader, Card, ErrorState, HeroSurface, LoadingSkeleton, PageBanner, PastelTile, Screen, StatusBadge, type StatusVariant } from '@/shared/ui';
 import { formatCount, formatDisplayDate, formatPercent, percentChange, percentOf } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
@@ -51,12 +51,12 @@ const RECENT_STATUS_VARIANT: Record<ProductionOrderStatus, StatusVariant> = {
  * `null` when there is no previous-period figure to compare against (or an
  * input isn't a finite number), and then nothing is drawn.
  */
-function ChangeLabel({ value, field }: { value: number | null; field: string }) {
+function ChangeLabel({ value, field, onHero }: { value: number | null; field: string; onHero?: boolean }) {
   const theme = useAppTheme();
   if (value === null || !Number.isFinite(value)) return null;
   const positive = value >= 0;
   return (
-    <Text style={[theme.typography.label, { color: positive ? theme.colors.success : theme.colors.danger }]}>
+    <Text style={[theme.typography.label, { color: onHero ? (positive ? '#0B5A4A' : HERO_HIGHLIGHT) : positive ? theme.colors.success : theme.colors.danger }]}>
       {positive ? '+' : '−'}
       {formatPercent(Math.abs(value), field)}
     </Text>
@@ -193,19 +193,19 @@ export function ProductionDashboardScreen() {
         {/* Hero: total demand this period */}
         <HeroSurface style={styles.heroCard}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={[theme.typography.label, { color: '#FFFFFF', letterSpacing: 1 }]}>
+            <Text style={[theme.typography.label, { color: ON_DARK_CHIP.text, letterSpacing: 1 }]}>
               TOTAL DEMAND · {period === 'today' ? 'TODAY' : period === 'month' ? 'THIS MONTH' : 'THIS WEEK'}
             </Text>
-            <ChangeLabel value={demandPct} field="kpis.demand" />
+            <ChangeLabel value={demandPct} field="kpis.demand" onHero />
           </View>
-          <Text style={[theme.typography.screenTitle, { color: '#FFFFFF', fontSize: 34, marginTop: 6 }]}>
+          <Text style={[theme.typography.screenTitle, { color: ON_DARK_CHIP.text, fontSize: 34, marginTop: 6 }]}>
             {formatCount(week.kpis.demand.cur, 'kpis.demand.cur')} <Text style={{ fontSize: 14, fontWeight: '600' }}>units</Text>
           </Text>
           <View style={styles.heroSubRow}>
             <View style={[styles.heroSubCard, { backgroundColor: ON_DARK_CHIP.fill }]}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <Text style={[theme.typography.label, { color: ON_DARK_CHIP.textMuted }]}>Produced</Text>
-                <ChangeLabel value={producedPct} field="kpis.produced" />
+                <ChangeLabel value={producedPct} field="kpis.produced" onHero />
               </View>
               <Text style={[theme.typography.cardTitle, { color: ON_DARK_CHIP.text, marginTop: 2 }]}>{formatCount(week.kpis.produced.cur, 'kpis.produced.cur')}</Text>
               <Text style={[theme.typography.label, { color: ON_DARK_CHIP.textMuted }]}>{formatPercent(percentOfDemand, 'percentOfDemand', { digits: 0 })} of demand</Text>

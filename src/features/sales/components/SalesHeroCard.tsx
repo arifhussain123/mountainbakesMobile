@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { HERO_CHIP } from '@/shared/theme';
+import { HERO_CHIP, HERO_HIGHLIGHT } from '@/shared/theme';
 import { HeroSurface } from '@/shared/ui';
 
 export interface SalesHeroCardProps {
@@ -11,15 +11,11 @@ export interface SalesHeroCardProps {
   discount: string;
 }
 
-/** Honey — the mockup's discount figure on the teal hero. */
-const HONEY = '#E2C382';
-
 /**
- * Redesign `09 Sales` — the teal hero: "Total sales · after discount", the
+ * Redesign `09 Sales` — the mint hero: "Total sales · after discount", the
  * big figure, then Gross (qty × rate) and Discount side by side.
  */
 export function SalesHeroCard({ total, gross, discount }: SalesHeroCardProps) {
-  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const ink = HERO_CHIP.text;
   const muted = HERO_CHIP.textMuted;
 
@@ -36,7 +32,7 @@ export function SalesHeroCard({ total, gross, discount }: SalesHeroCardProps) {
         </View>
         <View style={styles.col}>
           <Text style={[styles.sm, { color: muted }]}>Discount</Text>
-          <Text style={[styles.value, { color: HONEY }]}>{discount}</Text>
+          <Text style={[styles.value, { color: HERO_HIGHLIGHT }]}>{discount}</Text>
         </View>
       </View>
     </HeroSurface>

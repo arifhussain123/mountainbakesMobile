@@ -8,16 +8,18 @@ export interface DonutRingProps {
   stroke: number;
   /** Shares in percent (0–100), drawn clockwise from 12 o'clock in order. */
   parts: { pct: number; color: string }[];
+  /** The unfilled part; follows the theme when left out. */
+  track?: string;
   /** Centred inside the ring (a count and a caption). */
   children?: ReactNode;
 }
 
-/** The redesign's `donut()`: a lavender track with each part's arc laid end to end. */
-export function DonutRing({ size, stroke, parts, children }: DonutRingProps) {
+/** The redesign's `donut()`: a quiet track with each part's arc laid end to end. */
+export function DonutRing({ size, stroke, parts, track: trackColor, children }: DonutRingProps) {
   const theme = useAppTheme();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const track = theme.isDark ? theme.colors.border : '#EDF3F2';
+  const track = trackColor ?? (theme.isDark ? theme.colors.border : '#EDF3F2');
   let offset = 0;
 
   return (

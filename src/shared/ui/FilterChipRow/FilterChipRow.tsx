@@ -1,6 +1,6 @@
 import { ScrollView, Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PRIMARY_GRADIENT, VIOLET_CHIP_GRADIENT, midnightFill, useAppTheme } from '@/shared/theme';
+import { VIOLET_CHIP_GRADIENT, midnightFill, midnightInk, useAppTheme } from '@/shared/theme';
 
 export interface FilterChipOption<T extends string = string> {
   value: T;
@@ -24,7 +24,7 @@ export function FilterChipRow<T extends string = string>({ options, value, onCha
   const theme = useAppTheme();
   const activeFill = midnightFill(theme);
   // Unselected chips: the card colour with a hairline.
-  const activeInk = '#FFFFFF';
+  const activeInk = midnightInk(theme);
 
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
@@ -39,7 +39,7 @@ export function FilterChipRow<T extends string = string>({ options, value, onCha
             style={[
               styles.chip,
               {
-                // 2026 redesign: the selected chip is filled teal.
+                // 2026 redesign: the selected chip is teal (light) or lavender (dark).
                 backgroundColor: active ? activeFill : theme.colors.cardFill,
                 borderColor: active ? activeFill : theme.colors.cardBorder,
                 borderRadius: theme.radii.pill,
@@ -66,15 +66,14 @@ export function FilterChipRow<T extends string = string>({ options, value, onCha
 /** The chip's count: brighter on the selected chip, pale otherwise. */
 function CountBubble({ count, active }: { count: number; active: boolean }) {
   const theme = useAppTheme();
-  const text = <Text style={[styles.n, { color: active ? '#FFFFFF' : theme.colors.textSecondary }]}>{count}</Text>;
-  if (active) {
-    return (
-      <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.bubble}>
-        {text}
-      </LinearGradient>
-    );
-  }
-  const fill = theme.isDark ? theme.colors.border : '#EDF3F2';
+  const text = <Text style={[styles.n, { color: active ? midnightInk(theme) : theme.colors.textSecondary }]}>{count}</Text>;
+  const fill = active
+    ? theme.isDark
+      ? 'rgba(7, 17, 14, 0.14)'
+      : 'rgba(255, 255, 255, 0.2)'
+    : theme.isDark
+      ? theme.colors.border
+      : '#EDF3F2';
   return <View style={[styles.bubble, { backgroundColor: fill }]}>{text}</View>;
 }
 

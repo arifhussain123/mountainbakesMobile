@@ -1,6 +1,7 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppTheme } from '@/shared/theme';
+import { ScreenGlow } from './ScreenGlow';
 
 export interface ScreenProps extends Omit<ViewProps, 'style'> {
   edges?: ('top' | 'right' | 'bottom' | 'left')[];
@@ -19,6 +20,7 @@ export function Screen({ edges, style, contentStyle, children, ...rest }: Screen
 
   return (
     <SafeAreaView edges={edges} style={[styles.container, { backgroundColor: theme.colors.background }, style]} {...rest}>
+      {theme.isDark ? <ScreenGlow /> : null}
       <View style={[styles.content, contentStyle]}>{children}</View>
     </SafeAreaView>
   );
