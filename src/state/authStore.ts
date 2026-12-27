@@ -2,7 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Keychain from 'react-native-keychain';
 import { create } from 'zustand';
 import { authService } from '@/api/services';
-import { isApiError, setRefreshHandler, setSessionExpiredHandler, setTokenAccessor, type RefreshOutcome } from '@/api/client';
+import { isAccountInactiveError, isApiError, setAccountDeactivatedHandler, setRefreshHandler, setSessionExpiredHandler, setTokenAccessor, type RefreshOutcome } from '@/api/client';
+import { setOfflineQueueUser } from '@/api/offlineQueue';
 import { queryClient } from '@/api/queryClient';
 import { logger, withTimeout } from '@/shared/utils';
 import type { SessionUser } from '@/api/types';
@@ -52,6 +53,8 @@ interface AuthState {
   user: SessionUser | null;
   accessToken: string | null;
   rememberedEmail: string | null;
+  /** The last session ended because an administrator deactivated the account; the login screen says so. */
+  accountDeactivated: boolean;
   /** Dev-only: which bootstrap step is currently running — only set once that step has been running 1.5s+, so a fast boot never shows it. */
   bootstrapStep: string | null;
   /** User-facing: friendly text ("Signing you in…") shown on the JS splash once the current step has been running 1.5s+. Never set on a fast boot. */
@@ -95,6 +98,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   accessToken: null,
   rememberedEmail: null,
+  accountDeactivated: false,
   bootstrapStep: null,
   bootstrapMessage: null,
 
@@ -139,7 +143,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       if (isRefreshRefusal(error)) {
         await clearRefreshToken();
       }
-      set({ status: 'signedOut', bootstrapStep: null, bootstrapMessage: null });
+      set({ status: 'signedOut', accountDeactivated: isAccountInactiveError(error), bootstrapStep: null, bootstrapMessage: null });
     }
   },
 
@@ -151,7 +155,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     } else {
       await AsyncStorage.removeItem(REMEMBERED_EMAIL_KEY);
     }
-    set({ status: 'signedIn', user: session.user, accessToken: session.accessToken, rememberedEmail: rememberEmail ? identifier : get().rememberedEmail });
+    set({ status: 'signedIn', accountDeactivated: false, user: session.user, accessToken: session.accessToken, rememberedEmail: rememberEmail ? identifier : get().rememberedEmail });
   },
 
   logout: async () => {
@@ -191,6 +195,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 // other way to read the access token or trigger a refresh (api/ never imports
 // state/ directly; see the folder-structure skill's import direction).
 setTokenAccessor(() => useAuthStore.getState().accessToken);
+useAuthStore.subscribe((state) => setOfflineQueueUser(state.user?.id ?? null));
 
 /**
  * The API refused the refresh token itself (401/403) — the only answer that
@@ -207,6 +212,20 @@ function isRefreshRefusal(error: unknown): boolean {
  */
 let refreshing: Promise<RefreshOutcome> | null = null;
 
+/**
+ * An administrator deactivated this account: forget its tokens and what it had
+ * on screen, and leave the reason for the login screen. Entries still waiting
+ * to sync are deliberately NOT touched — they stay on the phone under this
+ * account (`QueuedWrite.ownerId`) until it can sign in again.
+ */
+function endDeactivatedSession(): void {
+  void clearRefreshToken();
+  queryClient.clear();
+  useAuthStore.setState({ status: 'signedOut', user: null, accessToken: null, accountDeactivated: true });
+}
+
+setAccountDeactivatedHandler(endDeactivatedSession);
+
 setRefreshHandler(() => {
   refreshing ??= (async (): Promise<RefreshOutcome> => {
     try {
@@ -218,6 +237,7 @@ setRefreshHandler(() => {
       return 'refreshed';
     } catch (error) {
       logger.warn('token refresh failed', { error });
+      if (isAccountInactiveError(error)) endDeactivatedSession();
       return isRefreshRefusal(error) ? 'rejected' : 'unavailable';
     }
   })().finally(() => {

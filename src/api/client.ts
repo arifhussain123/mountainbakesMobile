@@ -23,6 +23,7 @@ export type RefreshOutcome = 'refreshed' | 'rejected' | 'unavailable';
 let getAccessToken: () => string | null = () => null;
 let refreshTokens: () => Promise<RefreshOutcome> = async () => 'rejected';
 let onSessionExpired: () => void = () => {};
+let onAccountDeactivated: () => void = () => {};
 
 export function setTokenAccessor(fn: () => string | null): void {
   getAccessToken = fn;
@@ -32,6 +33,30 @@ export function setRefreshHandler(fn: () => Promise<RefreshOutcome>): void {
 }
 export function setSessionExpiredHandler(fn: () => void): void {
   onSessionExpired = fn;
+}
+
+export function setAccountDeactivatedHandler(fn: () => void): void {
+  onAccountDeactivated = fn;
+}
+
+/** The server's code (403) for an account an administrator has deactivated. */
+export const ACCOUNT_INACTIVE = 'account_inactive';
+
+const saysAccountInactive = (body: { details?: unknown } | null | undefined) =>
+  (body?.details as { code?: string } | null | undefined)?.code === ACCOUNT_INACTIVE;
+
+export function isAccountInactiveError(error: unknown): boolean {
+  return isApiError(error) && saysAccountInactive(error);
+}
+
+/**
+ * Ends the session a refused request was made with. Only that one: an answer
+ * that arrives late, after somebody else has signed in on this phone, must not
+ * sign THEM out.
+ */
+function reportDeactivated(sentAuthorization: unknown): void {
+  const token = getAccessToken();
+  if (token && sentAuthorization === `Bearer ${token}`) onAccountDeactivated();
 }
 
 export function isApiError(value: unknown): value is ApiError {
@@ -74,6 +99,10 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const original = error.config as (AxiosRequestConfig & { _retried?: boolean }) | undefined;
+    if (error.response?.status === 403 && saysAccountInactive(error.response.data as { details?: unknown } | undefined)) {
+      reportDeactivated(error.config?.headers?.Authorization);
+      return Promise.reject(error);
+    }
     const isAuthEndpoint = !!original?.url && AUTH_ENDPOINTS.some((path) => original.url!.includes(path));
     if (error.response?.status === 401 && original && !original._retried && !isAuthEndpoint) {
       original._retried = true;
@@ -125,8 +154,9 @@ const GENERIC_ERROR = 'Something went wrong. Please try again.';
  * refresh-once-on-401 rule as the interceptors above.
  */
 async function downloadToFile(url: string, path: string, timeout: number): Promise<string> {
+  let token: string | null = null;
   const fetchOnce = () => {
-    const token = getAccessToken();
+    token = getAccessToken();
     return ReactNativeBlobUtil.config({ path, timeout }).fetch('GET', url, token ? { Authorization: `Bearer ${token}` } : {});
   };
   let response;
@@ -151,6 +181,7 @@ async function downloadToFile(url: string, path: string, timeout: number): Promi
       // not JSON — keep the generic message
     }
     await ReactNativeBlobUtil.fs.unlink(path).catch(() => undefined);
+    if (status === 403 && saysAccountInactive(body)) reportDeactivated(`Bearer ${token}`);
     throw { status, message: body.error ?? GENERIC_ERROR, code: body.code, details: body.details } satisfies ApiError;
   }
   return path;

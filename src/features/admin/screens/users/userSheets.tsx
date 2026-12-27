@@ -165,7 +165,7 @@ function EditUserForm({ user, onClose }: { user: AdminUser; onClose: () => void 
   const [phone, setPhone] = useState(user.phone ?? '');
   const [role, setRole] = useState<UserRole>(user.role);
   const [branchId, setBranchId] = useState<string | null>(user.branchId);
-  const [status, setStatus] = useState<AdminUserStatus>(user.status);
+  const [status, setStatus] = useState<AdminUserStatus>(user.status === 'active' ? 'active' : 'inactive');
   const [errors, setErrors] = useState<FieldErrors<EditUserField>>({});
 
   const save = () => {

@@ -11,6 +11,11 @@ export type QueuedWriteStatus = 'pending' | 'syncing' | 'synced' | 'failed';
 export interface QueuedWrite {
   id: string;
   idempotencyKey: string;
+  /**
+   * The user who made this entry; it is only ever sent under their own sign-in.
+   * Null on rows queued before the app recorded it, which go out as they always did.
+   */
+  ownerId?: string | null;
   endpoint: string;
   method: QueuedWriteMethod;
   /** JSON-serializable request body. */

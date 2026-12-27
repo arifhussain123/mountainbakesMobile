@@ -31,6 +31,7 @@ export function LoginScreen() {
   const theme = useAppTheme();
   const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
   const rememberedEmail = useAuthStore((state) => state.rememberedEmail);
+  const accountDeactivated = useAuthStore((state) => state.accountDeactivated);
   const { isOffline } = useNetworkStatus();
   const loginMutation = useLogin();
   const insets = useSafeAreaInsets();
@@ -204,6 +205,15 @@ export function LoginScreen() {
                   <Text style={[styles.link, { color: theme.colors.primary }]}>Forgot password?</Text>
                 </Pressable>
               </View>
+
+              {accountDeactivated && !bannerError ? (
+                <InfoBanner kind="bad" style={styles.banner}>
+                  <Text accessibilityLiveRegion="assertive" style={[styles.bannerText, { color: theme.colors.danger }]}>
+                    <Text style={{ fontWeight: '700' }}>Account Deactivated</Text>
+                    {'\n'}Your account has been deactivated by the administrator. Please contact your administrator for assistance.
+                  </Text>
+                </InfoBanner>
+              ) : null}
 
               {bannerError ? (
                 <InfoBanner kind="bad" style={styles.banner}>
