@@ -353,7 +353,7 @@ function AssignForm({ ticket, onClose }: FormProps) {
   const options = useMemo<DropdownOption<string>[]>(
     () => [
       { value: NONE, label: 'Unassigned' },
-      ...(usersQ.data?.users ?? []).filter((u) => u.role === 'super_admin').map((u) => ({ value: u.id, label: u.displayName || u.email })),
+      ...(usersQ.data?.users ?? []).filter((u) => u.role === 'super_admin' && u.status === 'active').map((u) => ({ value: u.id, label: u.displayName || u.email })),
     ],
     [usersQ.data],
   );

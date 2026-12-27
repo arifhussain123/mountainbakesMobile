@@ -26,6 +26,11 @@ export function getOfflineDb(): DB {
       next_attempt_at INTEGER NOT NULL
     );
   `);
+  // Added after the table shipped: phones already in use have it without the column.
+  const columns = (db.executeSync('PRAGMA table_info(write_queue)')?.rows ?? []) as { name?: unknown }[];
+  if (columns.length > 0 && !columns.some((c) => c.name === 'owner_id')) {
+    db.executeSync('ALTER TABLE write_queue ADD COLUMN owner_id TEXT');
+  }
   db.executeSync(`
     CREATE TABLE IF NOT EXISTS response_cache (
       cache_key TEXT PRIMARY KEY NOT NULL,

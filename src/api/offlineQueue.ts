@@ -1,6 +1,7 @@
 import { AppState } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import {
+  belongsTo,
   createSqliteQueueStorage,
   createWriteQueue,
   deleteLocalPhotos,
@@ -10,6 +11,7 @@ import {
   type QueuedWrite,
   type WriteExecutionContext,
 } from '@/shared/offline';
+import { logger } from '@/shared/utils';
 import { useOfflineQueueStore } from '@/state/offlineQueueStore';
 import { apiClient, generateIdempotencyKey } from './client';
 import { getCurrentGeoPosition } from './geo';
@@ -68,11 +70,21 @@ function invalidate(keys: unknown[][]): void {
  * `@/shared/offline` itself never imports `@/api` (architecture skill's
  * import direction) — this file is the one place that wires them together.
  */
+let signedInUserId: string | null = null;
+const currentUserId = () => signedInUserId;
+
+/** Screens see the signed-in user's own entries; another account's stay on the phone, unseen, until it signs in. */
+function showOwnWrites(writes: QueuedWrite[]): void {
+  const userId = currentUserId();
+  useOfflineQueueStore.getState().setWrites(writes.filter((write) => belongsTo(write, userId)));
+}
+
 const queue = createWriteQueue({
   storage: createSqliteQueueStorage(),
   executor: executeWrite,
   invalidate,
-  onQueueChanged: (writes) => useOfflineQueueStore.getState().setWrites(writes),
+  onQueueChanged: showOwnWrites,
+  currentUserId,
 });
 
 export function enqueueOfflineWrite(input: EnqueueWriteInput): Promise<string> {
@@ -87,12 +99,13 @@ export function flushOfflineQueue(): Promise<void> {
  * Sign-out's "sign out anyway" path (the Drawer's Sign Out sheet): the user
  * was told these entries would be deleted from the phone, so this makes that
  * literally true rather than leaving orphaned rows a future session's flush
- * would try to replay under a token that no longer exists.
+ * would try to replay under a token that no longer exists. Only THEIR entries:
+ * those of an account deactivated on this phone are not theirs to delete.
  */
 export async function clearOfflineQueue(): Promise<void> {
   const db = getOfflineDb();
-  await db.execute('DELETE FROM write_queue');
-  await db.execute('DELETE FROM local_photos');
+  await db.execute('DELETE FROM write_queue WHERE owner_id IS NULL OR owner_id = ?', [currentUserId()]);
+  await pruneOrphanedLocalPhotos();
   useOfflineQueueStore.getState().setWrites([]);
 }
 
@@ -104,6 +117,23 @@ async function pruneOrphanedLocalPhotos(): Promise<void> {
 }
 
 let retryWorkerStarted = false;
+
+/**
+ * Who is signed in, or null — told by authStore, like the token accessor in
+ * `client.ts` (api/ never imports the auth store). A sign-in, or a session
+ * restored at launch, brings that user's own waiting entries back and sends
+ * them; a sign-out takes them off the screens.
+ */
+export function setOfflineQueueUser(userId: string | null): void {
+  if (userId === signedInUserId) return;
+  signedInUserId = userId;
+  if (!retryWorkerStarted) return;
+  void queue
+    .all()
+    .then(showOwnWrites)
+    .then(flushOfflineQueue)
+    .catch((error) => logger.warn('offline queue could not follow the sign-in', { error }));
+}
 
 /**
  * Starts the retry worker: flushes once immediately, then again on every

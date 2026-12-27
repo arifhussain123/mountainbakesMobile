@@ -24,7 +24,7 @@ import { format, isValid, parseISO } from 'date-fns';
 import { ActionChip, ActiveFilterChips, AdminListScreen, SortControl } from '../components';
 import { useDataTableExport } from '../components/ExportSheet';
 import { activeChips, chipLabel, rangeChipLabel, searchChipLabel, toSortParam, type SortField, type SortState } from '../utils/listControls';
-import { deactivatePrompt, deletePrompt, userToggleAction } from '../utils/systemActions';
+import { deactivatePrompt, deletePrompt, userStatusLabel, userToggleAction } from '../utils/systemActions';
 import { useUserSheet } from './users/userSheets';
 import {
   ALL,
@@ -53,8 +53,7 @@ type StatusFilter = AdminUserStatus | typeof ALL;
 const STATUS_OPTIONS: FilterChipOption<StatusFilter>[] = [
   { value: ALL, label: 'All' },
   { value: 'active', label: 'Active' },
-  { value: 'inactive', label: 'Inactive' },
-  { value: 'suspended', label: 'Suspended' },
+  { value: 'inactive', label: 'Deactivated' },
 ];
 
 /** The web table's sortable columns (User, Role, Branch, Status — Username and Phone do not sort), sorted by the server. */
@@ -79,7 +78,6 @@ const ROLE_TONE: Record<UserRole, PillTone> = {
 
 /** Web: `role.replace('_', ' ')`, capitalised. */
 const roleText = (role: string) => titleCase(role.replace('_', ' '));
-const statusText = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : '—');
 
 const ACTION_LABELS: Record<string, string> = {
   password_reset: 'Reset Password',
@@ -325,7 +323,7 @@ function AllUsers({ tabs }: { tabs: ReactNode }) {
 function UserCard({ user, onPress }: { user: AdminUser; onPress: () => void }) {
   const theme = useAppTheme();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${user.displayName ?? user.email}, ${roleText(user.role)}, ${statusText(user.status)}`}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${user.displayName ?? user.email}, ${roleText(user.role)}, ${userStatusLabel(user.status)}`}>
       <Card style={styles.card}>
         <View style={styles.cardRow}>
           <View style={{ flex: 1, minWidth: 0 }}>
@@ -338,10 +336,11 @@ function UserCard({ user, onPress }: { user: AdminUser; onPress: () => void }) {
           </View>
           <View style={{ alignItems: 'flex-end', gap: 4 }}>
             <Pill label={roleText(user.role)} tone={ROLE_TONE[user.role] ?? 'neutral'} />
-            <Pill label={statusText(user.status)} tone={user.status === 'active' ? 'primary' : 'neutral'} />
+            <Pill label={userStatusLabel(user.status)} tone={user.status === 'active' ? 'primary' : 'neutral'} />
           </View>
         </View>
         <View style={styles.meta}>
+          <Meta label="User ID" value={user.userCode || '—'} mono />
           <Meta label="Username" value={user.username || '—'} mono />
           <Meta label="Branch" value={user.branchName || '—'} />
           <Meta label="Phone" value={user.phone || '—'} />
@@ -373,10 +372,11 @@ function UserDetails({ user, actions }: { user: AdminUser; actions: ReactNode })
           <Text style={[theme.typography.cardTitle, { color: theme.colors.text }]}>{user.displayName || '—'}</Text>
           <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>{user.email}</Text>
         </View>
-        <Pill label={statusText(user.status)} tone={user.status === 'active' ? 'primary' : 'neutral'} />
+        <Pill label={userStatusLabel(user.status)} tone={user.status === 'active' ? 'primary' : 'neutral'} />
       </View>
       <DetailRows
         rows={[
+          { label: 'User ID', value: user.userCode || '—' },
           { label: 'Email', value: user.email },
           { label: 'Username', value: user.username || '—' },
           { label: 'Phone', value: user.phone || '—' },

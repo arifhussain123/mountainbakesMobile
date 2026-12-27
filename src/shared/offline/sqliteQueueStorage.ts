@@ -13,6 +13,7 @@ interface WriteQueueRow {
   invalidate_keys: string;
   created_at: number;
   next_attempt_at: number;
+  owner_id: string | null;
 }
 
 function rowToWrite(row: WriteQueueRow): QueuedWrite {
@@ -28,6 +29,7 @@ function rowToWrite(row: WriteQueueRow): QueuedWrite {
     invalidateKeys: JSON.parse(row.invalidate_keys),
     createdAt: row.created_at,
     nextAttemptAt: row.next_attempt_at,
+    ownerId: row.owner_id ?? null,
   };
 }
 
@@ -38,8 +40,8 @@ export function createSqliteQueueStorage(): QueueStorage {
       const db = getOfflineDb();
       await db.execute(
         `INSERT INTO write_queue
-          (id, idempotency_key, endpoint, method, payload, status, attempts, last_error, invalidate_keys, created_at, next_attempt_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          (id, idempotency_key, endpoint, method, payload, status, attempts, last_error, invalidate_keys, created_at, next_attempt_at, owner_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           write.id,
           write.idempotencyKey,
@@ -52,6 +54,7 @@ export function createSqliteQueueStorage(): QueueStorage {
           JSON.stringify(write.invalidateKeys),
           write.createdAt,
           write.nextAttemptAt,
+          write.ownerId ?? null,
         ],
       );
     },
