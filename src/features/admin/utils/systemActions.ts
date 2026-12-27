@@ -51,8 +51,7 @@ export function editRoleOptions(current: UserRole): readonly { value: UserRole; 
 
 export const USER_STATUS_OPTIONS: readonly { value: AdminUserStatus; label: string }[] = [
   { value: 'active', label: 'Active' },
-  { value: 'inactive', label: 'Inactive' },
-  { value: 'suspended', label: 'Suspended' },
+  { value: 'inactive', label: 'Deactivated' },
 ];
 
 /** zod's own `.email()` pattern, so the phone refuses exactly what the server would. */
@@ -106,7 +105,11 @@ export function userToggleAction(status: AdminUserStatus): 'activate' | 'deactiv
   return status === 'active' ? 'deactivate' : 'activate';
 }
 
-export const deactivatePrompt = (name: string) => `Deactivate ${name}?`;
+/** 'suspended' is an old value that blocks exactly like 'inactive'. */
+export const userStatusLabel = (status: AdminUserStatus): 'Active' | 'Deactivated' => (status === 'active' ? 'Active' : 'Deactivated');
+
+export const deactivatePrompt = (name: string) =>
+  `Deactivate ${name}? They are signed out on every device and can no longer sign in. Records they created are kept.`;
 export const deletePrompt = (name: string) =>
   `Permanently delete ${name}? The account is removed from the system and cannot be restored. Records they created are kept.`;
 

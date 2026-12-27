@@ -20,6 +20,22 @@ function isRetryable(error: unknown): boolean {
   return error.status === 429 || error.status >= 500;
 }
 
+/**
+ * The server refused the PERSON, not the entry: the session is over (401) or
+ * the account was deactivated. The entry is still good, so it keeps waiting
+ * for its owner to sign in rather than being marked failed.
+ */
+function isSignInRefusal(error: unknown): boolean {
+  if (!hasStatus(error)) return false;
+  const code = (error as { details?: { code?: string } | null }).details?.code;
+  return error.status === 401 || (error.status === 403 && code === 'account_inactive');
+}
+
+/** Whether an entry may be shown to, and sent as, this user. */
+export function belongsTo(write: Pick<QueuedWrite, 'ownerId'>, userId: string | null): boolean {
+  return write.ownerId == null || write.ownerId === userId;
+}
+
 function errorMessage(error: unknown): string {
   if (typeof error === 'object' && error !== null && 'message' in error && typeof (error as { message: unknown }).message === 'string') {
     return (error as { message: string }).message;
@@ -39,6 +55,12 @@ export interface WriteQueueDeps {
   onQueueChanged?: (writes: QueuedWrite[]) => void;
   /** Invalidates TanStack Query keys once a write syncs — injected so this module never imports `@/api`. */
   invalidate?: (keys: unknown[][]) => void;
+  /**
+   * The signed-in user's id, or null when nobody is. Given, entries are stamped
+   * with it and `flush()` sends only that user's — never one person's work
+   * under another's sign-in, and nothing at all while signed out.
+   */
+  currentUserId?: () => string | null;
   now?: () => number;
 }
 
@@ -80,6 +102,7 @@ export function createWriteQueue(deps: WriteQueueDeps): WriteQueue {
       const write: QueuedWrite = {
         id: input.idempotencyKey,
         idempotencyKey: input.idempotencyKey,
+        ownerId: deps.currentUserId?.() ?? null,
         endpoint: input.endpoint,
         method: input.method,
         payload: input.payload,
@@ -96,12 +119,27 @@ export function createWriteQueue(deps: WriteQueueDeps): WriteQueue {
     },
 
     async flush() {
+      const userId = deps.currentUserId?.() ?? null;
+      if (deps.currentUserId && !userId) return;
+      const stillSignedIn = () => !deps.currentUserId || deps.currentUserId() === userId;
+
       const writes = await deps.storage.all();
       const currentTime = now();
-      const due = writes.filter((write) => write.status === 'pending' && write.nextAttemptAt <= currentTime && !inFlight.has(write.id));
+      const due = writes.filter(
+        (write) =>
+          write.status === 'pending' &&
+          write.nextAttemptAt <= currentTime &&
+          !inFlight.has(write.id) &&
+          (!deps.currentUserId || belongsTo(write, userId)),
+      );
       for (const write of due) inFlight.add(write.id);
 
       for (const write of due) {
+        // Signed out (or someone else signed in) part-way: the rest wait.
+        if (!stillSignedIn()) {
+          inFlight.delete(write.id);
+          continue;
+        }
         await deps.storage.update(write.id, { status: 'syncing' });
         const context: WriteExecutionContext = {
           async persist(patch) {
@@ -116,7 +154,9 @@ export function createWriteQueue(deps: WriteQueueDeps): WriteQueue {
           deps.invalidate?.(write.invalidateKeys);
         } catch (error) {
           const attempts = write.attempts + 1;
-          if (!isRetryable(error) || attempts >= MAX_ATTEMPTS) {
+          if (isSignInRefusal(error)) {
+            await deps.storage.update(write.id, { status: 'pending', lastError: errorMessage(error) });
+          } else if (!isRetryable(error) || attempts >= MAX_ATTEMPTS) {
             await deps.storage.update(write.id, { status: 'failed', attempts, lastError: errorMessage(error) });
           } else {
             const delay = Math.min(BASE_DELAY_MS * 2 ** (attempts - 1), MAX_DELAY_MS);
