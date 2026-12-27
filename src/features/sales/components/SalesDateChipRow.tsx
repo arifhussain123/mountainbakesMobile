@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { midnightFill, useAppTheme } from '@/shared/theme';
+import { midnightFill, midnightInk, useAppTheme } from '@/shared/theme';
 import { Icon } from '@/shared/ui';
 
 export interface SalesDateChipRowProps {
@@ -22,7 +22,7 @@ export interface SalesDateChipRowProps {
 export function SalesDateChipRow({ dateLabel, isToday, onPrevDay, onToday }: SalesDateChipRowProps) {
   const theme = useAppTheme();
   const activeFill = midnightFill(theme);
-  const activeInk = '#FFFFFF';
+  const activeInk = midnightInk(theme);
 
   return (
     <View style={styles.row}>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
+import { Image, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,10 +7,10 @@ import { Controller, useForm } from 'react-hook-form';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, { Extrapolation, interpolate, useAnimatedKeyboard, useAnimatedStyle, useDerivedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { images } from '@/assets';
+import { bannerPhotos, images } from '@/assets';
 import { Routes, type AuthStackParamList } from '@/navigation';
 import { useNetworkStatus } from '@/shared/hooks';
-import { HERO_GRADIENT, useAppTheme, useResponsive } from '@/shared/theme';
+import { useAppTheme, useResponsive } from '@/shared/theme';
 import { Checkbox, Icon, InfoBanner, PasswordField, PillButton, Screen, TextField } from '@/shared/ui';
 import { useAuthStore } from '@/state';
 import { loginSchema, type LoginFormValues } from '../../loginSchema';
@@ -24,8 +24,8 @@ import { styles } from './styles';
 // read as "shrinking as the keyboard rises").
 const KEYBOARD_SHRINK_RANGE = 150;
 const LOGIN_LOGO_SHRUNK = 48;
-/** Redesign B02c: the teal header is 220pt tall including the status bar (rounded 36 at the bottom, in styles). */
-const HERO_HEIGHT = 220;
+/** Redesign B02c: the photo header is 280pt tall including the status bar (rounded 36 at the bottom, in styles). */
+const HERO_HEIGHT = 280;
 
 export function LoginScreen() {
   const theme = useAppTheme();
@@ -95,7 +95,6 @@ export function LoginScreen() {
 
   const busy = isSubmitting || loginMutation.isPending;
 
-  const onHero = theme.isDark ? theme.colors.primaryText : '#FFFFFF';
   const heroContent = (
     <>
       <View style={[styles.heroInner, { maxWidth, paddingTop: insets.top }]}>
@@ -103,7 +102,7 @@ export function LoginScreen() {
         <Animated.Text
           accessibilityRole="header"
           maxFontSizeMultiplier={1.2}
-          style={[styles.headline, { color: onHero }, headlineAnimatedStyle]}>
+          style={[styles.headline, styles.onPhoto, headlineAnimatedStyle]}>
           Welcome back
         </Animated.Text>
       </View>
@@ -112,23 +111,17 @@ export function LoginScreen() {
 
   return (
     <Screen edges={['bottom', 'left', 'right']}>
-      {/* Light status-bar icons over the teal header; unmounting restores the theme's own style. */}
+      {/* Light status-bar icons over the photo; unmounting restores the theme's own style. */}
       <StatusBar barStyle="light-content" />
       <Pressable style={styles.flex} onPress={Keyboard.dismiss} accessible={false}>
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" bounces={false}>
-            {/* ── Violet hero header (behind the status bar) ── */}
-            {theme.isDark ? (
-              <View style={[styles.hero, { minHeight: heroHeight, backgroundColor: theme.colors.primary }]}>{heroContent}</View>
-            ) : (
-              <LinearGradient
-                colors={[...HERO_GRADIENT]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 0.6, y: 1 }}
-                style={[styles.hero, styles.heroLift, { minHeight: heroHeight }]}>
-                {heroContent}
-              </LinearGradient>
-            )}
+            {/* ── Bakery photo header (behind the status bar), darkened under the words ── */}
+            <View style={[styles.hero, { minHeight: heroHeight }]}>
+              <Image source={bannerPhotos[0]} style={styles.heroPhoto} resizeMode="cover" accessible={false} />
+              <LinearGradient colors={['rgba(7, 11, 12, 0.35)', 'rgba(7, 11, 12, 0.92)']} style={StyleSheet.absoluteFill} />
+              {heroContent}
+            </View>
 
             <View style={[styles.body, { maxWidth, padding: theme.spacing.xl }]}>
               <Text maxFontSizeMultiplier={1.2} style={[styles.subtitle, { color: theme.colors.textSecondary }]}>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { getBusinessDate } from '@/api';
-import { midnightFill, useAppTheme } from '@/shared/theme';
+import { midnightFill, midnightInk, useAppTheme } from '@/shared/theme';
 import { Icon, PrimaryButton, SegmentedControl, TextField, type SegmentedOption } from '@/shared/ui';
 import { formatDisplayDate } from '@/shared/utils';
 import type { ExpensePaymentMethod } from '@/api';
@@ -27,9 +27,9 @@ export function NewShopExpenseSheetContent({ onClose }: NewShopExpenseSheetConte
   const theme = useAppTheme();
   const form = useNewExpenseForm();
   const [remarksFocused, setRemarksFocused] = useState(false);
-  // The selected chip: a midnight pill on light (as FilterChipRow), the accent on dark.
+  // The selected chip: a midnight pill on light (as FilterChipRow), lavender on dark.
   const chipOn = midnightFill(theme);
-  const chipOnInk = '#FFFFFF';
+  const chipOnInk = midnightInk(theme);
   const labelStyle = [theme.typography.label, { color: theme.colors.textSecondary, fontWeight: '700' as const }];
 
   const handleSubmit = async () => {

@@ -38,7 +38,7 @@ export function TextField({ label, required, error, rightAccessory, inputRef, on
   return (
     <View style={styles.container}>
       <Text
-        style={[theme.typography.label, { color: theme.colors.textSecondary, fontWeight: '700' }, labelFontSize !== undefined ? { fontSize: labelFontSize } : null]}
+        style={[theme.typography.label, { color: theme.isDark ? theme.colors.lavender : theme.colors.textSecondary, fontWeight: '700' }, labelFontSize !== undefined ? { fontSize: labelFontSize } : null]}
         maxFontSizeMultiplier={1.2}>
         {label}
         {required ? <Text style={{ color: theme.colors.danger }}> *</Text> : null}
@@ -48,7 +48,7 @@ export function TextField({ label, required, error, rightAccessory, inputRef, on
           styles.inputRow,
           {
             marginTop: theme.spacing.sm,
-            borderRadius: theme.radii.lg,
+            borderRadius: theme.radii.md,
             backgroundColor: inputFill(theme),
             borderColor,
           },
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 52,
+    height: 54,
     borderWidth: 1,
   },
   input: {

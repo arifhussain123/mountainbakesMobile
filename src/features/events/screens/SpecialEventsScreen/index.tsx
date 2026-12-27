@@ -6,10 +6,8 @@ import { getBusinessDate, useSpecialEvents } from '@/api';
 import { useAppearanceHeaderActions } from '@/features/appearance';
 import { useNotificationBellAction } from '@/features/notifications';
 import { Routes, openDrawer, type EventsStackParamList } from '@/navigation';
-import { useAppTheme } from '@/shared/theme';
+import { HERO_HIGHLIGHT, MINT_INK, useAppTheme } from '@/shared/theme';
 import {
-  ACCENT_GLOW,
-  AccentFill,
   AppHeader,
   EmptyState,
   ErrorState,
@@ -90,8 +88,7 @@ export function SpecialEventsScreen() {
     });
 
   const next = stats.next;
-  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
-  const onHero = '#FFFFFF';
+  const onHero = MINT_INK;
   const openDemand = (eventId: string) => navigation.navigate(Routes.EVENT_DEMAND, { eventId });
 
   return (
@@ -112,7 +109,7 @@ export function SpecialEventsScreen() {
                   <Text style={[styles.eyebrow, { color: onHero, opacity: 0.8 }]}>
                     Next event · {next.daysRemaining === 0 ? 'today' : `in ${next.daysRemaining} days`}
                   </Text>
-                  <Icon name="sparkle" size={20} color={'#E2C382'} />
+                  <Icon name="sparkle" size={20} color={HERO_HIGHLIGHT} />
                 </View>
                 <Text style={[styles.heroTitle, { color: onHero }]} numberOfLines={2}>
                   {next.name}
@@ -128,10 +125,8 @@ export function SpecialEventsScreen() {
                   onPress={() => openDemand(next.id)}
                   style={({ pressed }) => [
                     styles.heroButton,
-                    { backgroundColor: theme.colors.primary, opacity: pressed ? 0.85 : 1 },
-                    ACCENT_GLOW,
+                    { backgroundColor: MINT_INK, opacity: pressed ? 0.85 : 1 },
                   ]}>
-                  <AccentFill borderRadius={14} />
                   <Icon name="plus" size={18} color="#FFFFFF" />
                   <Text style={styles.heroButtonText}>Add advance demand</Text>
                 </Pressable>

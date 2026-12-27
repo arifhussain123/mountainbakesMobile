@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { DARK_SURFACES, designType, PRIMARY_GRADIENT, TINT_BAR_GRADIENT, useAppTheme } from '@/shared/theme';
+import { DARK_SURFACES, designType, primaryGradient, TINT_BAR_GRADIENT, useAppTheme } from '@/shared/theme';
 import { Card } from '@/shared/ui';
 import { formatCount, formatCurrency, formatDisplayDate } from '@/shared/utils';
 import type { SalesAnalyticsDailyPoint } from '@/api';
@@ -50,7 +50,7 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales' }: SalesCh
   const faint = theme.colors.textFaint;
   const pillBg = theme.isDark ? DARK_SURFACES.brandSoft : '#EEF6F5';
   const pillInk = theme.isDark ? DARK_SURFACES.brandInk : '#0B5D5A';
-  const idleBar = theme.isDark ? ['#2C5B56', '#234945'] : [...TINT_BAR_GRADIENT];
+  const idleBar = theme.isDark ? ['#3B6658', '#28433A'] : [...TINT_BAR_GRADIENT];
   // The teal gradient is the default accent's look; other accents keep a flat primary bar.
   const gradientBar = theme.accent === 'orange';
   // A week of bars gets the mockup's 8pt gaps; a month or more (Admin's ranges) packs tighter.
@@ -93,7 +93,7 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales' }: SalesCh
                 point.sales === highestSales ? ', highest' : ''
               }`}>
               {active && gradientBar ? (
-                <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, { height: heightPct }]} />
+                <LinearGradient colors={primaryGradient(theme.isDark)} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, { height: heightPct }]} />
               ) : (
                 <LinearGradient colors={active ? [theme.colors.primary, theme.colors.primary] : idleBar} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, { height: heightPct }]} />
               )}

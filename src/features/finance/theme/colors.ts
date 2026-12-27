@@ -6,7 +6,7 @@
  * Production's does, so there is no `useAccentStore` equivalent here.
  */
 export const colors = {
-  bg: '#081110',
+  bg: '#070B0C',
   bgGlowPurple: 'rgba(58,154,146,.12)',
   bgGlowTeal: 'rgba(58,154,146,.06)',
   text: '#F1F7F6',
@@ -23,14 +23,14 @@ export const colors = {
   warning: '#F5B800',
   discrepancy: '#E2A35E',
   info: '#4B95A3',
-  incomeHeader: '#0B5D5A',
-  incomeBar: '#2E8F87',
-  incomeBarLegend: '#2E8F87',
-  receivedBar: '#84C4BD',
+  incomeHeader: '#0B5A4A',
+  incomeBar: '#12A97D',
+  incomeBarLegend: '#12A97D',
+  receivedBar: '#9A92F2',
   expenseHeader: '#7A5C22',
   expenseBar: '#D8B26A',
   expenseBarLegend: '#D8B26A',
-  navyCard: '#084744',
+  navyCard: '#0E3B32',
   surface: 'rgba(255,255,255,.05)',
   surfaceBorder: 'rgba(255,255,255,.08)',
   divider: 'rgba(255,255,255,.06)',

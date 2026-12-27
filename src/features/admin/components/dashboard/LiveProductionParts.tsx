@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 import type { ProductionDashboardDelta } from '@/api/types';
-import { useAppTheme, toneFor } from '@/shared/theme';
+import { MINT_INK, useAppTheme, toneFor } from '@/shared/theme';
 import { Card, Icon, LoadingSkeleton, PastelTile } from '@/shared/ui';
 import { deltaDisplay, fmtUnits, heatCell, shortBranch, type PlanTone } from '../../utils/dashboardGaps';
 import { SmallButton } from './parts';
@@ -266,7 +266,7 @@ export function HeatGrid({
               return (
                 <View key={i} style={[styles.heatCell, { backgroundColor: v > 0 ? color : theme.colors.border }]}>
                   {v > 0 ? <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.colors.cardFill, opacity: 1 - cell.alpha, borderRadius: 6 }]} /> : null}
-                  <Text style={[styles.heatValue, { color: cell.strong ? '#FFFFFF' : v > 0 ? theme.colors.text : theme.colors.textFaint }]}>
+                  <Text style={[styles.heatValue, { color: cell.strong ? (theme.isDark ? MINT_INK : '#FFFFFF') : v > 0 ? theme.colors.text : theme.colors.textFaint }]}>
                     {v > 0 ? fmtUnits(v) : '–'}
                   </Text>
                 </View>

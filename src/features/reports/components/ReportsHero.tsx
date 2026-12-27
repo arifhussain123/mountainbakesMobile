@@ -12,12 +12,11 @@ export interface ReportsHeroProps {
 }
 
 /**
- * 2026 redesign B23 — the teal hero: "Revenue · N orders" eyebrow, the
+ * 2026 redesign B23 — the mint hero: "Revenue · N orders" eyebrow, the
  * revenue figure, and Net (sales − expenses) / Expenses underneath.
  */
 export function ReportsHero({ revenue, totalOrders, net, expenses, delta }: ReportsHeroProps) {
-  // White on the teal hero (light); the accent's on-colour on dark mode's flat accent hero.
-  const onHero = '#FFFFFF';
+  const onHero = HERO_CHIP.text;
   const muted = HERO_CHIP.textMuted;
 
   return (

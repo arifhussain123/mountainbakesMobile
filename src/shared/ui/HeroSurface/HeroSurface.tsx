@@ -5,10 +5,10 @@ import { HERO_CHIP, HERO_GRADIENT } from '@/shared/theme/design';
 
 export type HeroSurfaceProps = ViewProps;
 
-/** The hero/total card: the deep teal gradient, the same in light and dark. Text on it is white (`HERO_CHIP` for nested tiles). */
+/** The hero/total card: bright mint fading to near-white, the same in light and dark. Text on it is dark (`HERO_CHIP` for nested tiles). */
 export function HeroSurface({ style, children, ...rest }: HeroSurfaceProps) {
   const theme = useAppTheme();
-  const radius = 20;
+  const radius = 24;
 
   const { outer, inner } = splitStyle(style);
   return (
@@ -24,7 +24,7 @@ export function HeroSurface({ style, children, ...rest }: HeroSurfaceProps) {
   );
 }
 
-/** Text colours for content on a hero: white on the teal gradient, in both modes. */
+/** Text colours for content on a hero: dark on the mint gradient, in both modes. */
 export function useHeroInk(): { ink: string; muted: string } {
   return { ink: HERO_CHIP.text, muted: HERO_CHIP.textMuted };
 }
@@ -53,12 +53,12 @@ function splitStyle(style: ViewProps['style']) {
 
 const styles = StyleSheet.create({
   shadow: {
-    shadowColor: '#084744',
+    shadowColor: '#12E2A3',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.16,
     shadowRadius: 14,
     elevation: 3,
   },
-  shadowDark: { shadowColor: '#000000', shadowOpacity: 0.45 },
+  shadowDark: { shadowOpacity: 0.3, shadowRadius: 20, elevation: 8 },
   clip: { overflow: 'hidden' },
 });

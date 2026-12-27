@@ -11,6 +11,8 @@ import { compactShort, dayLabel, monthCalendar, salesAndExpenses, squares, sumOf
 /** Figma page "New Graphs" (2026-12-27), below the sales card. The website's twins are in `branch-v2/GraphCards.tsx`. */
 
 const GOLD = '#B98A2F';
+/** Sales bars. */
+const barColor = (isDark: boolean) => (isDark ? '#12E2A3' : '#3A9A92');
 const pctText = (n: number) => `${n.toFixed(1)}%`;
 
 /** What a card shows while its own answer is missing. */
@@ -59,11 +61,11 @@ const STEPS = [
   ['#0B5D5A', '#FFFFFF'],
 ] as const;
 const STEPS_DARK = [
-  ['#17322F', '#E9F3F1'],
-  ['#1D4A46', '#E9F3F1'],
-  ['#1F6963', '#FFFFFF'],
-  ['#4FADA5', '#081110'],
-  ['#A3D3CD', '#081110'],
+  ['#22332E', '#FFFFFF'],
+  ['#1B4F3F', '#FFFFFF'],
+  ['#13795A', '#FFFFFF'],
+  ['#12E2A3', '#07110E'],
+  ['#C6FFE7', '#07110E'],
 ] as const;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -179,7 +181,7 @@ export function SalesAndExpensesCard({ days, expenses, today, money, state, onRe
       onRetry={onRetry}
       right={
         <View style={styles.legend}>
-          <Swatch color="#3A9A92" label="Sales" />
+          <Swatch color={barColor(theme.isDark)} label="Sales" />
           <Swatch color={GOLD} label="Expenses" />
         </View>
       }>
@@ -196,12 +198,12 @@ export function SalesAndExpensesCard({ days, expenses, today, money, state, onRe
                   accessibilityRole="button"
                   accessibilityLabel={`${r.title}, sales ${money(r.sales)}, expenses ${money(r.expenses)}`}
                   onPress={() => setPicked((p) => (p === r.date ? null : r.date))}
-                  style={[styles.column, now && { backgroundColor: theme.isDark ? '#17322F' : '#E4F1EF' }, r.date === picked && { borderColor: theme.colors.text }]}>
+                  style={[styles.column, now && { backgroundColor: theme.isDark ? '#24302D' : '#E4F1EF' }, r.date === picked && { borderColor: theme.colors.text }]}>
                   <View style={[styles.up, { height: tall(up) + 18 }]}>
                     <Text style={[styles.barText, styles.strong, { color: theme.colors.text }]} numberOfLines={1}>
                       {r.sales > 0 ? compactShort(r.sales) : ''}
                     </Text>
-                    <View style={[styles.barUp, { height: tall(r.sales), backgroundColor: now ? (theme.isDark ? '#A3D3CD' : '#0B5D5A') : '#3A9A92' }]} />
+                    <View style={[styles.barUp, { height: tall(r.sales), backgroundColor: now ? (theme.isDark ? '#A7FED9' : '#0B5D5A') : barColor(theme.isDark) }]} />
                   </View>
                   <View style={[styles.zero, { backgroundColor: theme.colors.textFaint }]} />
                   <View style={{ height: tall(down) + 18 }}>
@@ -238,10 +240,10 @@ function Swatch({ color, label }: { color: string; label: string }) {
 
 /** Light and dark fill. A method keeps its colour whatever its place in the list. */
 const PAY_COLOR: Record<string, readonly [string, string]> = {
-  cash: ['#0B5D5A', '#4FADA5'],
-  easypaisa: ['#3A9A92', '#CFE9E6'],
-  bank_account: ['#A3D3CD', '#257A73'],
-  foodpanda: ['#D8B26A', '#D8B26A'],
+  cash: ['#0B5D5A', '#12E2A3'],
+  easypaisa: ['#3A9A92', '#AEA7FE'],
+  bank_account: ['#A3D3CD', '#7DD0FF'],
+  foodpanda: ['#D8B26A', '#FF8A80'],
 };
 const PAY_OTHER = ['#7B8C8A', '#8FA3A0'] as const;
 
@@ -323,7 +325,7 @@ export function ExpenseRingCard({ groups, sales, note, money, state, onRetry }: 
         <>
           <View accessible accessibilityLabel={pct === null ? `Expenses ${money(total)}, no sales to compare with` : `Expenses are ${pctText(pct)} of sales`} style={styles.ring}>
             <Svg width={190} height={104} viewBox="0 0 168 92">
-              <Path d={ARC} fill="none" stroke={theme.isDark ? '#17322F' : '#E4F1EF'} strokeWidth="14" strokeLinecap="round" />
+              <Path d={ARC} fill="none" stroke={theme.isDark ? '#24302D' : '#E4F1EF'} strokeWidth="14" strokeLinecap="round" />
               {pct !== null ? <Path d={ARC} fill="none" stroke={GOLD} strokeWidth="14" strokeLinecap="round" strokeDasharray={[(Math.min(100, pct) / 100) * ARC_LENGTH, ARC_LENGTH * 2]} /> : null}
             </Svg>
             <View style={styles.ringText}>
@@ -364,7 +366,7 @@ export function BestSellersCard({ products, metric, note, money, right }: BestSe
   const rows = [...products].sort((a, b) => b[metric] - a[metric]);
   const max = Math.max(0, ...rows.map((p) => p[metric]));
   const sold = (p: SalesAnalyticsTopProduct) => `${formatCount(p.qty, 'topProducts.qty')} sold`;
-  const first = theme.isDark ? '#A3D3CD' : '#0B5D5A';
+  const first = theme.isDark ? '#A7FED9' : '#0B5D5A';
 
   return (
     <GraphCard title="Top selling products" note={note} right={right}>
@@ -373,7 +375,7 @@ export function BestSellersCard({ products, metric, note, money, right }: BestSe
       ) : (
         <View style={styles.list}>
           {rows.map((p, i) => {
-            const fill = i === 0 ? first : '#3A9A92';
+            const fill = i === 0 ? first : barColor(theme.isDark);
             return (
               <View key={p.productId || p.productName}>
                 <View style={styles.between}>
@@ -435,8 +437,8 @@ export function LowStockCard({ rows, state, onRetry, onOpen }: LowStockCardProps
                 </Text>
                 <Text style={[styles.rowText, styles.strong, { color: theme.colors.text }]}>{r.balance <= 0 ? 'None left' : `${formatCount(r.balance, 'stock.balance')} left`}</Text>
               </View>
-              <View style={[styles.track, { backgroundColor: theme.isDark ? '#1A322F' : '#EFF5F4' }]}>
-                <View style={[styles.trackFill, { width: `${barScalePct(r.balance, LOW_STOCK_LIMIT)}%`, backgroundColor: r.balance <= LOW_STOCK_LIMIT / 2 ? GOLD : '#3A9A92' }]} />
+              <View style={[styles.track, { backgroundColor: theme.isDark ? '#24302D' : '#EFF5F4' }]}>
+                <View style={[styles.trackFill, { width: `${barScalePct(r.balance, LOW_STOCK_LIMIT)}%`, backgroundColor: r.balance <= LOW_STOCK_LIMIT / 2 ? GOLD : barColor(theme.isDark) }]} />
               </View>
               <Text style={[styles.tiny, { color: theme.colors.textSecondary }]}>
                 {formatCount(LOW_STOCK_LIMIT - Math.max(0, r.balance), 'stock.below')} below the limit of {LOW_STOCK_LIMIT}

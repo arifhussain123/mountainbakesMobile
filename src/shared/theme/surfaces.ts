@@ -14,8 +14,8 @@ export const TINT_FILL = '#EEF6F5';
 export const MIDNIGHT_FILL = '#0B5D5A';
 
 /** Dark mode's tinted inset panel and its selected chip. */
-export const TINT_FILL_DARK = '#162A28';
-export const VIOLET_FILL = '#1C8C84';
+export const TINT_FILL_DARK = '#1E2A27';
+export const VIOLET_FILL = '#AEA7FE';
 
 /**
  * The mockup's `card tint` / `background:T['tint']` pale teal inset panel in
@@ -25,9 +25,14 @@ export function tintFill(theme: ThemeLike, darkFill: string = TINT_FILL_DARK): s
   return theme.isDark ? darkFill : TINT_FILL;
 }
 
-/** The selected-chip / active-page fill: deep teal (light), brighter teal (dark). White text on both. */
+/** The selected-chip / active-page fill: deep teal (light), lavender (dark). Text on it: `midnightInk`. */
 export function midnightFill(theme: ThemeLike): string {
   return theme.isDark ? VIOLET_FILL : MIDNIGHT_FILL;
+}
+
+/** Text on `midnightFill`. */
+export function midnightInk(theme: ThemeLike): string {
+  return theme.isDark ? '#07110E' : '#FFFFFF';
 }
 
 /** `card flat` — a Card without its lift, for rows in a list. */
@@ -44,34 +49,34 @@ export const SOFT_LIFT: ViewStyle = { shadowColor: '#11211F', shadowOffset: { wi
  */
 export const DARK_SURFACES = {
   /** `.input`, `.search`, `.stepper`, `.check`, `.photo` — a recessed well, darker than the card. */
-  input: '#0C1918',
+  input: '#101716',
   /** Border of the checkbox / dashed photo box. */
-  control: '#35504C',
+  control: '#4A5C57',
   /** `.iconbtn`, `.btn.secondary` — one step lighter than the card. */
-  raised: '#182D2A',
+  raised: '#24302D',
   /** `.seg .on` — the raised option inside a segmented control. */
-  segOn: '#1C8C84',
+  segOn: '#A7FED9',
   /** `.sheet` — bottom sheets and pop-up panels. */
-  sheet: '#0C1918',
+  sheet: '#111817',
   /** `.drawer` — the side menu panel. */
-  drawer: '#0C1918',
+  drawer: '#0D1312',
   /** `.tabbar` — the bottom tab bar. */
-  tabbar: '#0C1918',
+  tabbar: '#18211F',
   /** `.footer` — sticky form footers. */
-  footer: 'rgba(12, 25, 24, 0.94)',
+  footer: 'rgba(13, 19, 18, 0.95)',
   /** `berrySoft` — idle chart bars, `pill.brand`, the brand tooltip pill. */
-  brandSoft: '#1B3A37',
+  brandSoft: '#1D3A32',
   /** Ink on `brandSoft`. */
-  brandInk: '#A3D3CD',
+  brandInk: '#A7FED9',
   /** `primarySoft` — the avatar circle, `btn.soft`. */
-  primarySoft: '#183431',
+  primarySoft: '#1B2B27',
   /** `.card.tint` — tinted inset card (gradient + border). */
-  tintCard: ['#152A27', '#152A27'] as readonly [string, string],
-  tintCardBorder: '#26403C',
+  tintCard: ['#1B2B27', '#18211F'] as readonly [string, string],
+  tintCardBorder: '#34433F',
   /** `.navi.on` — the active drawer row. */
-  navOn: ['#1C8C84', '#0F615C'] as readonly [string, string],
+  navOn: ['#A7FED9', '#7DF5C6'] as readonly [string, string],
   /** `.btn.dark` — the "dark" button. */
-  darkButton: ['#1C8C84', '#0F615C'] as readonly [string, string],
+  darkButton: ['#A7FED9', '#7DF5C6'] as readonly [string, string],
 } as const;
 
 /** An input / search / stepper well: white (light), recessed dark (dark). */

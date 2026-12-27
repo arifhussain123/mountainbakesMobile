@@ -16,7 +16,7 @@ export function Pill({ label, kind = 'neutral' }: PillProps) {
     warn: theme.colors.warning,
     ok: theme.colors.success,
     bad: theme.colors.danger,
-    brand: theme.isDark ? '#A3D3CD' : '#0B5D5A',
+    brand: theme.isDark ? '#A7FED9' : '#0B5D5A',
     berry: theme.isDark ? theme.colors.violet : '#1F6470',
   };
   const lightFill: Record<PillKind, string> = {

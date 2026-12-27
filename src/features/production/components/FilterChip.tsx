@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { useAppTheme } from '@/shared/theme';
+import { midnightFill, midnightInk, useAppTheme } from '@/shared/theme';
 
 export interface FilterChipProps {
   label: string;
@@ -19,13 +19,13 @@ export function FilterChip({ label, active, onPress, dotColor }: FilterChipProps
       style={[
         styles.chip,
         {
-          // Same as the shared FilterChipRow: midnight pill when selected (light), accent chip in dark.
-          backgroundColor: active ? (theme.isDark ? theme.colors.primary : '#0B5D5A') : theme.colors.surface,
-          borderColor: active ? (theme.isDark ? theme.colors.primary : '#0B5D5A') : theme.colors.border,
+          // Same as the shared FilterChipRow: midnight pill when selected (light), lavender in dark.
+          backgroundColor: active ? midnightFill(theme) : theme.colors.surface,
+          borderColor: active ? midnightFill(theme) : theme.colors.border,
         },
       ]}>
       {dotColor ? <Pressable pointerEvents="none" style={[styles.dot, { backgroundColor: dotColor }]} /> : null}
-      <Text style={[theme.typography.label, { color: active ? (theme.isDark ? theme.colors.primaryText : '#FFFFFF') : theme.colors.text }]} numberOfLines={1}>
+      <Text style={[theme.typography.label, { color: active ? midnightInk(theme) : theme.colors.text }]} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>

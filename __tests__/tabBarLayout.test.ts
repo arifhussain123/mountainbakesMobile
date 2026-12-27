@@ -59,16 +59,16 @@ describe('getTabBarLayout', () => {
     expect(iconSize).toBeCloseTo(bubbleSize * 0.42);
   });
 
-  it.each(WIDTHS)('derives notchWidth as bubbleSize + 28 and notchDepth as 55%% of bubbleSize at %dpx', (width) => {
-    const { bubbleSize, notchWidth, notchDepth } = getTabBarLayout(width, TAB_COUNT);
+  it.each(WIDTHS)('derives notchWidth as bubbleSize + 28 and humpHeight as half of bubbleSize at %dpx', (width) => {
+    const { bubbleSize, notchWidth, humpHeight } = getTabBarLayout(width, TAB_COUNT);
     expect(notchWidth).toBe(bubbleSize + 28);
-    expect(notchDepth).toBeCloseTo(bubbleSize * 0.55);
+    expect(humpHeight).toBeCloseTo(bubbleSize / 2);
   });
 });
 
 describe('notch clamping at every tab position, for each required device width', () => {
   it.each(WIDTHS)('keeps every one of the 5 tabs — including first and last — clear of the rounded corners at %dpx', (width) => {
-    const { tabWidth, notchWidth } = getTabBarLayout(width, TAB_COUNT);
+    const { tabWidth, notchWidth, humpHeight } = getTabBarLayout(width, TAB_COUNT);
     for (let index = 0; index < TAB_COUNT; index += 1) {
       const target = tabWidth * (index + 0.5);
       const clamped = clampNotchX(target, width, notchWidth, CORNER_RADIUS);
@@ -77,7 +77,7 @@ describe('notch clamping at every tab position, for each required device width',
       expect(clamped).toBeLessThanOrEqual(width - CORNER_RADIUS - notchWidth / 2);
       // The resulting path is still well-formed (closed, flush to the given height).
       const height = BAR_CONTENT_HEIGHT + 24;
-      const d = buildNotchBarPath({ width, height, notchX: target, notchWidth, notchDepth: 1, cornerRadius: CORNER_RADIUS });
+      const d = buildNotchBarPath({ width, height, notchX: target, notchWidth, notchDepth: -humpHeight, cornerRadius: CORNER_RADIUS });
       expect(d.trim().endsWith('Z')).toBe(true);
       expect(d).toContain(`L ${width} ${height}`);
     }
@@ -96,23 +96,24 @@ describe('exported constants used by useTabBarHeight and the bar itself', () => 
   it('matches the spec values', () => {
     expect(BAR_CONTENT_HEIGHT).toBe(64);
     expect(CORNER_RADIUS).toBe(20);
-    expect(BUBBLE_RAISE).toBe(6);
+    expect(BUBBLE_RAISE).toBe(-8);
   });
 });
 
 describe('computeTabBarHideOffset', () => {
   it.each(WIDTHS)('fully clears the active bubble\'s own extent above the bar at %dpx (regression: a flat +24 did not)', (width) => {
     const totalBarHeight = BAR_CONTENT_HEIGHT + 24;
-    const { bubbleSize } = getTabBarLayout(width, TAB_COUNT);
+    const { bubbleSize, humpHeight } = getTabBarLayout(width, TAB_COUNT);
     const offset = computeTabBarHideOffset(totalBarHeight, bubbleSize);
-    // The bubble's top edge sits (BUBBLE_RAISE + bubbleSize/2) above the bar
-    // container's own top edge — the hide offset must exceed that, or the
-    // bubble's tip still peeks above the screen's bottom edge once hidden.
-    expect(offset).toBeGreaterThan(BUBBLE_RAISE + bubbleSize / 2);
+    // The hump rises `humpHeight` above the bar container's own top edge, and
+    // the bubble (BUBBLE_RAISE + bubbleSize/2) sits inside it — the hide offset
+    // must exceed both, or the tip still peeks above the screen's bottom edge.
+    expect(offset).toBeGreaterThan(totalBarHeight + humpHeight);
+    expect(offset).toBeGreaterThan(totalBarHeight + BUBBLE_RAISE + bubbleSize / 2);
   });
 
-  it('is exactly totalBarHeight + BUBBLE_RAISE + bubbleSize/2 + 8', () => {
-    expect(computeTabBarHideOffset(88, 60)).toBe(88 + BUBBLE_RAISE + 30 + 8);
+  it('is exactly totalBarHeight + bubbleSize/2 + 8', () => {
+    expect(computeTabBarHideOffset(88, 60)).toBe(88 + 30 + 8);
   });
 
   it('a bigger bubble needs a bigger hide offset', () => {

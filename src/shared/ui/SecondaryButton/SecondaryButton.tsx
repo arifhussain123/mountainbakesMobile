@@ -23,9 +23,9 @@ export function SecondaryButton({ label, onPress, loading, disabled, testID }: S
         styles.base,
         {
           borderColor: theme.colors.border,
-          // 2026 redesign: a pill with a hairline border — white (light), raised midnight with a 1.5 border (dark).
+          // 2026 redesign: a hairline border — white (light), raised with a 1.5 border (dark).
           borderWidth: theme.isDark ? 1.5 : 1,
-          borderRadius: theme.radii.pill,
+          borderRadius: theme.radii.md,
           backgroundColor: pressed ? theme.colors.border : theme.isDark ? DARK_SURFACES.raised : theme.colors.surface,
           opacity: isDisabled ? 0.5 : 1,
         },
@@ -41,7 +41,7 @@ export function SecondaryButton({ label, onPress, loading, disabled, testID }: S
 
 const styles = StyleSheet.create({
   base: {
-    height: 52,
+    height: 54,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

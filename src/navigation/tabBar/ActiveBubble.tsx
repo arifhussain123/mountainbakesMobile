@@ -24,7 +24,7 @@ export interface ActiveBubbleProps {
   iconSize: number;
 }
 
-/** The raised orange circle sitting in the notch — icon crossfades/scales when the active tab changes; position follows `notchX` on the UI thread. */
+/** The glowing circle under the bar's raised hump — icon crossfades/scales when the active tab changes; position follows `notchX` on the UI thread. */
 export function ActiveBubble({ notchX, icon, showDot, diameter, iconSize }: ActiveBubbleProps) {
   const theme = useAppTheme();
   const reduceMotion = useReducedMotion();
@@ -80,10 +80,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 4,
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    borderWidth: 3,
+    shadowOpacity: 0.7,
+    shadowRadius: 16,
     shadowOffset: { width: 0, height: 4 },
-    elevation: 6,
+    elevation: 14,
   },
 });

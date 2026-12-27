@@ -17,7 +17,7 @@ export function ProfileScreen() {
 
   const name = user?.displayName ?? user?.username ?? '—';
   const role = user ? roleLabel(user.role) : '—';
-  const onHero = '#FFFFFF';
+  const onHero = HERO_CHIP.text;
   const muted = HERO_CHIP.textMuted;
 
   const rows: { label: string; value: string; icon: IconName }[] = [

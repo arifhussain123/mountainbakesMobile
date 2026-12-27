@@ -1,5 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
-import { useAppTheme } from '@/shared/theme';
+import { MINT_INK, useAppTheme } from '@/shared/theme';
 import { HeroSurface } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 
@@ -18,7 +18,7 @@ export interface CashInHandCardProps {
 export function CashInHandCard({ cashInHand, cashSales, cashExpenses }: CashInHandCardProps) {
   const theme = useAppTheme();
   // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
-  const onHero = '#FFFFFF';
+  const onHero = MINT_INK;
 
   return (
     <HeroSurface style={[styles.card, { padding: theme.spacing.lg }]}>

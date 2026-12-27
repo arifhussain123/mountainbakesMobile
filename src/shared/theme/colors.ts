@@ -76,28 +76,28 @@ const lightBase: BaseTokens = {
   overlay: 'rgba(17, 33, 31, 0.45)',
 };
 
-/** The same design on a near-black teal canvas; mirrors the website's `.dark` block. */
+/** "Night Mint" (2026-12-28, Figma page 228:105), the app's default look: near-black, green-grey cards, bright mint. */
 const darkBase: BaseTokens = {
-  background: '#081110',
-  surface: '#10201E',
-  cardFill: '#10201E',
-  cardBorder: '#203533',
-  text: '#E9F3F1',
-  textSecondary: '#A9BDBA',
-  textMuted: '#A9BDBA',
-  textFaint: '#8CA19E',
-  textLabel: '#6F8582',
-  border: '#243A37',
-  success: '#3DD68C',
-  warning: '#F5B544',
-  danger: '#FF6B70',
-  secondary: '#84C4BD',
-  info: '#6FB7C4',
-  infoAlt: '#8FCAD4',
-  violet: '#5DB9B0',
-  orange: '#E2C382',
-  lavender: '#A3D3CD',
-  overlay: 'rgba(0, 0, 0, 0.62)',
+  background: '#070B0C',
+  surface: '#18211F',
+  cardFill: '#18211F',
+  cardBorder: '#26322F',
+  text: '#FFFFFF',
+  textSecondary: '#A9B8B4',
+  textMuted: '#A9B8B4',
+  textFaint: '#8D9D98',
+  textLabel: '#7F908B',
+  border: '#34433F',
+  success: '#12E2A3',
+  warning: '#FFD479',
+  danger: '#FF8A80',
+  secondary: '#AEA7FE',
+  info: '#7DD0FF',
+  infoAlt: '#7DD0FF',
+  violet: '#AEA7FE',
+  orange: '#FFD479',
+  lavender: '#AEA7FE',
+  overlay: 'rgba(0, 0, 0, 0.68)',
 };
 
 export type ThemeMode = 'light' | 'dark';
@@ -107,29 +107,16 @@ export function buildColors(mode: ThemeMode, accent: AccentId): ThemeColors {
   const base = mode === 'dark' ? darkBase : lightBase;
   const a = ACCENTS[accent];
   const dark = mode === 'dark' ? a.dark : undefined;
-  return { ...base, primary: dark?.hex ?? a.hex, primaryPressed: dark?.pressedHex ?? a.pressedHex, primaryText: a.onAccentText };
+  return { ...base, primary: dark?.hex ?? a.hex, primaryPressed: dark?.pressedHex ?? a.pressedHex, primaryText: dark?.onAccentText ?? a.onAccentText };
 }
 
 /** Default-accent (orange) palettes — kept for any call site that still wants a fixed theme object rather than going through `useTheme()`/`buildColors`. */
 export const lightColors: ThemeColors = buildColors('light', 'orange');
 export const darkColors: ThemeColors = buildColors('dark', 'orange');
 
-/**
- * Several Hero cards (Dashboard/Branch Closing/Daily Sale Record/Sales) nest
- * a small dark "chip" tile INSIDE their accent-colored hero background —
- * `mountainbakesBranch.html`'s own design, a fixed near-black fill regardless
- * of theme mode or accent (it's a contrast device against the hero's own
- * background, not a themed surface). Before light mode existed, those tiles'
- * own text safely read `theme.colors.text`/`textSecondary`, because dark
- * mode's `text` tokens are light-on-dark already — the same code would have
- * put light-mode's DARK `text` token on this same dark fill, illegible. These
- * three values are what that text actually needs: fixed, light, independent
- * of `mode` — not a 4th mode-driven tier.
- */
+/** A tile nested inside a hero card. The hero is light mint in both modes, so its text is always dark. */
 export const ON_DARK_CHIP = {
-  // 2026 redesign: frosted white instead of a near-black chip — heroes are now a violet
-  // gradient (light) or the flat accent (dark), and white-on-frosted reads on both.
-  fill: 'rgba(255, 255, 255, 0.16)',
-  text: '#FFFFFF',
-  textMuted: 'rgba(255, 255, 255, 0.80)',
+  fill: 'rgba(7, 17, 14, 0.08)',
+  text: '#07110E',
+  textMuted: 'rgba(7, 17, 14, 0.72)',
 } as const;

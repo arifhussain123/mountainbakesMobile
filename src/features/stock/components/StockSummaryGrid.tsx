@@ -54,7 +54,7 @@ export function StockSummaryGrid({ totals, productCount }: StockSummaryGridProps
   ];
 
   const renderTile = (tile: Tile, tone: PastelTone, fontSize: number, wide: boolean) => {
-    // The leading figure is the one teal tile; its text turns white.
+    // The leading figure is the one mint tile; its text turns dark.
     const strong = tile.key === 'balance';
     const label = strong ? HERO_CHIP.textMuted : labelColor;
     const ink = strong ? HERO_CHIP.text : tile.color ?? theme.colors.text;

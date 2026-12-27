@@ -12,7 +12,7 @@ import {
 import { ChannelBreakdown } from '@/features/cash/components';
 import { Routes, navigateToRecord, openNewQuery, type FinanceCashTransfersStackParamList } from '@/navigation';
 import { useHideTabBarOnFocus } from '@/navigation/tabBar';
-import { useAppTheme } from '@/shared/theme';
+import { MINT_INK, useAppTheme } from '@/shared/theme';
 import { AppHeader, Card, ErrorState, Icon, LoadingSkeleton, PhotoViewer, Screen, StatusBadge, type StatusVariant } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
@@ -94,6 +94,8 @@ function noteComparison(t: CashTransfer, parsed: ParsedNote): string | null {
 
 function DecisionButton({ label, color, onPress, busy, disabled }: { label: string; color: string; onPress: () => void; busy: boolean; disabled: boolean }) {
   const theme = useAppTheme();
+  // The dark theme's green and coral are bright, so their label is dark.
+  const ink = theme.isDark ? MINT_INK : '#FFFFFF';
   return (
     <Pressable
       accessibilityRole="button"
@@ -101,7 +103,7 @@ function DecisionButton({ label, color, onPress, busy, disabled }: { label: stri
       disabled={disabled || busy}
       onPress={onPress}
       style={[styles.decisionButton, { backgroundColor: color, borderRadius: theme.radii.md, opacity: disabled ? 0.5 : 1 }]}>
-      {busy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={[theme.typography.cardTitle, { color: '#FFFFFF', fontWeight: '700' }]}>{label}</Text>}
+      {busy ? <ActivityIndicator color={ink} /> : <Text style={[theme.typography.cardTitle, { color: ink, fontWeight: '700' }]}>{label}</Text>}
     </Pressable>
   );
 }

@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useAppTheme } from '@/shared/theme';
+import { MINT_INK, useAppTheme } from '@/shared/theme';
 import { FormBottomSheet, SecondaryButton } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import type { BranchDiscount } from '@/api';
@@ -44,16 +44,16 @@ export const WithdrawConfirmSheet = forwardRef<BottomSheetModal, WithdrawConfirm
                   onPress={onConfirm}
                   style={{
                     height: 52,
-                    borderRadius: theme.radii.pill,
+                    borderRadius: theme.radii.md,
                     backgroundColor: theme.colors.danger,
                     alignItems: 'center',
                     justifyContent: 'center',
                     opacity: isSubmitting ? 0.7 : 1,
                   }}>
                   {isSubmitting ? (
-                    <ActivityIndicator color="#FFFFFF" />
+                    <ActivityIndicator color={theme.isDark ? MINT_INK : '#FFFFFF'} />
                   ) : (
-                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '700' }}>Withdraw</Text>
+                    <Text style={{ color: theme.isDark ? MINT_INK : '#FFFFFF', fontSize: 15, fontWeight: '700' }}>Withdraw</Text>
                   )}
                 </Pressable>
               </View>

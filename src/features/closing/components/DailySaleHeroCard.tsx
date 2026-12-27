@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { HERO_HIGHLIGHT, MINT_INK } from '@/shared/theme';
 import { HeroSurface } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 
@@ -12,18 +13,16 @@ export interface DailySaleHeroCardProps {
 }
 
 /**
- * Redesign B21 — the violet "Total sale · <range>" hero: the window's total,
- * then Company share / Branch share / Cash on table in columns (white on
- * violet; Branch share in honey, the branch's own cut).
+ * Redesign B21 — the mint "Total sale · <range>" hero: the window's total,
+ * then Company share / Branch share / Cash on table in columns (dark on
+ * mint; Branch share in maroon, the branch's own cut).
  */
 export function DailySaleHeroCard({ rangeLabel, totalSale, companyShare, branchShare, cashOnTable }: DailySaleHeroCardProps) {
-  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
-  const onHero = '#FFFFFF';
-  const honey = '#E2C382';
+  const onHero = MINT_INK;
 
   const cols = [
     { label: 'Company share', value: companyShare, color: onHero },
-    { label: 'Branch share', value: branchShare, color: honey },
+    { label: 'Branch share', value: branchShare, color: HERO_HIGHLIGHT },
     { label: 'Cash on table', value: cashOnTable, color: onHero },
   ];
 

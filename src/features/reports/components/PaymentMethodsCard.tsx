@@ -25,7 +25,7 @@ const HONEY = '#D8B26A';
 export function PaymentMethodsCard({ methods, onPressMethod }: PaymentMethodsCardProps) {
   const theme = useAppTheme();
   const palette = theme.isDark
-    ? [theme.colors.primary, '#84C4BD', HONEY, '#3AA89E', '#8FA3A0', '#A3D3CD']
+    ? ['#12E2A3', '#AEA7FE', '#7DD0FF', '#FFD479', '#FF8A80', '#A9B8B4']
     : [theme.colors.primary, '#84C4BD', HONEY, '#3A9A92', '#7B8C8A', '#A3D3CD'];
   const track = theme.isDark ? theme.colors.border : '#EDF3F2';
   const total = sumPaymentMethodRevenue(methods);

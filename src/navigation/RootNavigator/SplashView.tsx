@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Platform, StyleSheet, Text, View, Image as RNImage } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
-import { HERO_GRADIENT, useAppTheme, useResponsive } from '@/shared/theme';
+import { useAppTheme, useResponsive } from '@/shared/theme';
 import { Screen } from '@/shared/ui';
 import { useAuthStore } from '@/state';
 import { images } from '@/assets';
@@ -52,7 +52,7 @@ export function SplashView() {
   const logoScale = useSharedValue(reduceMotion ? 1 : NATIVE_BOOTSPLASH_LOGO_SIZE / logoSize);
   const blockTranslateY = useSharedValue(reduceMotion ? 0 : nativeCenterY - blockCenterY);
   const textOpacity = useSharedValue(reduceMotion ? 1 : 0);
-  // The violet splash in both modes (the 2026 dark redesign keeps it); the old warm
+  // The dark mint splash in both modes; the old warm
   // dark splash below is no longer reached.
   const violet = true;
 
@@ -72,14 +72,14 @@ export function SplashView() {
   const textStyle = useAnimatedStyle(() => ({ opacity: textOpacity.value }));
 
   const titleColor = violet ? '#FFFFFF' : theme.colors.text;
-  const taglineColor = violet ? '#E2C382' : theme.colors.textMuted;
-  const loaderColor = violet ? '#E2C382' : theme.colors.primary;
+  const taglineColor = violet ? '#A7FED9' : theme.colors.textMuted;
+  const loaderColor = violet ? '#12E2A3' : theme.colors.primary;
 
   return (
     <Screen contentStyle={styles.container}>
       {violet ? (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, textStyle]}>
-          <LinearGradient colors={[...HERO_GRADIENT]} start={{ x: 0.15, y: 0 }} end={{ x: 0.85, y: 1 }} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={['#0B5A4A', '#070B0C', '#070B0C']} start={{ x: 0.15, y: 0 }} end={{ x: 0.85, y: 1 }} style={StyleSheet.absoluteFill} />
         </Animated.View>
       ) : null}
       <Animated.View style={blockStyle}>

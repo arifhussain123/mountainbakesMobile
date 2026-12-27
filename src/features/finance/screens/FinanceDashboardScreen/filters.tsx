@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useAppTheme } from '@/shared/theme';
+import { MINT_INK, useAppTheme } from '@/shared/theme';
 import { FormBottomSheet, HeroSurface, Icon, PrimaryButton, SecondaryButton } from '@/shared/ui';
 import {
   dayRangeLabel,
@@ -13,7 +13,6 @@ import {
   shiftMonth,
   type DashboardFilter,
 } from '../../utils/dashboardModel';
-import { BAND } from './parts';
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -61,15 +60,15 @@ export function FilterCard({
       onPress={() => onStepMonth(by)}
       hitSlop={8}
       style={[styles.arrow, { opacity: disabled ? 0.35 : 1 }]}>
-      <Icon name={by < 0 ? 'chevron-left' : 'chevron-right'} size={18} color={BAND.ink} />
+      <Icon name={by < 0 ? 'chevron-left' : 'chevron-right'} size={18} color={MINT_INK} />
     </Pressable>
   );
   return (
-    // 2026 redesign: the month/filter card is the screen's teal hero (flat midnight band in dark mode).
-    <HeroSurface style={[styles.card, { marginBottom: theme.spacing.md }, theme.isDark ? { backgroundColor: BAND.overall } : null]}>
+    // 2026 redesign: the month/filter card is the screen's mint hero.
+    <HeroSurface style={[styles.card, { marginBottom: theme.spacing.md }]}>
       <View style={styles.monthRow}>
         {arrow(-1, filter.month <= oldest)}
-        <Text accessibilityRole="header" numberOfLines={1} style={[styles.monthTitle, { color: BAND.ink }]}>
+        <Text accessibilityRole="header" numberOfLines={1} style={[styles.monthTitle, { color: MINT_INK }]}>
           {monthLong(filter.month)}
         </Text>
         {arrow(1, filter.month >= currentMonth)}
@@ -81,10 +80,10 @@ export function FilterCard({
             accessibilityRole="button"
             accessibilityLabel={`${c.k.toLowerCase()}: ${c.v}. Opens the filters.`}
             onPress={onOpen}
-            style={[styles.chip, { backgroundColor: 'rgba(255,255,255,.08)', borderColor: 'rgba(255,255,255,.14)' }]}>
-            <Text style={[styles.chipKey, { color: '#8CA19E' }]}>{c.k}</Text>
-            <Text numberOfLines={1} style={[styles.chipValue, { color: BAND.ink }]}>
-              {c.v} <Text style={{ color: '#7F9491' }}>▾</Text>
+            style={[styles.chip, { backgroundColor: 'rgba(7, 17, 14, 0.08)', borderColor: 'rgba(7, 17, 14, 0.14)' }]}>
+            <Text style={[styles.chipKey, { color: 'rgba(7, 17, 14, 0.72)' }]}>{c.k}</Text>
+            <Text numberOfLines={1} style={[styles.chipValue, { color: MINT_INK }]}>
+              {c.v} <Text style={{ color: 'rgba(7, 17, 14, 0.72)' }}>▾</Text>
             </Text>
           </Pressable>
         ))}
@@ -96,11 +95,11 @@ export function FilterCard({
           accessibilityState={{ disabled: exportDisabled }}
           disabled={exportDisabled}
           onPress={onExport}
-          style={[styles.action, { backgroundColor: theme.colors.primary, opacity: exportDisabled ? 0.45 : 1 }]}>
-          <Text style={[styles.actionText, { color: theme.colors.primaryText }]}>CSV</Text>
+          style={[styles.action, { backgroundColor: MINT_INK, opacity: exportDisabled ? 0.45 : 1 }]}>
+          <Text style={[styles.actionText, { color: '#FFFFFF' }]}>CSV</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Reset filters" onPress={onReset} style={[styles.action, { borderWidth: 1, borderColor: 'rgba(255,255,255,.2)' }]}>
-          <Text style={[styles.actionText, { color: BAND.ink }]}>Reset</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Reset filters" onPress={onReset} style={[styles.action, { borderWidth: 1, borderColor: 'rgba(7, 17, 14, 0.3)' }]}>
+          <Text style={[styles.actionText, { color: MINT_INK }]}>Reset</Text>
         </Pressable>
       </View>
     </HeroSurface>
@@ -239,7 +238,7 @@ const styles = StyleSheet.create({
   card: { padding: 14, gap: 12 },
   monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   monthTitle: { fontSize: 17, fontWeight: '800', flex: 1, textAlign: 'center' },
-  arrow: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,.08)' },
+  arrow: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(7, 17, 14, 0.08)' },
   chip: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 11, paddingVertical: 7, minWidth: 92 },
   chipKey: { fontSize: 9, fontWeight: '700', letterSpacing: 1 },
   chipValue: { fontSize: 13, fontWeight: '700', marginTop: 2 },

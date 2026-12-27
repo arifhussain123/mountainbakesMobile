@@ -244,6 +244,8 @@ export function HomeDashboardScreen() {
   const otherSoFar = byHour ? salesUntil(data?.otherOrders ?? [], now - (compare === 'lastWeek' ? 7 : 1) * 86_400_000) : beforeSoFar(points);
   const change =
     comparing && data && graphState === 'ready' ? changeText(data.summary.totalRevenue, otherSoFar, byHour ? `${otherName} by this time` : `the same days of ${otherName}`) : null;
+  // Only against a real figure: no ring when the other days sold nothing.
+  const ring = change && data && otherSoFar > 0 ? { pct: (data.summary.totalRevenue / otherSoFar) * 100, label: otherName } : null;
 
   return (
     <Screen>
@@ -295,6 +297,7 @@ export function HomeDashboardScreen() {
               title={byHour ? 'Sales today' : `Sales ${PERIOD_LABEL[period].toLowerCase()}`}
               total={formatCurrency(data.summary.totalRevenue, 'summary.totalRevenue')}
               change={change}
+              ring={ring}
               stats={[
                 { id: 'net', label: 'Net (sales − expenses)', value: formatCurrency(data.summary.totalProfit, 'summary.totalProfit') },
                 { id: 'orders', label: 'Orders', value: formatCount(data.summary.totalOrders, 'summary.totalOrders') },

@@ -28,7 +28,7 @@ export function InfoBanner({ kind = 'info', icon, children, style }: InfoBannerP
     warn: theme.colors.warning,
     bad: theme.colors.danger,
     ok: theme.colors.success,
-    brand: theme.isDark ? '#A3D3CD' : '#0B5D5A',
+    brand: theme.isDark ? '#A7FED9' : '#0B5D5A',
   };
   const color = ink[kind];
   return (

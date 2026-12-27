@@ -9,8 +9,8 @@ import type { ProductionBranchSummaryRow, ProductionCurrentStockRow } from '@/ap
 
 /**
  * The web's `--dash-*` colours (`frontend/src/app/globals.css`), light and
- * dark. A meaning keeps its colour across every chart: deep teal is always
- * demand, champagne always delivered. Fixed, never the user's accent, so a chart's
+ * dark. A meaning keeps its colour across every chart: the green is always
+ * demand, champagne (light) or lavender (dark) always delivered. Fixed, never the user's accent, so a chart's
  * meaning never shifts with a colour preference.
  */
 const PALETTE = {
@@ -24,13 +24,13 @@ const PALETTE = {
     outOfStock: '#B42332',
   },
   dark: {
-    demand: '#1C8C84',
-    delivered: '#D8B26A',
-    returned: '#C08A55',
-    productionStock: '#5CC0B6',
-    branchStock: '#D8B26A',
-    lowStock: '#ED990E',
-    outOfStock: '#F14D4C',
+    demand: '#12E2A3',
+    delivered: '#AEA7FE',
+    returned: '#FF8A80',
+    productionStock: '#7DD0FF',
+    branchStock: '#AEA7FE',
+    lowStock: '#FFD479',
+    outOfStock: '#FF6B61',
   },
 } as const;
 
