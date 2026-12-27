@@ -2,35 +2,35 @@
  * financeApp.md Section 1.1 token table — a third, separate palette from
  * both `@/shared/theme` (Branch) and `@/theme` (Production's own rebuild), by
  * the same explicit per-module decision Production got. Finance's accent is
- * fixed (`#FF6B35`) — the spec never makes it a user setting the way
+ * fixed — the spec never makes it a user setting the way
  * Production's does, so there is no `useAccentStore` equivalent here.
  */
 export const colors = {
-  bg: '#120B0C',
-  bgGlowPurple: 'rgba(208,17,49,.30)',
-  bgGlowTeal: 'rgba(24,110,140,.22)',
-  text: '#F5F1EC',
-  textSoft: '#CFC6BE',
-  textMuted: '#A39A92',
-  textFaint: '#857B73',
-  textGhost: '#6E655E',
-  // 2026 redesign: same saffron as the shared theme; bands/legends retuned so they read on the
+  bg: '#081110',
+  bgGlowPurple: 'rgba(58,154,146,.12)',
+  bgGlowTeal: 'rgba(58,154,146,.06)',
+  text: '#F1F7F6',
+  textSoft: '#C3D3D0',
+  textMuted: '#8CA19E',
+  textFaint: '#7F9491',
+  textGhost: '#647572',
+  // 2026 redesign: same teal as the shared theme; bands/legends retuned so they read on the
   // new white cards (light, the default) and still work on dark. Contrast: white on each band >= 4.8:1.
-  accent: '#C8102E',
-  onAccent: '#1C1917',
+  accent: '#0B5D5A',
+  onAccent: '#FFFFFF',
   income: '#34C38A',
   danger: '#FF5A5F',
   warning: '#F5B800',
-  discrepancy: '#FF8A5C',
-  info: '#D01131',
-  incomeHeader: '#D01131',
-  incomeBar: '#D01131',
-  incomeBarLegend: '#D01131',
-  receivedBar: '#E0793A',
-  expenseHeader: '#C2410C',
-  expenseBar: '#B5652F',
-  expenseBarLegend: '#B5652F',
-  navyCard: '#5C2A34',
+  discrepancy: '#E2A35E',
+  info: '#4B95A3',
+  incomeHeader: '#0B5D5A',
+  incomeBar: '#2E8F87',
+  incomeBarLegend: '#2E8F87',
+  receivedBar: '#84C4BD',
+  expenseHeader: '#7A5C22',
+  expenseBar: '#D8B26A',
+  expenseBarLegend: '#D8B26A',
+  navyCard: '#084744',
   surface: 'rgba(255,255,255,.05)',
   surfaceBorder: 'rgba(255,255,255,.08)',
   divider: 'rgba(255,255,255,.06)',

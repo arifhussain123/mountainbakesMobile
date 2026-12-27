@@ -86,7 +86,7 @@ export function OnboardingScreen() {
   const buttonLabelSize = size(16, 15, 18);
 
   return (
-    <Screen glow="warm" contentStyle={styles.container}>
+    <Screen contentStyle={styles.container}>
       {/* Redesign B02: dots on the left, Skip on the right, above the art. */}
       <View style={[styles.topRow, { width: SLIDE_WIDTH, alignSelf: 'center' }]}>
         <View accessibilityLabel={`Page ${index + 1} of ${SLIDE_COUNT}`}>

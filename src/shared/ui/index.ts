@@ -35,14 +35,10 @@ export { FormBottomSheet } from './FormBottomSheet';
 export type { FormBottomSheetProps } from './FormBottomSheet';
 export { useFormBottomSheetScroll } from './FormBottomSheet';
 
-export { GlowLayer, WARM_GLOW_RGB } from './GlowLayer';
-export type { GlowLayerProps } from './GlowLayer';
 
 export { HeroSurface, useHeroInk } from './HeroSurface';
 export type { HeroSurfaceProps } from './HeroSurface';
 
-export { Sphere3D } from './Sphere3D';
-export type { Sphere3DProps } from './Sphere3D';
 
 export { PastelTile, PASTEL_INK } from './PastelTile';
 export type { PastelTileProps } from './PastelTile';
@@ -130,3 +126,6 @@ export type { PageTitleProps } from './PageTitle';
 
 export { BackBar, TopBar } from './TopBar';
 export type { BackBarProps, TopBarAction, TopBarProps } from './TopBar';
+
+export { PageBanner } from './PageBanner';
+export type { PageBannerAction, PageBannerProps } from './PageBanner';

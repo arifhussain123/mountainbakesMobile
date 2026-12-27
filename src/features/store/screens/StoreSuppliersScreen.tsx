@@ -6,7 +6,7 @@ import { useStoreSuppliers } from '@/api';
 import { Routes, type StoreStackParamList } from '@/navigation';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { designType, useAppTheme } from '@/shared/theme';
-import { AppHeader, Card, EmptyState, ErrorState, HeroSurface, LoadingSkeleton, PrimaryButton, Screen, SearchBar, SegmentedControl, useHeroInk } from '@/shared/ui';
+import { AppHeader, Card, EmptyState, ErrorState, HeroSurface, LoadingSkeleton, PageBanner, Screen, SearchBar, SegmentedControl, useHeroInk } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import { SupplierFormModal } from '../components/SupplierFormModal';
 import { pageStyle, useStoreHeaderActions } from '../components/StoreParts';
@@ -48,8 +48,12 @@ export function StoreSuppliersScreen() {
         onRefresh={() => void q.refetch()}
         ListHeaderComponent={
           <View style={styles.head}>
+            <PageBanner
+              title="Who delivers to the Store"
+              actions={[{ label: 'Add supplier', icon: 'plus', main: true, onPress: () => setAdding(true) }]}
+            />
             {q.data ? (
-              <HeroSurface plain style={styles.hero}>
+              <HeroSurface style={styles.hero}>
                 {figures.map(([value, label]) => (
                   <View key={label} style={styles.figure}>
                     <Text style={[designType.kpiV, { color: ink }]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
@@ -58,7 +62,6 @@ export function StoreSuppliersScreen() {
                 ))}
               </HeroSurface>
             ) : null}
-            <PrimaryButton label="Add supplier" onPress={() => setAdding(true)} />
             <SearchBar value={find} onChangeText={setFind} placeholder="Find by name or phone" />
             <SegmentedControl<Show>
               value={show}

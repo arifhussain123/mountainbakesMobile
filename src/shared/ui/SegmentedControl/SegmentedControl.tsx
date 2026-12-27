@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { DARK_SURFACES, useAppTheme } from '@/shared/theme';
+import { useAppTheme } from '@/shared/theme';
 
 export interface SegmentedOption<T extends string = string> {
   value: T;
@@ -14,13 +14,13 @@ export interface SegmentedControlProps<T extends string = string> {
 }
 
 /**
- * The redesign's `seg` control (Today / Week / Month, Sales / Qty): a lavender
- * track with the selected option raised as a white pill. Equal-width options.
+ * The redesign's `seg` control (Today / Week / Month, Sales / Qty): a pale
+ * track with the selected option filled teal. Equal-width options.
  */
 export function SegmentedControl<T extends string = string>({ options, value, onChange, style }: SegmentedControlProps<T>) {
   const theme = useAppTheme();
-  const track = theme.isDark ? theme.colors.cardFill : '#FBEEE6';
-  const on = theme.isDark ? DARK_SURFACES.segOn : theme.colors.surface;
+  const track = theme.isDark ? theme.colors.cardFill : '#EAF1F0';
+  const on = theme.colors.primary;
 
   return (
     <View style={[styles.track, { backgroundColor: track }, theme.isDark ? [styles.trackDark, { borderColor: theme.colors.border }] : null, style]} accessibilityRole="tablist">
@@ -33,7 +33,7 @@ export function SegmentedControl<T extends string = string>({ options, value, on
             accessibilityState={{ selected: active }}
             onPress={() => onChange(o.value)}
             style={[styles.item, active && [{ backgroundColor: on }, theme.isDark ? null : styles.lift]]}>
-            <Text style={[styles.text, { color: active ? theme.colors.text : theme.colors.textSecondary }]} numberOfLines={1}>
+            <Text style={[styles.text, { color: active ? theme.colors.primaryText : theme.colors.textSecondary }]} numberOfLines={1}>
               {o.label}
             </Text>
           </Pressable>
@@ -48,6 +48,6 @@ const styles = StyleSheet.create({
   // Dark mockup: a hairline round the track; padding drops by the border so the height stays the same.
   trackDark: { borderWidth: 1, padding: 3 },
   item: { flex: 1, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
-  lift: { shadowColor: '#35171D', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 2 },
+  lift: { shadowColor: '#11211F', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 2 },
   text: { fontSize: 13, fontWeight: '600' },
 });

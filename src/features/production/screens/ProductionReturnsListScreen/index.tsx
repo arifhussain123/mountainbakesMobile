@@ -6,7 +6,7 @@ import { useBranches, useProductionReturns, useProductionReturnsSummary } from '
 import { MonthlyReturnsSummaryCard } from '@/features/stock';
 import { Routes, useTabBarHeight, type ProductionReturnsStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, PrimaryButton, Screen, SearchBar } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { FilterChip, ProductionReturnCard } from '../../components';
 import { styles } from './styles';
@@ -69,16 +69,19 @@ export function ProductionReturnsListScreen() {
   return (
     <Screen>
       <AppHeader title="Product Returns" subtitle="Last 30 days" actions={[]} />
-      <View style={{ paddingHorizontal: theme.spacing.lg }}>
-        <PrimaryButton label="+ Record Return" onPress={() => navigation.navigate(Routes.PRODUCTION_NEW_RETURN)} />
-      </View>
-
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
         ListHeaderComponent={
           <View>
+            <View style={{ marginBottom: theme.spacing.lg }}>
+              <PageBanner
+                title="Returns from branches"
+                note="Last 30 days"
+                actions={[{ label: 'Record return', icon: 'plus', main: true, onPress: () => navigation.navigate(Routes.PRODUCTION_NEW_RETURN) }]}
+              />
+            </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View style={styles.chipRow}>
                 <FilterChip label="All Branches" active={branchId === null} onPress={() => setBranchId(null)} />

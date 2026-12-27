@@ -36,11 +36,11 @@ export function NewQueryScreen() {
     }
   };
 
-  const fieldBorder = theme.isDark ? theme.colors.border : '#FAEAE1';
+  const fieldBorder = theme.isDark ? theme.colors.border : '#D5E5E3';
 
   return (
     // 2026 redesign B25: the New query sheet's pale lavender surface (light); dark keeps the app background.
-    <Screen glow="none" style={{ backgroundColor: sheetFill(theme) }}>
+    <Screen style={{ backgroundColor: sheetFill(theme) }}>
       <AppHeader title="New query" actions={[{ icon: 'close', onPress: handleCancel, accessibilityLabel: 'Cancel' }]} />
       <ScrollView style={styles.flex} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <Text style={[styles.p, { color: theme.colors.textSecondary }]}>

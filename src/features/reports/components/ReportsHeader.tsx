@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { openDrawer } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { type FilterChipOption, FilterChipRow, Icon, IconButton, type IconName } from '@/shared/ui';
+import { type FilterChipOption, FilterChipRow, Icon, IconButton, type IconName, PageBanner } from '@/shared/ui';
 import type { UiReportPeriod } from '../ranges';
 
 const PERIOD_OPTIONS: FilterChipOption<UiReportPeriod>[] = [
@@ -24,23 +24,30 @@ export interface ReportsHeaderProps {
 }
 
 /**
- * 2026 redesign B23 header — "Reports" h1 with round icon buttons (export,
- * menu), the period chips, then a Period field (calendar icon + resolved
+ * 2026 redesign B23 header — "Reports" h1 with the menu button, the page
+ * banner (with Export), the period chips, then a Period field (calendar icon + resolved
  * range) flanked by the previous/next step arrows.
  */
 export function ReportsHeader({ rangeLabel, includesTodayNote, period, onChangePeriod, onStep, onOpenExport, onPressRange }: ReportsHeaderProps) {
   const theme = useAppTheme();
   const canStep = period !== 'custom';
-  const fieldBorder = theme.isDark ? theme.colors.border : '#FAEAE1';
+  const fieldBorder = theme.isDark ? theme.colors.border : '#D5E5E3';
 
   return (
     <View>
       <View style={styles.titleRow}>
         <Text style={[styles.h1, { color: theme.colors.text }]}>Reports</Text>
         <View style={styles.actions}>
-          <IconButton icon="file-spreadsheet" accessibilityLabel="Export report" onPress={onOpenExport} />
           <IconButton icon="menu" accessibilityLabel="Open menu" onPress={openDrawer} />
         </View>
+      </View>
+
+      <View style={{ marginTop: theme.spacing.md }}>
+        <PageBanner
+          title={`${PERIOD_OPTIONS.find((o) => o.value === period)?.label ?? 'Branch'} report`}
+          note={rangeLabel}
+          actions={[{ label: 'Export', icon: 'file-spreadsheet', main: true, onPress: onOpenExport }]}
+        />
       </View>
 
       <View style={{ marginTop: theme.spacing.lg }}>
@@ -92,7 +99,7 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
   h1: { flex: 1, fontSize: 32, lineHeight: 38, fontWeight: '600', letterSpacing: -1 },
   actions: { flexDirection: 'row', gap: 8 },
-  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
+  lift: { shadowColor: '#11211F', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 },
   label: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
   fieldRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   field: { flex: 1, minWidth: 0, height: 52, borderRadius: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },

@@ -13,7 +13,7 @@ import { useNetworkStatus } from '@/shared/hooks';
 import { getCachedResponse, setCachedResponse } from '@/shared/offline';
 import { useAppTheme } from '@/shared/theme';
 import { useAuthStore } from '@/state';
-import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, Screen } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, PageBanner, Screen } from '@/shared/ui';
 import {
   branchNamer,
   branchTotals,
@@ -54,6 +54,7 @@ type Nav = NativeStackNavigationProp<FinanceHomeStackParamList>;
  */
 export function FinanceDashboardScreen() {
   const theme = useAppTheme();
+  const displayName = useAuthStore((state) => state.user?.displayName ?? undefined);
   const navigation = useNavigation<Nav>();
   // An Accountant has no Daily Ledger; Income & Expense lists the entries awaiting approval.
   const approvalsTab = useAuthStore((st) => st.user?.role) === 'accountant' ? Routes.FINANCE_INCOME_EXPENSE_TAB : Routes.FINANCE_LEDGER_TAB;
@@ -149,6 +150,9 @@ export function FinanceDashboardScreen() {
         scrollEventThrottle={64}
         contentContainerStyle={{ padding: theme.spacing.lg, paddingTop: 0, paddingBottom: theme.spacing.lg + tabBarHeight }}
         refreshControl={<RefreshControl refreshing={monthly.isRefetching && !updating} onRefresh={refresh} tintColor={theme.colors.primary} />}>
+        <View style={{ marginBottom: theme.spacing.md }}>
+          <PageBanner greet={displayName} note={context} />
+        </View>
         <FilterCard
           filter={filter}
           currentMonth={currentMonth}

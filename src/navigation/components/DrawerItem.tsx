@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { DARK_SURFACES, useAppTheme } from '@/shared/theme';
+import { DARK_SURFACES, PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
 import { Icon, type IconName } from '@/shared/ui';
 import { NavBadge } from './NavBadge';
 import {
@@ -28,17 +28,15 @@ export interface DrawerItemProps {
   showDividerBelow: boolean;
 }
 
-/** Active-row ink: wine on the gold pill (light), soft lilac on the deep-violet pill (dark). */
-const ACTIVE_INK = '#3D0612';
-const ACTIVE_INK_DARK = DARK_SURFACES.brandInk;
+/** Active-row ink: white on the teal pill. */
+const ACTIVE_INK = '#FFFFFF';
 
 /**
  * One drawer row: icon, label, optional badge.
  *
  * 2026 redesign `.navi`, both modes: rows are rounded 14pt pills inset from
- * the drawer edge, no dividers or chevrons. The active one is a raised gold
- * pill with wine ink (light, Red & Gold) or a deep-violet gradient with lilac ink
- * (dark — the mockups' DARK_CSS `.navi.on`).
+ * the drawer edge, no dividers or chevrons. The active one is a teal
+ * pill with white ink.
  */
 export function DrawerItem({
   label,
@@ -57,8 +55,7 @@ export function DrawerItem({
   const theme = useAppTheme();
   const badgeLabel = badgeCount ? (badgeDot ? ', needs attention' : `, ${badgeCount} need action`) : '';
   const dark = theme.isDark;
-  const activeInk = dark ? ACTIVE_INK_DARK : ACTIVE_INK;
-  const iconColor = active ? activeInk : dark ? theme.colors.textMuted : theme.colors.text;
+  const iconColor = active ? ACTIVE_INK : dark ? theme.colors.textMuted : theme.colors.text;
 
   return (
     <View>
@@ -72,19 +69,19 @@ export function DrawerItem({
           <>
             {active ? (
               <LinearGradient
-                colors={dark ? [...DARK_SURFACES.navOn] : ['#FFE08A', '#F8B92B', '#D98E04']}
+                colors={dark ? [...DARK_SURFACES.navOn] : [...PRIMARY_GRADIENT]}
                 start={{ x: 0, y: 0 }}
-                end={dark ? { x: 1, y: 1 } : { x: 0, y: 1 }}
-                style={[StyleSheet.absoluteFill, styles.pill, !dark && styles.goldLift]}
+                end={{ x: 1, y: 1 }}
+                style={[StyleSheet.absoluteFill, styles.pill]}
               />
             ) : pressed ? (
-              <View style={[StyleSheet.absoluteFill, styles.pill, { backgroundColor: dark ? DARK_SURFACES.raised : '#FBEFE6' }]} />
+              <View style={[StyleSheet.absoluteFill, styles.pill, { backgroundColor: dark ? DARK_SURFACES.raised : '#EEF6F5' }]} />
             ) : null}
             <Icon name={icon} size={iconSize} color={iconColor} />
             <Text
               style={[
                 styles.label,
-                { color: active ? activeInk : theme.colors.text, fontSize, lineHeight, fontWeight: '600' },
+                { color: active ? ACTIVE_INK : theme.colors.text, fontSize, lineHeight, fontWeight: '600' },
               ]}
               numberOfLines={1}
               ellipsizeMode="tail"
@@ -108,8 +105,6 @@ export function DrawerItem({
 }
 
 const styles = StyleSheet.create({
-  // Figma "Raised Gold": a dark-gold ledge under the pill.
-  goldLift: { borderBottomWidth: 3, borderBottomColor: '#A86400' },
   row: { flexDirection: 'row', alignItems: 'center' },
   pillRow: { marginHorizontal: 10, paddingHorizontal: 12 },
   pill: { borderRadius: 14 },

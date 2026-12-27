@@ -1,7 +1,6 @@
 import { forwardRef, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { colors as fin } from '../../theme';
 import { useAppTheme } from '@/shared/theme';
 import { FormBottomSheet, HeroSurface, Icon, PrimaryButton, SecondaryButton } from '@/shared/ui';
 import {
@@ -66,7 +65,7 @@ export function FilterCard({
     </Pressable>
   );
   return (
-    // 2026 redesign: the month/filter card is the screen's violet hero (flat midnight band in dark mode).
+    // 2026 redesign: the month/filter card is the screen's teal hero (flat midnight band in dark mode).
     <HeroSurface style={[styles.card, { marginBottom: theme.spacing.md }, theme.isDark ? { backgroundColor: BAND.overall } : null]}>
       <View style={styles.monthRow}>
         {arrow(-1, filter.month <= oldest)}
@@ -83,9 +82,9 @@ export function FilterCard({
             accessibilityLabel={`${c.k.toLowerCase()}: ${c.v}. Opens the filters.`}
             onPress={onOpen}
             style={[styles.chip, { backgroundColor: 'rgba(255,255,255,.08)', borderColor: 'rgba(255,255,255,.14)' }]}>
-            <Text style={[styles.chipKey, { color: '#A39A92' }]}>{c.k}</Text>
+            <Text style={[styles.chipKey, { color: '#8CA19E' }]}>{c.k}</Text>
             <Text numberOfLines={1} style={[styles.chipValue, { color: BAND.ink }]}>
-              {c.v} <Text style={{ color: '#857B73' }}>▾</Text>
+              {c.v} <Text style={{ color: '#7F9491' }}>▾</Text>
             </Text>
           </Pressable>
         ))}
@@ -97,8 +96,8 @@ export function FilterCard({
           accessibilityState={{ disabled: exportDisabled }}
           disabled={exportDisabled}
           onPress={onExport}
-          style={[styles.action, { backgroundColor: fin.accent, opacity: exportDisabled ? 0.45 : 1 }]}>
-          <Text style={[styles.actionText, { color: fin.onAccent }]}>CSV</Text>
+          style={[styles.action, { backgroundColor: theme.colors.primary, opacity: exportDisabled ? 0.45 : 1 }]}>
+          <Text style={[styles.actionText, { color: theme.colors.primaryText }]}>CSV</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel="Reset filters" onPress={onReset} style={[styles.action, { borderWidth: 1, borderColor: 'rgba(255,255,255,.2)' }]}>
           <Text style={[styles.actionText, { color: BAND.ink }]}>Reset</Text>
@@ -117,9 +116,9 @@ function Choice({ label, selected, onPress, muted }: { label: string; selected: 
       onPress={onPress}
       style={[
         styles.choice,
-        { borderColor: selected ? fin.accent : theme.colors.cardBorder, backgroundColor: selected ? `${fin.accent}22` : theme.colors.cardFill, borderRadius: theme.radii.pill },
+        { borderColor: selected ? theme.colors.primary : theme.colors.cardBorder, backgroundColor: selected ? `${theme.colors.primary}22` : theme.colors.cardFill, borderRadius: theme.radii.pill },
       ]}>
-      <Text style={[styles.choiceText, { color: selected ? fin.accent : muted ? theme.colors.textSecondary : theme.colors.text }]}>{label}</Text>
+      <Text style={[styles.choiceText, { color: selected ? theme.colors.primary : muted ? theme.colors.textSecondary : theme.colors.text }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -205,7 +204,7 @@ export const FilterSheet = forwardRef<
       </View>
       {!r.fullMonth ? (
         <Pressable accessibilityRole="button" onPress={() => setDraft((d) => ({ ...d, dayFrom: 1, dayTo: 31 }))} style={{ marginTop: 8 }}>
-          <Text style={{ color: fin.accent, fontWeight: '700', fontSize: 13 }}>Use the full month</Text>
+          <Text style={{ color: theme.colors.primary, fontWeight: '700', fontSize: 13 }}>Use the full month</Text>
         </Pressable>
       ) : null}
 

@@ -17,9 +17,9 @@ export interface DailySaleHeroCardProps {
  * violet; Branch share in honey, the branch's own cut).
  */
 export function DailySaleHeroCard({ rangeLabel, totalSale, companyShare, branchShare, cashOnTable }: DailySaleHeroCardProps) {
-  // White on the violet hero (light); the accent's own on-colour on dark mode's flat accent hero.
+  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const onHero = '#FFFFFF';
-  const honey = '#FFD36E';
+  const honey = '#E2C382';
 
   const cols = [
     { label: 'Company share', value: companyShare, color: onHero },

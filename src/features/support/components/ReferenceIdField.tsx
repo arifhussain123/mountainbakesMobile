@@ -66,7 +66,7 @@ export function ReferenceIdField({ value, onChangeText, onFind, onOpenRecent, is
 }
 
 /** The redesign's `btn dark` fill (midnight navy). */
-const DARK_BTN = '#4B1B25';
+const DARK_BTN = '#0B5D5A';
 
 const styles = StyleSheet.create({
   wrap: { marginTop: -16 },

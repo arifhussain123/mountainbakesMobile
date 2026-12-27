@@ -6,7 +6,7 @@ import { useAppearanceHeaderActions } from '@/features/appearance';
 import { useNotificationBellAction } from '@/features/notifications';
 import { openDrawer, useTabBarHeight } from '@/navigation';
 import { ON_DARK_CHIP, useAppTheme } from '@/shared/theme';
-import { AppHeader, Card, ErrorState, HeroSurface, LoadingSkeleton, PastelTile, Screen, StatusBadge, type StatusVariant } from '@/shared/ui';
+import { AppHeader, Card, ErrorState, HeroSurface, LoadingSkeleton, PageBanner, PastelTile, Screen, StatusBadge, type StatusVariant } from '@/shared/ui';
 import { formatCount, formatDisplayDate, formatPercent, percentChange, percentOf } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { useAuthStore } from '@/state';
@@ -170,6 +170,9 @@ export function ProductionDashboardScreen() {
             tintColor={theme.colors.primary}
           />
         }>
+        <View style={{ marginBottom: theme.spacing.md }}>
+          <PageBanner greet={user?.displayName ?? undefined} note="Demand, production and stock for every branch" />
+        </View>
         {/* Period filter */}
         <View style={[styles.periodRow, { backgroundColor: theme.colors.surface, borderRadius: theme.radii.md }]}>
           {PERIODS.map((p) => (

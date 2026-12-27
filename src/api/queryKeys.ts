@@ -11,6 +11,8 @@ export const queryKeys = {
   branchClosing: (date?: string) => ['branchClosing', date ?? 'today'] as const,
   products: () => ['products'] as const,
   orders: (params?: { status?: string; from?: string; to?: string }) => ['orders', params ?? {}] as const,
+  // Not under 'orders': those entries hold whole orders, these only the four fields the graph reads.
+  dayOrders: (date: string) => ['dayOrders', date] as const,
   order: (id: string) => ['order', id] as const,
   salesData: (params: { businessDate: string; search?: string; paymentMethod?: string; sort?: string }) => ['salesData', params] as const,
   appSettings: () => ['appSettings'] as const,
@@ -54,6 +56,8 @@ export const queryKeys = {
   // roots, not ['expenses'], whose entries the Help Desk reads as an
   // ExpenseListResponse; useCreateExpense invalidates all three.
   expensesData: (params: { from: string; search?: string }) => ['expensesData', params] as const,
+  // Under 'expensesTotal', so a new expense refreshes it too.
+  expensesByDay: (from: string) => ['expensesTotal', 'byDay', from] as const,
   expensesTotal: (params: { from: string; search?: string }) => ['expensesTotal', params] as const,
   specialEvents: (year?: number) => ['specialEvents', year ?? 'current'] as const,
   myEventDemand: (eventId: string) => ['myEventDemand', eventId] as const,

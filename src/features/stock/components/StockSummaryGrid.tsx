@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { PASTEL_INK, PastelTile } from '@/shared/ui';
-import { useAppTheme, useResponsive, type PastelTone } from '@/shared/theme';
+import { HERO_CHIP, useAppTheme, useResponsive, type PastelTone } from '@/shared/theme';
 import { formatSigned } from '@/shared/utils';
 import type { StockTotals } from '../calculations';
 
@@ -19,7 +19,7 @@ interface Tile {
 }
 
 /**
- * 2026 redesign B11 — the Stock screen's pastel KPI tiles. Top: Balance and
+ * 2026 redesign B11 — the Stock screen's KPI tiles. Top: Balance and
  * Expected balance (with the waiting demand under it) side by side; below:
  * Opening / New / Sold / Returned / Adjustment / Products, three a row. Every
  * figure is still visible at once, no swiping. Signed figures go through
@@ -53,29 +53,36 @@ export function StockSummaryGrid({ totals, productCount }: StockSummaryGridProps
     { key: 'productCount', label: 'Products', value: String(productCount) },
   ];
 
-  const renderTile = (tile: Tile, tone: PastelTone, fontSize: number, wide: boolean) => (
+  const renderTile = (tile: Tile, tone: PastelTone, fontSize: number, wide: boolean) => {
+    // The leading figure is the one teal tile; its text turns white.
+    const strong = tile.key === 'balance';
+    const label = strong ? HERO_CHIP.textMuted : labelColor;
+    const ink = strong ? HERO_CHIP.text : tile.color ?? theme.colors.text;
+    return (
     <PastelTile
       key={tile.key}
       tone={tone}
+      strong={strong}
       accessible
       accessibilityLabel={`${tile.label}: ${tile.value}${tile.sub ? `, ${tile.sub}` : ''}`}
       style={[wide ? styles.wideTile : styles.tile, theme.isDark ? null : styles.lift]}>
-      <Text style={[styles.k, { color: labelColor }]} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={[styles.k, { color: label }]} numberOfLines={1} adjustsFontSizeToFit>
         {tile.label}
       </Text>
       <Text
-        style={[styles.v, { fontSize, lineHeight: Math.round(fontSize * 1.27), color: tile.color ?? theme.colors.text }]}
+        style={[styles.v, { fontSize, lineHeight: Math.round(fontSize * 1.27), color: ink }]}
         numberOfLines={1}
         adjustsFontSizeToFit>
         {tile.value}
       </Text>
       {tile.sub ? (
-        <Text style={[styles.s, { color: labelColor }]} numberOfLines={1}>
+        <Text style={[styles.s, { color: label }]} numberOfLines={1}>
           {tile.sub}
         </Text>
       ) : null}
     </PastelTile>
-  );
+    );
+  };
 
   return (
     <View style={styles.wrap}>
@@ -91,7 +98,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   wideTile: { flex: 1, minWidth: 0, borderRadius: 24, padding: 14, gap: 4 },
   tile: { flexBasis: '30%', flexGrow: 1, minWidth: 0, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 11, gap: 2 },
-  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 14, elevation: 2 },
+  lift: { shadowColor: '#11211F', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 8, elevation: 1 },
   k: { fontSize: 12, lineHeight: 16, fontWeight: '600' },
   v: { fontWeight: '700', letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
   s: { fontSize: 11, lineHeight: 15, fontWeight: '500' },

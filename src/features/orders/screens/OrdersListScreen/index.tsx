@@ -11,7 +11,7 @@ import { useOfflineQueueStore } from '@/state';
 import { useNetworkStatus } from '@/shared/hooks';
 import { Routes, openDrawer, useTabBarHeight, type OrdersStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, Fab, FilterChipRow, FormBottomSheet, IconButton, InfoBanner, LoadingSkeleton, Screen, SearchBar } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, Fab, FilterChipRow, FormBottomSheet, IconButton, InfoBanner, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { mapErrorToMessage } from '@/shared/helpers';
 import type { ProductionOrder } from '@/api';
 import { CancelDemandModal, DemandTotalModal, OrderCard, QueuedDemandCard, SortSheet, TotalsBar, type OrderSort } from '../../components';
@@ -102,54 +102,60 @@ export function OrdersListScreen() {
         </InfoBanner>
       ) : null}
 
-      <View style={[styles.chipsRow, { paddingHorizontal: theme.spacing.lg }]}>
-        <FilterChipRow
-          options={[
-            { value: 'active' as const, label: 'Needs action', count: activeCount },
-            { value: 'history' as const, label: 'History', count: historyCount },
-          ]}
-          value={tab}
-          onChange={setTab}
-        />
-      </View>
-
-      <View style={[styles.searchRow, { paddingHorizontal: theme.spacing.lg }]}>
-        <View style={styles.flex1}>
-          <SearchBar
-            value={search}
-            onChangeText={setSearch}
-            placeholder={tab === 'active' ? 'Search active demands...' : 'Search order history...'}
-          />
-        </View>
-        <IconButton
-          icon="sort"
-          accessibilityLabel="Sort"
-          dot={sort.field !== 'date' || sort.dir !== 'desc'}
-          onPress={() => setSortOpen(true)}
-        />
-      </View>
-
-      {tab === 'history' && filtered.length > 0 ? (
-        <View style={{ paddingHorizontal: theme.spacing.lg }}>
-          <TotalsBar orders={filtered} />
-        </View>
-      ) : null}
-
-      {isLoading ? <LoadingSkeleton height={100} /> : null}
-      {error ? <ErrorState message={mapErrorToMessage(error)} onRetry={() => void refetch()} /> : null}
-
       <FlashList
         data={filtered}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: tabBarHeight + FAB_CLEARANCE }}
         ListHeaderComponent={
-          tab === 'active' && queuedDemands.length > 0 ? (
+          <View style={styles.header}>
+            <PageBanner
+              title="New orders"
+              note={isLoading ? 'Production orders · last 7 days' : `${activeCount} ${activeCount === 1 ? 'order needs' : 'orders need'} action · last 7 days`}
+              actions={[{ label: 'New order', icon: 'plus', main: true, onPress: () => sheetRef.current?.present() }]}
+            />
+
             <View>
-              {queuedDemands.map((write) => (
-                <QueuedDemandCard key={write.id} payload={write.payload as never} />
-              ))}
+              <FilterChipRow
+                options={[
+                  { value: 'active' as const, label: 'Needs action', count: activeCount },
+                  { value: 'history' as const, label: 'History', count: historyCount },
+                ]}
+                value={tab}
+                onChange={setTab}
+              />
             </View>
-          ) : null
+
+            <View style={styles.searchRow}>
+              <View style={styles.flex1}>
+                <SearchBar
+                  value={search}
+                  onChangeText={setSearch}
+                  placeholder={tab === 'active' ? 'Search active demands...' : 'Search order history...'}
+                />
+              </View>
+              <IconButton
+                icon="sort"
+                accessibilityLabel="Sort"
+                dot={sort.field !== 'date' || sort.dir !== 'desc'}
+                onPress={() => setSortOpen(true)}
+              />
+            </View>
+
+            {tab === 'history' && filtered.length > 0 ? (
+              <TotalsBar orders={filtered} />
+            ) : null}
+
+            {isLoading ? <LoadingSkeleton height={100} /> : null}
+            {error ? <ErrorState message={mapErrorToMessage(error)} onRetry={() => void refetch()} /> : null}
+
+            {tab === 'active' && queuedDemands.length > 0 ? (
+              <View>
+                {queuedDemands.map((write) => (
+                  <QueuedDemandCard key={write.id} payload={write.payload as never} />
+                ))}
+              </View>
+            ) : null}
+          </View>
         }
         ListEmptyComponent={
           !isLoading && !error ? (

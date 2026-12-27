@@ -7,25 +7,25 @@ interface ThemeLike {
   colors: ThemeColors;
 }
 
-/** Lavender for the mockup's `card tint` / tinted inner box (light mode). */
-export const TINT_FILL = '#FCF3EE';
+/** Pale teal for the mockup's `card tint` / tinted inner box (light mode). */
+export const TINT_FILL = '#EEF6F5';
 
-/** Midnight navy for selected chips and the current pager page (light mode). */
-export const MIDNIGHT_FILL = '#4B1B25';
+/** Deep teal for selected chips and the current pager page (light mode). */
+export const MIDNIGHT_FILL = '#0B5D5A';
 
-/** Dark mode's tinted inset panel and its selected-chip violet. */
-export const TINT_FILL_DARK = '#24254A';
-export const VIOLET_FILL = '#D01131';
+/** Dark mode's tinted inset panel and its selected chip. */
+export const TINT_FILL_DARK = '#162A28';
+export const VIOLET_FILL = '#1C8C84';
 
 /**
- * The mockup's `card tint` / `background:T['tint']` lavender inset panel in
- * light mode; in dark mode `darkFill` (default: the deep-violet tint).
+ * The mockup's `card tint` / `background:T['tint']` pale teal inset panel in
+ * light mode; in dark mode `darkFill` (default: the dark teal tint).
  */
 export function tintFill(theme: ThemeLike, darkFill: string = TINT_FILL_DARK): string {
   return theme.isDark ? darkFill : TINT_FILL;
 }
 
-/** The selected-chip / active-page fill: midnight (light), violet (dark). White text on both. */
+/** The selected-chip / active-page fill: deep teal (light), brighter teal (dark). White text on both. */
 export function midnightFill(theme: ThemeLike): string {
   return theme.isDark ? VIOLET_FILL : MIDNIGHT_FILL;
 }
@@ -33,53 +33,53 @@ export function midnightFill(theme: ThemeLike): string {
 /** `card flat` — a Card without its lift, for rows in a list. */
 export const FLAT_CARD: ViewStyle = { shadowOpacity: 0, elevation: 0 };
 
-/** The soft violet lift under round icon buttons and pastel tiles (light mode). */
-export const SOFT_LIFT: ViewStyle = { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 };
+/** The soft lift under round icon buttons and pastel tiles (light mode). */
+export const SOFT_LIFT: ViewStyle = { shadowColor: '#11211F', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 12, elevation: 3 };
 
 /**
  * Dark mode's extra surface tiers — straight from the mockups' DARK_CSS
  * (`design UIandUX/redesign-2026/common.py`, build: `MB_THEME=dark python3
  * branch.py branch.html`). Light mode doesn't need these: its inputs, sheets
- * and bars are plain white/lavender `ThemeColors` values.
+ * and bars are plain white/pale teal `ThemeColors` values.
  */
 export const DARK_SURFACES = {
   /** `.input`, `.search`, `.stepper`, `.check`, `.photo` — a recessed well, darker than the card. */
-  input: '#15162B',
+  input: '#0C1918',
   /** Border of the checkbox / dashed photo box. */
-  control: '#3A3C66',
+  control: '#35504C',
   /** `.iconbtn`, `.btn.secondary` — one step lighter than the card. */
-  raised: '#1F2040',
+  raised: '#182D2A',
   /** `.seg .on` — the raised option inside a segmented control. */
-  segOn: '#2E2F5C',
+  segOn: '#1C8C84',
   /** `.sheet` — bottom sheets and pop-up panels. */
-  sheet: '#13142A',
+  sheet: '#0C1918',
   /** `.drawer` — the side menu panel. */
-  drawer: '#15162B',
+  drawer: '#0C1918',
   /** `.tabbar` — the bottom tab bar. */
-  tabbar: '#16172D',
+  tabbar: '#0C1918',
   /** `.footer` — sticky form footers. */
-  footer: 'rgba(23, 24, 46, 0.94)',
+  footer: 'rgba(12, 25, 24, 0.94)',
   /** `berrySoft` — idle chart bars, `pill.brand`, the brand tooltip pill. */
-  brandSoft: '#2B2557',
+  brandSoft: '#1B3A37',
   /** Ink on `brandSoft`. */
-  brandInk: '#C9BEFF',
+  brandInk: '#A3D3CD',
   /** `primarySoft` — the avatar circle, `btn.soft`. */
-  primarySoft: '#3A2219',
+  primarySoft: '#183431',
   /** `.card.tint` — tinted inset card (gradient + border). */
-  tintCard: ['#2A2556', '#211D47'] as readonly [string, string],
-  tintCardBorder: '#332D66',
+  tintCard: ['#152A27', '#152A27'] as readonly [string, string],
+  tintCardBorder: '#26403C',
   /** `.navi.on` — the active drawer row. */
-  navOn: ['#2E2766', '#251F57'] as readonly [string, string],
-  /** `.btn.dark` — the violet "dark" button. */
-  darkButton: ['#4A418F', '#2E2766'] as readonly [string, string],
+  navOn: ['#1C8C84', '#0F615C'] as readonly [string, string],
+  /** `.btn.dark` — the "dark" button. */
+  darkButton: ['#1C8C84', '#0F615C'] as readonly [string, string],
 } as const;
 
-/** An input / search / stepper well: white (light), recessed midnight (dark). */
+/** An input / search / stepper well: white (light), recessed dark (dark). */
 export function inputFill(theme: ThemeLike): string {
   return theme.isDark ? DARK_SURFACES.input : theme.colors.cardFill;
 }
 
-/** Bottom sheets and pop-up panels: soft lavender (light), deep midnight (dark). */
+/** Bottom sheets and pop-up panels: off-white (light), deep teal-black (dark). */
 export function sheetFill(theme: ThemeLike): string {
-  return theme.isDark ? DARK_SURFACES.sheet : '#FEF9F7';
+  return theme.isDark ? DARK_SURFACES.sheet : '#F9FBFB';
 }

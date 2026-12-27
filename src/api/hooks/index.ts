@@ -21,7 +21,8 @@ export {
   useRecentNotificationLogs,
   useUpdateRecipient,
 } from './useClosingRecipientsApi';
-export { useBranchStockHistorySeries, useReportSummary, useSalesAnalytics, useStockHistoryDay, useStockHistorySeries } from './useDashboardApi';
+export { useBranchStockHistorySeries, useDayOrders, useExpensesByDay, useReportSummary, useSalesAnalytics, useStockHistoryDay, useStockHistorySeries } from './useDashboardApi';
+export type { DayOrder } from './useDashboardApi';
 export { usePackingMaterials } from './usePackingMaterialsApi';
 export { useCatalogProducts, usePriceHistoryPages, useProductPriceHistory } from './usePriceHistoryApi';
 export { useProducts } from './useProductsApi';

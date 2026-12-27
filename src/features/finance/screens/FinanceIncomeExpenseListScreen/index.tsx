@@ -11,7 +11,7 @@ import {
 } from '@/api';
 import { useTabBarHeight } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, FormBottomSheet, LoadingSkeleton, PrimaryButton, Screen, SecondaryButton, StatusBadge, type StatusVariant } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, FormBottomSheet, LoadingSkeleton, PageBanner, PrimaryButton, Screen, SecondaryButton, StatusBadge, type StatusVariant } from '@/shared/ui';
 import { formatCurrency, formatDisplayDate } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { useFinanceCan } from '../../hooks/useFinanceCan';
@@ -102,12 +102,11 @@ export function FinanceIncomeExpenseListScreen() {
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
         ListHeaderComponent={
           <View>
-            {canCreate ? (
-              <View style={{ marginBottom: theme.spacing.md }}>
-                <PrimaryButton label="+ New Entry" onPress={() => newSheetRef.current?.present()} />
-              </View>
-            ) : null}
-            <Text style={[theme.typography.bodySmall, { color: theme.colors.textSecondary }]}>Nothing here reaches the ledger until it is approved.</Text>
+            <PageBanner
+              title="Manual documents"
+              note="Nothing here reaches the ledger until it is approved."
+              actions={canCreate ? [{ label: 'New entry', icon: 'plus', main: true, onPress: () => newSheetRef.current?.present() }] : undefined}
+            />
             <FlatList
               horizontal
               showsHorizontalScrollIndicator={false}

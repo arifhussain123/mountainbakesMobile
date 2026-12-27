@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { FinanceMonthlyDashboard } from '@/api/types';
-import { colors as fin } from '../../theme';
 import { useDebouncedValue } from '@/shared/hooks';
 import { useAppTheme } from '@/shared/theme';
 import { SearchBar } from '@/shared/ui';
@@ -56,10 +55,11 @@ function Field({ label, value, signed, muted, words }: { label: string; value: n
 }
 
 function ShowMore({ shown, total, onPress }: { shown: number; total: number; onPress: () => void }) {
+  const theme = useAppTheme();
   if (shown >= total) return null;
   return (
     <Pressable accessibilityRole="button" onPress={onPress} hitSlop={6} style={styles.more}>
-      <Text style={[styles.moreText, { color: fin.accent }]}>
+      <Text style={[styles.moreText, { color: theme.colors.primary }]}>
         Show more · {shown} of {total}
       </Text>
     </Pressable>
@@ -248,8 +248,8 @@ export function ExpenseTable({
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
                 onPress={() => setHead(o.value)}
-                style={[styles.chip, { borderColor: on ? fin.accent : theme.colors.cardBorder, backgroundColor: on ? `${fin.accent}22` : 'transparent', borderRadius: theme.radii.pill }]}>
-                <Text style={[styles.chipText, { color: on ? fin.accent : theme.colors.textSecondary }]}>{o.label}</Text>
+                style={[styles.chip, { borderColor: on ? theme.colors.primary : theme.colors.cardBorder, backgroundColor: on ? `${theme.colors.primary}22` : 'transparent', borderRadius: theme.radii.pill }]}>
+                <Text style={[styles.chipText, { color: on ? theme.colors.primary : theme.colors.textSecondary }]}>{o.label}</Text>
               </Pressable>
             );
           })}
@@ -305,7 +305,7 @@ export function ExpenseTable({
                 ] as const
               ).map(([label, v]) => (
                 <View key={label} style={styles.fieldWrap} accessible accessibilityLabel={`Total ${label} ${moneyWords(v)}`}>
-                  <Text style={[styles.fieldLabel, { color: '#E8D6C6' }]}>{label.toUpperCase()}</Text>
+                  <Text style={[styles.fieldLabel, { color: '#D5E5E3' }]}>{label.toUpperCase()}</Text>
                   <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={[styles.totalValue, { color: BAND.ink }]}>
                     {formatMoney2(v)}
                   </Text>

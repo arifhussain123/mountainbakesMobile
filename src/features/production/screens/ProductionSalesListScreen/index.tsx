@@ -8,7 +8,7 @@ import { useAppTheme } from '@/shared/theme';
 import { AppHeader, Card, Dropdown, EmptyState, ErrorState, LoadingSkeleton, PrimaryButton, Screen, SearchBar, StatCard, type DropdownOption } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
-import { ProductionSaleCard } from '../../components';
+import { SaleTable } from '@/features/sales/components';
 
 const PAYMENT_FILTERS = ['All', 'cash', 'easypaisa', 'foodpanda', 'bank_account', 'staff'] as const;
 const PAYMENT_LABEL: Record<string, string> = {
@@ -84,7 +84,7 @@ export function ProductionSalesListScreen() {
           </View>
         }
         ListEmptyComponent={!isLoading && !error ? <EmptyState title="No Sales Yet" message="Counter sales for today will appear here." /> : undefined}
-        renderItem={({ item }) => <ProductionSaleCard order={item} />}
+        renderItem={({ item }) => <SaleTable order={item} />}
         refreshing={isRefetching}
         onRefresh={() => void refetch()}
       />

@@ -20,8 +20,8 @@ export function FilterChip({ label, active, onPress, dotColor }: FilterChipProps
         styles.chip,
         {
           // Same as the shared FilterChipRow: midnight pill when selected (light), accent chip in dark.
-          backgroundColor: active ? (theme.isDark ? theme.colors.primary : '#4B1B25') : theme.colors.surface,
-          borderColor: active ? (theme.isDark ? theme.colors.primary : '#4B1B25') : theme.colors.border,
+          backgroundColor: active ? (theme.isDark ? theme.colors.primary : '#0B5D5A') : theme.colors.surface,
+          borderColor: active ? (theme.isDark ? theme.colors.primary : '#0B5D5A') : theme.colors.border,
         },
       ]}>
       {dotColor ? <Pressable pointerEvents="none" style={[styles.dot, { backgroundColor: dotColor }]} /> : null}

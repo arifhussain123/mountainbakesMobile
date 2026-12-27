@@ -5,7 +5,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useProductionStock } from '@/api';
 import { Routes, useTabBarHeight, type ProductionStockStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, PastelTile, PrimaryButton, Screen, SearchBar, SecondaryButton } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, LoadingSkeleton, PageBanner, PastelTile, PrimaryButton, Screen, SearchBar, SecondaryButton } from '@/shared/ui';
 import { formatDisplayDate, previousMonthLabel } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { ProductionStockRowCard } from '../../components';
@@ -68,6 +68,9 @@ export function ProductionStockOverviewScreen() {
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
         ListHeaderComponent={
           <View>
+            <View style={{ marginBottom: theme.spacing.lg }}>
+              <PageBanner title="Central pool" note={data?.date ? `Stock on ${formatDisplayDate(data.date)}` : 'Stock today'} />
+            </View>
             <View style={styles.actionsRow}>
               <SecondaryButton label="Adjustment" onPress={() => navigation.navigate(Routes.PRODUCTION_STOCK_ADJUSTMENT)} />
               <SecondaryButton label="Branch Stock" onPress={() => navigation.navigate(Routes.PRODUCTION_BRANCH_STOCK)} />

@@ -16,7 +16,7 @@ import {
 } from '@/api';
 import { Routes, useTabBarHeight, type FinancePayrollStackParamList } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, FormBottomSheet, LoadingSkeleton, PrimaryButton, Screen } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, FormBottomSheet, LoadingSkeleton, PageBanner, PrimaryButton, Screen } from '@/shared/ui';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { useFinanceCan } from '../../hooks/useFinanceCan';
@@ -113,6 +113,9 @@ export function FinancePayrollListScreen() {
           contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
           ListHeaderComponent={
             <View style={{ marginBottom: theme.spacing.sm }}>
+              <View style={{ marginBottom: theme.spacing.lg }}>
+                <PageBanner title={TAB_LABEL[tab]} note="Payslips, advances and the payroll master" />
+              </View>
               <View style={styles.row}>
                 <View>
                   <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>NET APPROVED</Text>
@@ -150,6 +153,9 @@ export function FinancePayrollListScreen() {
           contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
           ListHeaderComponent={
             <View style={{ marginBottom: theme.spacing.sm }}>
+              <View style={{ marginBottom: theme.spacing.lg }}>
+                <PageBanner title={TAB_LABEL[tab]} note="Payslips, advances and the payroll master" />
+              </View>
               {canApprove ? (
                 <View style={{ alignSelf: 'flex-end' }}>
                   <PrimaryButton label="+ New Advance" onPress={() => newAdvanceRef.current?.present()} />
@@ -182,6 +188,9 @@ export function FinancePayrollListScreen() {
           contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight }}
           ListHeaderComponent={
             <View style={{ marginBottom: theme.spacing.sm }}>
+              <View style={{ marginBottom: theme.spacing.lg }}>
+                <PageBanner title={TAB_LABEL[tab]} note="Payslips, advances and the payroll master" />
+              </View>
               {canConfigure ? (
                 <View style={{ alignSelf: 'flex-end' }}>
                   <PrimaryButton label="+ Add Employee" onPress={() => addEmployeeRef.current?.present()} />

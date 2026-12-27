@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { DARK_SURFACES, designType, HERO_CHIP, PRIMARY_GRADIENT, useAppTheme } from '@/shared/theme';
-import { Card, HeroSurface } from '@/shared/ui';
+import { DARK_SURFACES, designType, PRIMARY_GRADIENT, TINT_BAR_GRADIENT, useAppTheme } from '@/shared/theme';
+import { Card } from '@/shared/ui';
 import { formatCount, formatCurrency, formatDisplayDate } from '@/shared/utils';
 import type { SalesAnalyticsDailyPoint } from '@/api';
 import { barScalePct } from '../calculations';
@@ -13,8 +13,6 @@ export interface SalesChartProps {
   average?: number;
   /** Heading inside the card; `null` hides it (when a section header outside already names the chart). */
   title?: string | null;
-  /** Draw it on the violet hero (like the Sales card) instead of a plain card — the home "Last 7 days". */
-  hero?: boolean;
 }
 
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -35,10 +33,10 @@ function barLabel(iso: string, count: number): string {
 
 /**
  * Redesign B03 "Last 7 days" bar card (CLAUDE.md §14 — touch-interactive:
- * tap a bar for its day's revenue and orders). Lavender bars with the
- * selected day raised in saffron; it starts on the best day, like the mockup.
+ * tap a bar for its day's revenue and orders). Pale teal bars with the
+ * selected day in deep teal; it starts on the best day, like the mockup.
  */
-export function SalesChart({ data, average = 0, title = 'Daily Sales', hero = false }: SalesChartProps) {
+export function SalesChart({ data, average = 0, title = 'Daily Sales' }: SalesChartProps) {
   const theme = useAppTheme();
   // Non-finite values are left out of the scale (never `Math.max(…, NaN)` = NaN for every bar).
   const highestSales = Math.max(1, ...data.map((d) => (Number.isFinite(d.sales) ? d.sales : 0)));
@@ -48,21 +46,19 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales', hero = fa
   const maxSales = Number.isFinite(average) ? Math.max(highestSales, average) : highestSales;
   const selected = data[selectedIndex];
   const averageLineBottomPct = average > 0 ? Math.min(96, barScalePct(average, maxSales)) : null;
-  // On the violet hero everything is white / frosted, in both modes.
-  const ink = hero ? HERO_CHIP.text : theme.colors.text;
-  const faint = hero ? HERO_CHIP.textMuted : theme.colors.textFaint;
-  const idleBar = hero ? 'rgba(255, 255, 255, 0.28)' : theme.isDark ? DARK_SURFACES.brandSoft : '#FAEBE2';
-  const pillBg = hero ? HERO_CHIP.fill : theme.isDark ? DARK_SURFACES.brandSoft : '#FCF3EE';
-  const pillInk = hero ? HERO_CHIP.text : theme.isDark ? DARK_SURFACES.brandInk : '#D01131';
-  // The saffron gradient is the default (orange) accent's look; other accents keep a flat primary bar.
+  const ink = theme.colors.text;
+  const faint = theme.colors.textFaint;
+  const pillBg = theme.isDark ? DARK_SURFACES.brandSoft : '#EEF6F5';
+  const pillInk = theme.isDark ? DARK_SURFACES.brandInk : '#0B5D5A';
+  const idleBar = theme.isDark ? ['#2C5B56', '#234945'] : [...TINT_BAR_GRADIENT];
+  // The teal gradient is the default accent's look; other accents keep a flat primary bar.
   const gradientBar = theme.accent === 'orange';
-  const Surface = hero ? HeroSurface : Card;
   // A week of bars gets the mockup's 8pt gaps; a month or more (Admin's ranges) packs tighter.
   const gap = data.length <= 14 ? 8 : data.length <= 31 ? 3 : 1;
   const labelEvery = Math.max(1, Math.ceil(data.length / 7));
 
   return (
-    <Surface style={styles.card} {...(hero ? { plain: true } : null)}>
+    <Card style={styles.card}>
       {title ? <Text style={[designType.h3, { color: ink }]}>{title}</Text> : null}
       <View style={styles.headerRow}>
         <View style={styles.avgCol}>
@@ -97,9 +93,9 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales', hero = fa
                 point.sales === highestSales ? ', highest' : ''
               }`}>
               {active && gradientBar ? (
-                <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, styles.barGlow, { height: heightPct }]} />
+                <LinearGradient colors={[...PRIMARY_GRADIENT]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, { height: heightPct }]} />
               ) : (
-                <View style={[styles.bar, { height: heightPct, backgroundColor: active ? theme.colors.primary : idleBar }]} />
+                <LinearGradient colors={active ? [theme.colors.primary, theme.colors.primary] : idleBar} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.bar, { height: heightPct }]} />
               )}
             </Pressable>
           );
@@ -117,7 +113,7 @@ export function SalesChart({ data, average = 0, title = 'Daily Sales', hero = fa
           {formatDisplayDate(selected.date)} · {formatCount(selected.transactions, 'daily.transactions')} orders · tap a bar for its day
         </Text>
       ) : null}
-    </Surface>
+    </Card>
   );
 }
 
@@ -127,11 +123,10 @@ const styles = StyleSheet.create({
   avgCol: { flexShrink: 1, gap: 2 },
   pill: { height: 24, paddingHorizontal: 10, borderRadius: 12, justifyContent: 'center', flexShrink: 1 },
   pillText: { fontSize: 11, fontWeight: '600' },
-  chart: { height: 110, flexDirection: 'row', alignItems: 'flex-end' },
+  chart: { height: 132, flexDirection: 'row', alignItems: 'flex-end' },
   averageLine: { position: 'absolute', left: 0, right: 0, borderTopWidth: 1, borderStyle: 'dashed' },
   barColumn: { flex: 1, height: '100%', justifyContent: 'flex-end' },
-  bar: { width: '100%', borderTopLeftRadius: 10, borderTopRightRadius: 10, borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
-  barGlow: { shadowColor: '#C8102E', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 16, elevation: 4 },
+  bar: { width: '100%', maxWidth: 34, alignSelf: 'center', borderTopLeftRadius: 6, borderTopRightRadius: 6 },
   labelsRow: { flexDirection: 'row', marginTop: -6 },
   label: { flex: 1, textAlign: 'center', fontSize: 10, fontWeight: '600', overflow: 'visible' },
 });

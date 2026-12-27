@@ -6,7 +6,7 @@ import { Card, Icon } from '@/shared/ui';
 import type { StockRowWithDemand } from '../calculations';
 import { stockBalanceTone, stockCardColumns, type StockFigureTone } from '../stockCardColumns';
 
-/** Icon-only "Report an issue" — see `ExpenseCard`'s identical helper for why this is a compact variant rather than `ReportIssueAction`'s full labeled button. `stockCode` is a per-PRODUCT catalog id (Step 0), never unsynced. */
+/** Icon-only "Report an issue" — a compact variant of `ReportIssueAction`, whose labeled button is too tall for a dense list row. `stockCode` is a per-PRODUCT catalog id (Step 0), never unsynced. */
 function ReportIssueIconButton({ referenceId }: { referenceId: string }) {
   const theme = useAppTheme();
   return (
@@ -53,7 +53,7 @@ export const StockCard = memo(function StockCardView({ row }: StockCardProps) {
   const columns = stockCardColumns(row);
 
   // A barely-there divider between the seven columns inside the lavender strip.
-  const columnRule = theme.isDark ? theme.colors.cardBorder : 'rgba(208, 17, 49, 0.12)';
+  const columnRule = theme.isDark ? theme.colors.cardBorder : 'rgba(11, 93, 90, 0.12)';
   const toneColor = (tone: StockFigureTone) =>
     tone === 'positive' ? theme.colors.success : tone === 'negative' ? theme.colors.danger : theme.colors.text;
 

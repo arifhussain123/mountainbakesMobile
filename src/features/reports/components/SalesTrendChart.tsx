@@ -16,8 +16,8 @@ const HEIGHT = 170;
 const CHART_TOP = 10;
 const CHART_BOTTOM = 130;
 const GRID_LINES = [10, 50, 90, 130];
-/** The redesign's second line colour ("honey") for the Orders series. */
-const HONEY = '#FFD36E';
+/** The redesign's second line colour (champagne) for the Orders series. */
+const HONEY = '#D8B26A';
 const POINT_WIDTH = 40;
 const MIN_WIDTH = 312;
 /** Horizontal scroll kicks in past this many points — a fixed-width chart gets unreadable beyond here. */
@@ -41,8 +41,8 @@ function trendAccessibilitySummary(
 }
 
 /**
- * 2026 redesign B23 "Daily sales" card — dual line chart (solid saffron
- * Revenue, dashed honey Orders; each line scaled to its own max, so there is
+ * 2026 redesign B23 "Daily sales" card — dual line chart (solid teal
+ * Revenue, dashed champagne Orders; each line scaled to its own max, so there is
  * no shared y-axis to label). Default-selects the
  * latest day, like the web. Scrolls horizontally past ~16 points (a weekly
  * range over a long custom window, or a monthly/yearly report) rather than

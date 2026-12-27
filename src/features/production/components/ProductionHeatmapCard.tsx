@@ -17,6 +17,8 @@ export function ProductionHeatmapCard({ heat, branchId }: ProductionHeatmapCardP
   }
 
   const max = Math.max(1, ...row.values);
+  // Pale cells sit on the card itself, so a dark card needs light text until the cell is strong.
+  const inkFor = (opacity: number) => (theme.isDark && opacity < 0.6 ? theme.colors.text : '#11211F');
 
   return (
     <View>
@@ -27,6 +29,7 @@ export function ProductionHeatmapCard({ heat, branchId }: ProductionHeatmapCardP
         {heat.products.map((p, idx) => {
           const value = row.values[idx] ?? 0;
           const opacity = value > 0 ? 0.35 + 0.65 * (value / max) : 0.12;
+          const cellInk = inkFor(opacity);
           return (
             <View
               key={p.productId ?? p.productName}
@@ -36,10 +39,10 @@ export function ProductionHeatmapCard({ heat, branchId }: ProductionHeatmapCardP
                 paddingVertical: 7,
                 paddingHorizontal: 3,
                 alignItems: 'center',
-                backgroundColor: `rgba(255,107,53,${opacity})`,
+                backgroundColor: `rgba(58,154,146,${opacity})`,
               }}>
-              <Text style={[theme.typography.body, { color: '#1C1917', fontWeight: '700' }]}>{value}</Text>
-              <Text style={{ color: '#3A2A22', fontSize: 8, fontWeight: '600', marginTop: 2 }} numberOfLines={1}>
+              <Text style={[theme.typography.body, { color: cellInk, fontWeight: '700' }]}>{value}</Text>
+              <Text style={{ color: cellInk, fontSize: 8, fontWeight: '600', marginTop: 2 }} numberOfLines={1}>
                 {p.productName}
               </Text>
             </View>

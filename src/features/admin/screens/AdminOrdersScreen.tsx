@@ -27,6 +27,7 @@ import {
   ErrorState,
   Icon,
   LoadingSkeleton,
+  PageBanner,
   Screen,
   SearchBar,
   type DropdownOption,
@@ -208,6 +209,9 @@ export function AdminOrdersScreen() {
         contentContainerStyle={{ padding: theme.spacing.lg, paddingBottom: theme.spacing.lg + tabBarHeight, gap: 10 }}
         ListHeaderComponent={
           <View>
+            <View style={{ marginBottom: theme.spacing.lg }}>
+              <PageBanner title={ordersLoading || ordersError ? 'Orders' : `${total} ${total === 1 ? 'order' : 'orders'} in the list`} note="Demand from every branch" />
+            </View>
             <AdminSpecialOrdersCard orders={specialQ.data?.orders ?? []} />
 
             {waitingQ.isLoading ? (

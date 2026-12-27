@@ -23,7 +23,7 @@ export interface FilterChipRowProps<T extends string = string> {
 export function FilterChipRow<T extends string = string>({ options, value, onChange }: FilterChipRowProps<T>) {
   const theme = useAppTheme();
   const activeFill = midnightFill(theme);
-  // Unselected chips: white with a faint lavender border (light), deep violet (dark).
+  // Unselected chips: the card colour with a hairline.
   const activeInk = '#FFFFFF';
 
   return (
@@ -39,7 +39,7 @@ export function FilterChipRow<T extends string = string>({ options, value, onCha
             style={[
               styles.chip,
               {
-                // 2026 redesign: the selected chip is a midnight pill (light) or a violet one (dark).
+                // 2026 redesign: the selected chip is filled teal.
                 backgroundColor: active ? activeFill : theme.colors.cardFill,
                 borderColor: active ? activeFill : theme.colors.cardBorder,
                 borderRadius: theme.radii.pill,
@@ -63,7 +63,7 @@ export function FilterChipRow<T extends string = string>({ options, value, onCha
   );
 }
 
-/** The chip's count: an orange gradient bubble on the selected chip, a lavender one otherwise. */
+/** The chip's count: brighter on the selected chip, pale otherwise. */
 function CountBubble({ count, active }: { count: number; active: boolean }) {
   const theme = useAppTheme();
   const text = <Text style={[styles.n, { color: active ? '#FFFFFF' : theme.colors.textSecondary }]}>{count}</Text>;
@@ -74,7 +74,7 @@ function CountBubble({ count, active }: { count: number; active: boolean }) {
       </LinearGradient>
     );
   }
-  const fill = theme.isDark ? theme.colors.border : '#F8F2EE';
+  const fill = theme.isDark ? theme.colors.border : '#EDF3F2';
   return <View style={[styles.bubble, { backgroundColor: fill }]}>{text}</View>;
 }
 

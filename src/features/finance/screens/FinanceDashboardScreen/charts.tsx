@@ -2,7 +2,6 @@ import { memo, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { FinanceDashboardMonthTrend } from '@/api/types';
-import { colors as fin } from '../../theme';
 import { useAppTheme } from '@/shared/theme';
 import { formatMoney2, moneyWords } from '../../utils/financeFormat';
 import { balanceMeaning, compact, dayLabel, monthLong, monthShort, niceCeil, type BranchTotals, type DailyPoint } from '../../utils/dashboardModel';
@@ -65,7 +64,7 @@ function Readout({ title, rows, action }: { title: string; rows: { label: string
         <Text style={[styles.readoutTitle, { color: theme.colors.text }]}>{title}</Text>
         {action ? (
           <Pressable accessibilityRole="button" onPress={action.onPress} hitSlop={8}>
-            <Text style={[styles.readoutAction, { color: fin.accent }]}>{action.label} ›</Text>
+            <Text style={[styles.readoutAction, { color: theme.colors.primary }]}>{action.label} ›</Text>
           </Pressable>
         ) : null}
       </View>

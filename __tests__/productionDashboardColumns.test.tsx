@@ -106,8 +106,8 @@ describe('column rules', () => {
   });
 
   it('uses the web dashboard colours, light and dark', () => {
-    expect(dashboardChartColors(false).demand).toBe('#E04F1A');
-    expect(dashboardChartColors(true).demand).toBe('#D24100');
+    expect(dashboardChartColors(false).demand).toBe('#0B5D5A');
+    expect(dashboardChartColors(true).demand).toBe('#1C8C84');
     expect(dashboardChartColors(false).branchStock).toBe(dashboardChartColors(false).delivered);
   });
 });

@@ -22,7 +22,7 @@ export function DailySaleDifferenceCard({ difference }: DailySaleDifferenceCardP
   const theme = useAppTheme();
   const isMatched = difference === 0;
   const color = isMatched ? theme.colors.success : theme.colors.danger;
-  const fill = theme.isDark ? `${color}1F` : isMatched ? '#E1F7EE' : '#FDE8E8';
+  const fill = theme.isDark ? `${color}1F` : isMatched ? '#E1F3EA' : '#FBE7E8';
 
   return (
     <View style={[styles.card, { backgroundColor: fill }]}>

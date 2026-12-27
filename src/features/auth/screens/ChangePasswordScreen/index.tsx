@@ -66,7 +66,7 @@ export function ChangePasswordScreen() {
   };
 
   return (
-    <Screen glow="warm">
+    <Screen>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={[styles.scroll, { padding: theme.spacing.xl }]} keyboardShouldPersistTaps="handled">
           <View style={{ width: '100%', maxWidth: contentWidth(420), alignSelf: 'center', gap: 14 }}>
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   head: { alignItems: 'center', gap: 8, marginBottom: 6 },
   // Redesign: a glossy violet tile (the hero gradient) instead of a bordered glass badge.
   badge: { width: 64, height: 64, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  badgeLift: { shadowColor: '#D01131', shadowOffset: { width: 0, height: 14 }, shadowOpacity: 0.3, shadowRadius: 20, elevation: 6 },
+  badgeLift: { shadowColor: '#0B5D5A', shadowOffset: { width: 0, height: 14 }, shadowOpacity: 0.3, shadowRadius: 20, elevation: 6 },
   h1: { fontSize: 28, lineHeight: 34, fontWeight: '600', letterSpacing: -0.8 },
   p: { fontSize: 15, lineHeight: 21 },
   center: { textAlign: 'center' },

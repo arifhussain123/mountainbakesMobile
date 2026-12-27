@@ -92,7 +92,7 @@ export interface IconProps {
  * keeps the bundle lean (CLAUDE.md Section 36) for the small, fixed set Phase 1
  * actually needs.
  */
-export function Icon({ name, size = 20, color = '#2E1A12' }: IconProps) {
+export function Icon({ name, size = 20, color = '#11211F' }: IconProps) {
   const stroke = color;
   const common = { fill: 'none', stroke, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
 

@@ -16,16 +16,16 @@ export function Pill({ label, kind = 'neutral' }: PillProps) {
     warn: theme.colors.warning,
     ok: theme.colors.success,
     bad: theme.colors.danger,
-    brand: theme.isDark ? '#C9BEFF' : '#D01131',
-    berry: theme.isDark ? theme.colors.violet : '#6C5CE7',
+    brand: theme.isDark ? '#A3D3CD' : '#0B5D5A',
+    berry: theme.isDark ? theme.colors.violet : '#1F6470',
   };
   const lightFill: Record<PillKind, string> = {
-    neutral: '#F8F2EE',
-    warn: '#FFF3DC',
-    ok: '#E1F7EE',
-    bad: '#FDE8E8',
-    brand: '#FCF3EE',
-    berry: '#EEEBFD',
+    neutral: '#EDF3F2',
+    warn: '#FBF0D6',
+    ok: '#E1F3EA',
+    bad: '#FBE7E8',
+    brand: '#EEF6F5',
+    berry: '#E0EEF2',
   };
   const color = ink[kind];
   return (

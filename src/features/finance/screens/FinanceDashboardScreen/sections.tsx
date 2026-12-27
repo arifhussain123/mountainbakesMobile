@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import type { FinanceDashboard, FinanceDashboardMetric, FinanceMonthlyDashboard } from '@/api/types';
-import { colors as fin } from '../../theme';
 import { useAppTheme } from '@/shared/theme';
 import { LoadingSkeleton } from '@/shared/ui';
 import { formatMoney2, moneyWords } from '../../utils/financeFormat';
@@ -38,7 +37,7 @@ export function TodayStrip({ cash, loading, onApprovals }: { cash: FinanceDashbo
         accessibilityLabel={`${plural(pending, 'pending approval')}, ${moneyWords(cash.pendingExpenseAmount)}. Opens the Daily Ledger.`}
         onPress={onApprovals}
         hitSlop={6}>
-        <Text style={[st.todayLink, { color: pending > 0 ? fin.accent : theme.colors.textSecondary }]}>
+        <Text style={[st.todayLink, { color: pending > 0 ? theme.colors.primary : theme.colors.textSecondary }]}>
           {plural(pending, 'pending approval')} · {formatMoney2(cash.pendingExpenseAmount)} ›
         </Text>
       </Pressable>
@@ -168,7 +167,7 @@ export function SummaryCarousel({ data, scoped, drill }: { data: FinanceMonthlyD
       </ScrollView>
       <View style={st.dots} accessible accessibilityLabel={`Card ${index + 1} of ${groups.length}`}>
         {groups.map((g, i) => (
-          <View key={g.title} style={[st.dot, { backgroundColor: i === index ? fin.accent : theme.colors.border, width: i === index ? 16 : 6 }]} />
+          <View key={g.title} style={[st.dot, { backgroundColor: i === index ? theme.colors.primary : theme.colors.border, width: i === index ? 16 : 6 }]} />
         ))}
       </View>
     </View>
@@ -359,7 +358,7 @@ export function ExpenseKpis({
         />
         {heads.length > TOP_HEADS ? (
           <Pressable accessibilityRole="button" onPress={() => setShowAll((v) => !v)} hitSlop={6} style={{ marginTop: theme.spacing.md }}>
-            <Text style={[st.more, { color: fin.accent }]}>{showAll ? 'Show top 6' : `Show all ${heads.length} heads`}</Text>
+            <Text style={[st.more, { color: theme.colors.primary }]}>{showAll ? 'Show top 6' : `Show all ${heads.length} heads`}</Text>
           </Pressable>
         ) : null}
       </Panel>

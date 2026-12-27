@@ -1,52 +1,86 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, Share, Text, View } from 'react-native';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useNavigation, type NavigationProp, type ParamListBase } from '@react-navigation/native';
-import { format } from 'date-fns';
 import {
   getBusinessDate,
   getSalesAnalyticsExportCsv,
+  useDayOrders,
+  useExpensesByDay,
   useReportSummary,
   useSalesAnalytics,
+  useStock,
   useStockHistoryDay,
   useStockHistorySeries,
+  type DayOrder,
   type ReportSummary,
   type SalesAnalytics,
   type StockHistoryDayResponse,
   type StockHistorySeriesResponse,
+  type StockRow,
 } from '@/api';
 import { useAppearanceHeaderActions } from '@/features/appearance';
 import { useNotificationBellAction } from '@/features/notifications';
 import { openDrawer, Routes, useTabBarHeight } from '@/navigation';
 import { designType, useAppTheme } from '@/shared/theme';
-import { AppHeader, type DatePeriod, EmptyState, ErrorState, IconButton, InfoBanner, KpiTile, LoadingSkeleton, Screen, SectionHeader, SegmentedControl, type SegmentedOption } from '@/shared/ui';
-import { formatCount, formatCurrency, formatDisplayDate, formatDisplayTime, formatPercent } from '@/shared/utils';
+import { AppHeader, type DatePeriod, EmptyState, ErrorState, IconButton, InfoBanner, KpiTile, LoadingSkeleton, PageBanner, Screen, SectionHeader, SegmentedControl, type SegmentedOption } from '@/shared/ui';
+import { formatCount, formatCurrency, formatDisplayTime, formatPercent } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { useNetworkStatus } from '@/shared/hooks';
 import { getCachedResponse, setCachedResponse } from '@/shared/offline';
 import { useAuthStore } from '@/state';
-import { DailyKpiGrid, HeadingActions, HeroSalesCard, OrdersCard, PaymentMethodsCard, SalesChart, SalesVsExpensesBar, StockDetailTable, StockFlowChart, StockGrid, StockHistoryList, TopSellersCard, type DailyKpiItem, type TopSellersMetric } from '../../components';
+import {
+  BestSellersCard,
+  ExpenseRingCard,
+  GraphSettingsSheet,
+  LowStockCard,
+  MonthCalendarCard,
+  OrdersCard,
+  PaymentSquaresCard,
+  SalesAndExpensesCard,
+  SalesGraphCard,
+  StockDetailTable,
+  StockFlowChart,
+  StockGrid,
+  StockHistoryList,
+  type BestSellersMetric,
+  type CardState,
+} from '../../components';
 import { sharePct } from '../../calculations';
-import { getAnalyticsWindow } from '../../utils';
+import {
+  addDays,
+  beforeSoFar,
+  changeText,
+  dayLabel,
+  expenseGroups,
+  historyStart,
+  hourPoints,
+  hourTotals,
+  monthPoints,
+  PERIOD_LABEL,
+  salesUntil,
+  spanStart,
+  weekPoints,
+  withSpan,
+  type ExpenseLine,
+} from '../../graphModel';
+import { useGraphSettingsStore } from '../../store/graphSettingsStore';
 import { styles } from './styles';
 
-const PERIOD_LABEL: Record<DatePeriod, string> = { daily: 'Today', weekly: 'This Week', monthly: 'This Month' };
-const PERIOD_TITLE: Record<DatePeriod, string> = { daily: "Today's overview", weekly: "This week's overview", monthly: "This month's overview" };
 // The same three periods the old DateFilter offered — `reports/summary?period=` has no others.
 const PERIOD_OPTIONS: SegmentedOption<DatePeriod>[] = [
   { value: 'daily', label: 'Today' },
   { value: 'weekly', label: 'Week' },
   { value: 'monthly', label: 'Month' },
 ];
-const TOP_SELLERS_OPTIONS: SegmentedOption<TopSellersMetric>[] = [
+const TOP_SELLERS_OPTIONS: SegmentedOption<BestSellersMetric>[] = [
   { value: 'sales', label: 'Sales' },
   { value: 'qty', label: 'Qty' },
 ];
-
-/** `Mon 12 Oct 2026` — the title block's eyebrow. */
-function eyebrowDate(isoDate: string): string {
-  const d = new Date(`${isoDate}T00:00:00`);
-  return Number.isNaN(d.getTime()) ? isoDate : format(d, 'EEE d MMM yyyy');
-}
+// The website's words (`utils/constants.ts`).
+const PAYMENT_LABEL: Record<string, string> = { cash: 'Cash', easypaisa: 'Easypaisa', foodpanda: 'Foodpanda', bank_account: 'Bank Account', card: 'Card', online: 'Online' };
+const paymentLabel = (method: string) => PAYMENT_LABEL[method] ?? method;
+const money = (n: number) => formatCurrency(n, 'dashboard.graph');
 
 /** "x% of sales", or a plain caption when there are no sales to compare against. */
 function shareOfSales(part: number, sales: number, fallback: string): string {
@@ -56,9 +90,17 @@ function shareOfSales(part: number, sales: number, fallback: string): string {
 
 interface DashboardCachePayload {
   summary: ReportSummary;
+  /** The chosen period: payments and best sellers. */
   analytics: SalesAnalytics;
+  /** Every day since the 1st of last month. */
+  history: SalesAnalytics;
   stockDay: StockHistoryDayResponse;
   stockHistory: StockHistorySeriesResponse;
+  /** The rest have cards of their own that can wait or fail alone. */
+  expenses?: ExpenseLine[];
+  stock?: StockRow[];
+  orders?: DayOrder[];
+  otherOrders?: DayOrder[];
 }
 
 function greeting(): string {
@@ -74,31 +116,52 @@ export function HomeDashboardScreen() {
   const appearanceActions = useAppearanceHeaderActions();
   const bellAction = useNotificationBellAction();
   const branchName = useAuthStore((state) => state.user?.branchName ?? undefined);
+  const displayName = useAuthStore((state) => state.user?.displayName ?? undefined);
   const branchId = useAuthStore((state) => state.user?.branchId ?? 'unassigned');
-  const [period, setPeriod] = useState<DatePeriod>('daily');
-  const [compare, setCompare] = useState(false);
+  // The period and the graph's "Show" setting are one choice, so the graphs and
+  // the figures always speak of the same days.
+  const settings = useGraphSettingsStore((state) => state.settings);
+  const setSettings = useGraphSettingsStore((state) => state.setSettings);
+  const { span: period, compare } = settings;
+  const sheet = useRef<BottomSheetModal>(null);
+  const [now, setNow] = useState(() => Date.now());
   const [exporting, setExporting] = useState(false);
-  const [topMetric, setTopMetric] = useState<TopSellersMetric>('sales');
+  const [topMetric, setTopMetric] = useState<BestSellersMetric>('sales');
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
   const { isOffline } = useNetworkStatus();
 
-  const today = useMemo(() => getBusinessDate(), []);
-  const window = useMemo(() => getAnalyticsWindow(period, today), [period, today]);
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+
+  const today = getBusinessDate(new Date(now));
+  const from = spanStart(period, today);
+  const byHour = period === 'daily';
+  const otherDay = compare === 'before' ? addDays(today, -1) : compare === 'lastWeek' ? addDays(today, -7) : null;
 
   const summary = useReportSummary(period);
-  const analytics = useSalesAnalytics(window.from, window.to, compare);
+  const analytics = useSalesAnalytics(from, today);
+  const history = useSalesAnalytics(historyStart(today), today);
   const stockDay = useStockHistoryDay(today);
   const stockHistory = useStockHistorySeries(7);
+  const expenses = useExpensesByDay(historyStart(today));
+  const stock = useStock();
+  const orders = useDayOrders(byHour ? today : null);
+  const otherOrders = useDayOrders(byHour ? otherDay : null);
 
-  const isLoading = summary.isLoading || analytics.isLoading || stockDay.isLoading || stockHistory.isLoading;
-  const firstError = summary.error ?? analytics.error ?? stockDay.error ?? stockHistory.error;
+  const isLoading = summary.isLoading || analytics.isLoading || history.isLoading || stockDay.isLoading || stockHistory.isLoading;
+  const firstError = summary.error ?? analytics.error ?? history.error ?? stockDay.error ?? stockHistory.error;
 
-  const refreshing = summary.isRefetching || analytics.isRefetching || stockDay.isRefetching || stockHistory.isRefetching;
+  const refreshing = [summary, analytics, history, stockDay, stockHistory, expenses, stock, orders, otherOrders].some((q) => q.isRefetching);
+  const refetchGraph = () => {
+    if (byHour) void orders.refetch();
+    if (byHour && otherDay) void otherOrders.refetch();
+  };
   const onRefresh = () => {
-    void summary.refetch();
-    void analytics.refetch();
-    void stockDay.refetch();
-    void stockHistory.refetch();
+    setNow(Date.now());
+    [summary, analytics, history, stockDay, stockHistory, expenses, stock].forEach((q) => void q.refetch());
+    refetchGraph();
   };
 
   // "Branch" (not role) per the shared offline/db.ts comment: one SQLite "last
@@ -110,7 +173,8 @@ export function HomeDashboardScreen() {
   // different shape — read back offline, every one of those fields is
   // `undefined` ("Rs. NaN", "undefined orders"). Bumping the key means an
   // old-shape row is simply never read; it is overwritten/ignored, not parsed.
-  const cacheKey = `dashboard:v2:${branchId}:${period}:${today}`;
+  // `v3`: the graphs of 2026-12-27 read `history`, which v2 rows do not have.
+  const cacheKey = `dashboard:v3:${branchId}:${period}:${today}`;
   const [cached, setCached] = useState<{ data: DashboardCachePayload; updatedAt: number } | null>(null);
 
   useEffect(() => {
@@ -125,10 +189,20 @@ export function HomeDashboardScreen() {
 
   const liveData: DashboardCachePayload | null = useMemo(
     () =>
-      summary.data && analytics.data && stockDay.data && stockHistory.data
-        ? { summary: summary.data, analytics: analytics.data, stockDay: stockDay.data, stockHistory: stockHistory.data }
+      summary.data && analytics.data && history.data && stockDay.data && stockHistory.data
+        ? {
+            summary: summary.data,
+            analytics: analytics.data,
+            history: history.data,
+            stockDay: stockDay.data,
+            stockHistory: stockHistory.data,
+            expenses: expenses.data,
+            stock: stock.data?.rows,
+            orders: orders.data,
+            otherOrders: otherOrders.data,
+          }
         : null,
-    [summary.data, analytics.data, stockDay.data, stockHistory.data],
+    [summary.data, analytics.data, history.data, stockDay.data, stockHistory.data, expenses.data, stock.data, orders.data, otherOrders.data],
   );
 
   useEffect(() => {
@@ -141,8 +215,8 @@ export function HomeDashboardScreen() {
   const handleExport = async () => {
     setExporting(true);
     try {
-      const csv = await getSalesAnalyticsExportCsv(window.from, window.to);
-      await Share.share({ title: `Branch sales ${window.from} to ${window.to}`, message: csv });
+      const csv = await getSalesAnalyticsExportCsv(from, today);
+      await Share.share({ title: `Branch sales ${from} to ${today}`, message: csv });
     } catch (error) {
       Alert.alert('Export failed', mapErrorToMessage(error));
     } finally {
@@ -150,21 +224,26 @@ export function HomeDashboardScreen() {
     }
   };
 
-  const comparison = data?.analytics.comparison;
-  const comparisonSub = !compare
-    ? 'This period'
-    : !comparison
-      ? 'Comparing…'
-      : comparison.changePct === null
-        ? 'No prior period data'
-        : `${formatPercent(comparison.changePct, 'comparison.changePct', { signed: true })} vs previous period`;
-  const comparisonDot = !compare || !comparison ? theme.colors.secondary : comparison.direction === 'down' ? theme.colors.danger : theme.colors.success;
-  const heroComparison =
-    compare && comparison && comparison.changePct !== null
-      ? { label: `${formatPercent(comparison.changePct, 'comparison.changePct', { signed: true })} vs previous`, direction: comparison.direction }
-      : null;
-  const lastSeven = data ? data.analytics.daily.slice(-7) : [];
-  const lastSevenAverage = lastSeven.length > 0 ? lastSeven.reduce((sum, p) => sum + (Number.isFinite(p.sales) ? p.sales : 0), 0) / lastSeven.length : 0;
+  // ── The graph ──
+  const comparing = compare !== 'none';
+  const days = data?.history.daily ?? [];
+  const otherName = byHour ? (compare === 'lastWeek' && otherDay ? `last ${dayLabel(otherDay).slice(0, 3)}` : 'yesterday') : period === 'weekly' ? 'last week' : 'last month';
+  const points = !byHour
+    ? (period === 'weekly' ? weekPoints : monthPoints)(days, today, comparing)
+    : data?.orders
+      ? hourPoints(hourTotals(data.orders), otherDay && data.otherOrders ? hourTotals(data.otherOrders) : null, now)
+      : [];
+  // A cached answer has no request running behind it: what is not in it stays missing.
+  const stateOf = (value: unknown, failed: boolean): CardState => (value !== undefined ? 'ready' : failed || showingCache ? 'failed' : 'loading');
+  const graphState: CardState = !byHour
+    ? 'ready'
+    : stateOf(data?.orders, orders.isError) !== 'ready' || !otherDay
+      ? stateOf(data?.orders, orders.isError)
+      : stateOf(data?.otherOrders, otherOrders.isError);
+  // A day half gone is measured against the same half of the other day.
+  const otherSoFar = byHour ? salesUntil(data?.otherOrders ?? [], now - (compare === 'lastWeek' ? 7 : 1) * 86_400_000) : beforeSoFar(points);
+  const change =
+    comparing && data && graphState === 'ready' ? changeText(data.summary.totalRevenue, otherSoFar, byHour ? `${otherName} by this time` : `the same days of ${otherName}`) : null;
 
   return (
     <Screen>
@@ -182,18 +261,24 @@ export function HomeDashboardScreen() {
       <ScrollView
         contentContainerStyle={[styles.body, { paddingBottom: theme.spacing.lg + tabBarHeight }]}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.colors.primary} />}>
-        {/* ── Title block: date eyebrow, "Today's overview", refresh ── */}
-        <View style={styles.titleRow}>
-          <View style={styles.titleCol}>
-            <Text style={[designType.eyebrow, { color: theme.colors.textFaint }]}>{eyebrowDate(today)}</Text>
-            <Text accessibilityRole="header" style={[designType.h1, { color: theme.colors.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-              {PERIOD_TITLE[period]}
-            </Text>
-          </View>
+        <PageBanner
+          greet={displayName}
+          note={
+            data
+              ? `${PERIOD_LABEL[period]}: ${data.summary.totalPending} ${data.summary.totalPending === 1 ? 'order' : 'orders'} waiting`
+              : undefined
+          }
+          actions={[
+            // `initial: false` keeps the Sales list under the form, so Back lands there.
+            { label: 'New sale', icon: 'plus', main: true, onPress: () => navigation.navigate(Routes.SALES_TAB, { screen: Routes.NEW_SALE, initial: false }) },
+            { label: 'New order', icon: 'orders', onPress: () => navigation.navigate(Routes.ORDERS_TAB) },
+          ]}
+        />
+
+        <View style={styles.periodRow}>
+          <SegmentedControl options={PERIOD_OPTIONS} value={period} onChange={(next) => setSettings(withSpan(settings, next))} style={styles.periodSeg} />
           <IconButton icon="refresh" accessibilityLabel="Refresh dashboard" onPress={onRefresh} loading={refreshing} />
         </View>
-
-        <SegmentedControl options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
 
         {isLoading && !data ? (
           <View style={styles.stack}>
@@ -205,14 +290,30 @@ export function HomeDashboardScreen() {
           <ErrorState message={mapErrorToMessage(firstError)} onRetry={onRefresh} />
         ) : data ? (
           <>
-            {/* ── Hero: Sales with Net / Orders / Avg order ── */}
-            <HeroSalesCard
-              periodLabel={PERIOD_LABEL[period]}
-              sales={data.summary.totalRevenue}
-              netAmount={data.summary.totalProfit}
-              orders={data.summary.totalOrders}
-              averageOrder={data.summary.averageOrderValue}
-              comparison={heroComparison}
+            {/* ── Sales, with Net / Orders / Avg order and the graph ── */}
+            <SalesGraphCard
+              title={byHour ? 'Sales today' : `Sales ${PERIOD_LABEL[period].toLowerCase()}`}
+              total={formatCurrency(data.summary.totalRevenue, 'summary.totalRevenue')}
+              change={change}
+              stats={[
+                { id: 'net', label: 'Net (sales − expenses)', value: formatCurrency(data.summary.totalProfit, 'summary.totalProfit') },
+                { id: 'orders', label: 'Orders', value: formatCount(data.summary.totalOrders, 'summary.totalOrders') },
+                { id: 'avg', label: 'Avg order', value: formatCurrency(data.summary.averageOrderValue, 'summary.averageOrderValue') },
+              ]}
+              points={points}
+              names={{
+                value: PERIOD_LABEL[period],
+                top: byHour ? 'Busiest hour' : 'Best day',
+                before: comparing ? otherName.charAt(0).toUpperCase() + otherName.slice(1) : null,
+              }}
+              settings={settings}
+              onKindChange={(kind) => setSettings({ ...settings, kind })}
+              onOpenSettings={() => sheet.current?.present()}
+              onExport={handleExport}
+              exporting={exporting}
+              money={money}
+              state={graphState}
+              onRetry={refetchGraph}
             />
 
             {/* ── Expenses / Discounts / Returns ── */}
@@ -240,24 +341,33 @@ export function HomeDashboardScreen() {
               />
             </View>
 
-            {/* ── Last 7 days ── */}
-            <SectionHeader title="Last 7 days" linkLabel="Reports" onLinkPress={() => navigation.navigate(Routes.REPORTS_STACK)} />
-            {lastSeven.length > 0 ? (
-              <SalesChart key={`last7-${period}`} data={lastSeven} average={lastSevenAverage} title={null} hero />
-            ) : (
-              <EmptyState title="No Sales Yet" message="Sales for the last 7 days will appear here." />
-            )}
-
-            {/* ── Top sellers (Sales / Qty) ── */}
-            <SectionHeader
-              title="Top sellers"
+            <SectionHeader title="Sales" linkLabel="Reports" onLinkPress={() => navigation.navigate(Routes.REPORTS_STACK)} />
+            <MonthCalendarCard days={days} today={today} money={money} />
+            <SalesAndExpensesCard
+              days={days}
+              expenses={data.expenses ?? []}
+              today={today}
+              money={money}
+              state={stateOf(data.expenses, expenses.isError)}
+              onRetry={() => void expenses.refetch()}
+            />
+            <PaymentSquaresCard methods={data.analytics.paymentMethods} label={paymentLabel} note={PERIOD_LABEL[period]} money={money} />
+            <ExpenseRingCard
+              groups={expenseGroups(data.expenses ?? [], from)}
+              sales={data.analytics.totalSales}
+              note={PERIOD_LABEL[period]}
+              money={money}
+              state={stateOf(data.expenses, expenses.isError)}
+              onRetry={() => void expenses.refetch()}
+            />
+            <BestSellersCard
+              products={data.analytics.topProducts}
+              metric={topMetric}
+              note={PERIOD_LABEL[period]}
+              money={money}
               right={<SegmentedControl options={TOP_SELLERS_OPTIONS} value={topMetric} onChange={setTopMetric} style={styles.smallSeg} />}
             />
-            <TopSellersCard products={data.analytics.topProducts} metric={topMetric} />
-
-            {/* ── Payment methods ── */}
-            <SectionHeader title="Payment methods" />
-            <PaymentMethodsCard methods={data.analytics.paymentMethods} />
+            <LowStockCard rows={data.stock ?? []} state={stateOf(data.stock, stock.isError)} onRetry={() => void stock.refetch()} onOpen={() => navigation.navigate(Routes.STOCK_TAB)} />
 
             {/* ── Branch stock ── */}
             <SectionHeader title="Branch stock" linkLabel="Open stock" onLinkPress={() => navigation.navigate(Routes.STOCK_TAB)} />
@@ -270,56 +380,6 @@ export function HomeDashboardScreen() {
             </Text>
 
             {/* ── Below the mockup: the app's further sections, restyled to match ── */}
-            <SectionHeader title="Sales vs deductions" style={styles.gapTop} />
-            <SalesVsExpensesBar
-              dayLabel={PERIOD_LABEL[period]}
-              sales={data.summary.totalRevenue}
-              discounts={data.summary.totalDiscount}
-              expenses={data.summary.totalExpenses}
-              net={data.summary.totalProfit}
-            />
-
-            <SectionHeader
-              title="Sales analytics"
-              style={styles.gapTop}
-              right={<HeadingActions compareActive={compare} onToggleCompare={() => setCompare((v) => !v)} onExport={handleExport} exporting={exporting} />}
-            />
-            <Text style={[designType.sm, styles.subline, { color: theme.colors.textSecondary }]}>
-              {formatDisplayDate(window.from)} – {formatDisplayDate(window.to)} · {branchName ?? 'Branch'}
-            </Text>
-            <DailyKpiGrid
-              kpis={
-                [
-                  { id: 'today', label: "Today's sales", value: formatCurrency(data.analytics.todaySales, 'analytics.todaySales'), sub: 'As of now', dot: theme.colors.primary },
-                  { id: 'total', label: 'Total sales', value: formatCurrency(data.analytics.totalSales, 'analytics.totalSales'), sub: comparisonSub, dot: comparisonDot },
-                  { id: 'transactions', label: 'Transactions', value: formatCount(data.analytics.totalTransactions, 'analytics.totalTransactions'), sub: 'This period', dot: theme.colors.info },
-                  { id: 'average', label: 'Avg daily', value: formatCurrency(data.analytics.averageDailySales, 'analytics.averageDailySales'), sub: 'Per day', dot: theme.colors.success },
-                  {
-                    id: 'highest',
-                    label: 'Highest day',
-                    value: data.analytics.highestDay ? formatCurrency(data.analytics.highestDay.sales, 'analytics.highestDay.sales') : '—',
-                    sub: data.analytics.highestDay ? formatDisplayDate(data.analytics.highestDay.date) : 'No data',
-                    dot: theme.colors.violet,
-                  },
-                  {
-                    id: 'lowest',
-                    label: 'Lowest day',
-                    value: data.analytics.lowestDay ? formatCurrency(data.analytics.lowestDay.sales, 'analytics.lowestDay.sales') : '—',
-                    sub: data.analytics.lowestDay ? formatDisplayDate(data.analytics.lowestDay.date) : 'No data',
-                    dot: theme.colors.danger,
-                  },
-                ] as DailyKpiItem[]
-              }
-            />
-            {/* Today's window IS the last 7 days (charted above); Week/Month chart their whole window here. */}
-            {period !== 'daily' ? (
-              data.analytics.daily.length > 0 ? (
-                <SalesChart key={`window-${period}`} data={data.analytics.daily} average={data.analytics.averageDailySales} />
-              ) : (
-                <EmptyState title="No Sales Yet" message="Sales for this period will appear here." />
-              )
-            ) : null}
-
             <SectionHeader title="Orders" style={styles.gapTop} />
             <OrdersCard total={data.summary.totalOrders} pending={data.summary.totalPending} cancelled={data.summary.totalCancelled} />
 
@@ -344,6 +404,7 @@ export function HomeDashboardScreen() {
           </>
         ) : null}
       </ScrollView>
+      <GraphSettingsSheet ref={sheet} value={settings} onApply={setSettings} onRequestClose={() => sheet.current?.dismiss()} />
     </Screen>
   );
 }

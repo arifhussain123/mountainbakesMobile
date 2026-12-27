@@ -2,23 +2,13 @@ import { StyleSheet, View, type ViewProps } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useAppTheme } from '@/shared/theme';
 import { HERO_CHIP, HERO_GRADIENT } from '@/shared/theme/design';
-import { Sphere3D } from '../Sphere3D';
 
-export interface HeroSurfaceProps extends ViewProps {
-  /** Hide the decorative 3D balls (e.g. a very short hero). */
-  plain?: boolean;
-}
+export type HeroSurfaceProps = ViewProps;
 
-/**
- * The hero/total card (Red & Gold): the crimson gradient, a glossy gold sphere
- * peeking out of the top-right corner and a small ruby ball at the
- * bottom-right. Text on it is white (`HERO_CHIP` for nested tiles).
- *
- * The same in light and dark (only the drop shadow deepens in dark).
- */
-export function HeroSurface({ plain, style, children, ...rest }: HeroSurfaceProps) {
+/** The hero/total card: the deep teal gradient, the same in light and dark. Text on it is white (`HERO_CHIP` for nested tiles). */
+export function HeroSurface({ style, children, ...rest }: HeroSurfaceProps) {
   const theme = useAppTheme();
-  const radius = 28;
+  const radius = 20;
 
   const { outer, inner } = splitStyle(style);
   return (
@@ -28,19 +18,13 @@ export function HeroSurface({ plain, style, children, ...rest }: HeroSurfaceProp
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.clip, { borderRadius: radius, padding: theme.spacing.lg }, inner]}>
-        {plain ? null : (
-          <>
-            <Sphere3D size={118} tone="saffron" style={{ right: -38, top: -44 }} />
-            <Sphere3D size={40} tone="ruby" style={{ right: -10, bottom: -12 }} />
-          </>
-        )}
         {children}
       </LinearGradient>
     </View>
   );
 }
 
-/** Text colours for content on a hero: white on the crimson gradient, in both modes. */
+/** Text colours for content on a hero: white on the teal gradient, in both modes. */
 export function useHeroInk(): { ink: string; muted: string } {
   return { ink: HERO_CHIP.text, muted: HERO_CHIP.textMuted };
 }
@@ -69,11 +53,11 @@ function splitStyle(style: ViewProps['style']) {
 
 const styles = StyleSheet.create({
   shadow: {
-    shadowColor: '#7A0C22',
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.32,
-    shadowRadius: 22,
-    elevation: 8,
+    shadowColor: '#084744',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.16,
+    shadowRadius: 14,
+    elevation: 3,
   },
   shadowDark: { shadowColor: '#000000', shadowOpacity: 0.45 },
   clip: { overflow: 'hidden' },

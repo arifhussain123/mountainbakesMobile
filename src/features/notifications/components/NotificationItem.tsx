@@ -29,7 +29,7 @@ export function NotificationItem({ notification, onPress, onToggleRead, index = 
   }
 
   // 2026 redesign: each notification is a white card with a pastel thumb; unread ones get a lavender wash.
-  const unreadFill = theme.isDark ? `${theme.colors.primary}14` : '#FDF6F2';
+  const unreadFill = theme.isDark ? `${theme.colors.primary}14` : '#F2F8F7';
 
   return (
     <Swipeable
@@ -54,7 +54,7 @@ export function NotificationItem({ notification, onPress, onToggleRead, index = 
           styles.row,
           {
             backgroundColor: notification.read ? theme.colors.cardFill : unreadFill,
-            borderColor: notification.read ? theme.colors.cardBorder : theme.isDark ? theme.colors.cardBorder : '#FAEAE0',
+            borderColor: notification.read ? theme.colors.cardBorder : theme.isDark ? theme.colors.cardBorder : '#D5E5E3',
           },
         ]}>
         <ListThumb icon={config.icon} index={index} />

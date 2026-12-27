@@ -3,22 +3,22 @@ import LinearGradient from 'react-native-linear-gradient';
 import { useAppTheme } from '@/shared/theme';
 import { Icon, type IconName } from '../Icon';
 
-/** The `.li .thumb` pastel cycle (amber, lilac, mint, aqua, pink) from the redesign. */
+/** Quiet teal tints, with one champagne, so neighbouring rows differ. */
 const THUMBS = [
-  ['#FFE2B8', '#FFC57A'],
-  ['#E2DAFF', '#C2B4FF'],
-  ['#CFF5E0', '#A5E6C2'],
-  ['#CDF2F6', '#A2E3EC'],
-  ['#FCDDF7', '#F4B5EE'],
+  ['#E4F1EF', '#D3E9E6'],
+  ['#D9ECEA', '#C3E0DC'],
+  ['#FBF3E1', '#F3E3C0'],
+  ['#E0EEF2', '#CDE1E7'],
+  ['#EDF3F2', '#DDE8E6'],
 ] as const;
 
-/** Dark mode: the same cycle, deep (white initials/icons). */
+/** Dark mode: the same cycle, deep. */
 const THUMBS_DARK = [
-  ['#6A4415', '#4A2F0C'],
-  ['#4A3E9A', '#332A75'],
-  ['#1D5A3D', '#123F2A'],
-  ['#175560', '#0F3C45'],
-  ['#6A2B62', '#4A1C45'],
+  ['#17403C', '#12322F'],
+  ['#1B4A46', '#153A37'],
+  ['#4A3B1C', '#392D15'],
+  ['#1B424B', '#15343B'],
+  ['#213532', '#1A2A28'],
 ] as const;
 
 export interface ListThumbProps {
@@ -31,11 +31,11 @@ export interface ListThumbProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** A 44pt rounded-square list thumbnail: pastel gradient with navy initials or an icon. */
+/** A 44pt rounded-square list thumbnail: soft tint with initials or an icon. */
 export function ListThumb({ text, icon, index = 0, size = 44, style }: ListThumbProps) {
   const theme = useAppTheme();
   const box = { width: size, height: size, borderRadius: Math.round(size * 0.34) };
-  const ink = theme.isDark ? theme.colors.text : '#662431';
+  const ink = theme.isDark ? theme.colors.text : '#084744';
   const content = icon ? (
     <Icon name={icon} size={Math.round(size * 0.45)} color={ink} />
   ) : (
@@ -54,7 +54,7 @@ export function ListThumb({ text, icon, index = 0, size = 44, style }: ListThumb
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  lift: { shadowColor: '#8A625C', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.1, shadowRadius: 12, elevation: 2 },
+  lift: { shadowColor: '#11211F', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0, shadowRadius: 0, elevation: 0 },
   liftDark: { shadowColor: '#000000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 2 },
   text: { fontSize: 14, fontWeight: '600' },
 });

@@ -7,11 +7,11 @@ import { useNotificationBellAction } from '@/features/notifications';
 import { useSummaryFocusRefresh } from '@/features/discounts/hooks';
 import { openDrawer } from '@/navigation';
 import { useAppTheme } from '@/shared/theme';
-import { AppHeader, EmptyState, ErrorState, Fab, FormBottomSheet, HeroSurface, LoadingSkeleton, Screen, SearchBar } from '@/shared/ui';
+import { AppHeader, EmptyState, ErrorState, Fab, FormBottomSheet, HeroSurface, LoadingSkeleton, PageBanner, Screen, SearchBar } from '@/shared/ui';
 import { useDebouncedValue } from '@/shared/hooks';
 import { formatCurrency } from '@/shared/utils';
 import { mapErrorToMessage } from '@/shared/helpers';
-import { ExpenseCard } from '../../components';
+import { ExpenseTable } from '../../components';
 import { describeExpensesWindow } from '../../expensesWindow';
 import { NewShopExpenseSheetContent } from '../NewShopExpenseScreen';
 import { styles } from './styles';
@@ -46,7 +46,7 @@ export function ShopExpensesListScreen() {
 
   const totalText = totalQ.data ? formatCurrency(totalQ.data.amount) : totalQ.isError ? '—' : '…';
 
-  // White on the violet hero (light); the accent's own on-colour on dark mode's flat accent hero.
+  // White on the teal hero (light); the accent's own on-colour on dark mode's flat accent hero.
   const onHero = '#FFFFFF';
   const countText = count !== undefined ? ` · ${count} ${count === 1 ? 'expense' : 'expenses'}` : '';
 
@@ -62,6 +62,11 @@ export function ShopExpensesListScreen() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: theme.spacing.xs, paddingBottom: 112 }}
         ListHeaderComponent={
           <View style={styles.header}>
+            <PageBanner
+              title="Shop expenses"
+              note={`${windowText}${countText}`}
+              actions={[{ label: 'New expense', icon: 'plus', main: true, onPress: () => sheetRef.current?.present() }]}
+            />
             <HeroSurface
               accessible
               accessibilityLabel={`Total ${term ? 'matching, ' : ''}this month: ${totalText}`}
@@ -95,7 +100,7 @@ export function ShopExpensesListScreen() {
             />
           ) : undefined
         }
-        renderItem={({ item, index }) => <ExpenseCard item={item} index={index} isLast={index === expenses.length - 1} />}
+        renderItem={({ item }) => <ExpenseTable expense={item} />}
         onEndReachedThreshold={0.5}
         onEndReached={() => {
           if (list.hasNextPage && !list.isFetchingNextPage) void list.fetchNextPage();

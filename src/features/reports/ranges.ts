@@ -2,8 +2,7 @@ import { addDays, addMonths, addWeeks, addYears, endOfMonth, endOfWeek, format, 
 
 /**
  * Calendar-aligned report periods, matching the server's own `businessRange()`
- * exactly (`backend/src/shared/utils/timezone.ts`) — NOT the Dashboard's
- * rolling-window semantics (`getAnalyticsWindow`: "last 7/28 days/6 months").
+ * exactly (`backend/src/shared/utils/timezone.ts`).
  * Reports' "Weekly" is the calendar week (Monday–Sunday) containing the
  * anchor business date; "Monthly" is the 1st–last day of that month; "Yearly"
  * is Jan 1–Dec 31. All built from the business-date STRING directly (never

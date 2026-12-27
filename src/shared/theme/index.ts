@@ -19,13 +19,16 @@ export {
   PASTEL_TILES_DARK,
   PRIMARY_GRADIENT,
   SOFT_SHADOW,
-  SPHERES,
+  BAR_GRADIENT,
+  CHAMPAGNE,
+  CHAMPAGNE_GRADIENT,
+  TINT_BAR_GRADIENT,
   VIOLET_CHIP_GRADIENT,
   pastelTiles,
   tileInk,
   toneFor,
 } from './design';
-export type { PastelTone, SphereTone } from './design';
+export type { PastelTone } from './design';
 export { useResponsive, computeResponsiveMetrics, clamp as responsiveClamp, type ResponsiveMetrics } from './responsive';
 
 /**

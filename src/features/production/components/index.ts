@@ -11,7 +11,6 @@ export type { DonutSegment } from './ProductionOrderStatusDonut';
 export { ProductionPaymentMethodPicker } from './ProductionPaymentMethodPicker';
 export { ProductionPlanList } from './ProductionPlanList';
 export { ProductionReturnCard } from './ProductionReturnCard';
-export { ProductionSaleCard } from './ProductionSaleCard';
 export { ProductionStockRowCard } from './ProductionStockRowCard';
 export { RankedBarList } from './RankedBarList';
 export type { RankedBarRow } from './RankedBarList';

@@ -21,7 +21,7 @@ export function useStoreHeaderActions(): AppHeaderAction[] {
 export function StoreHero({ title, lines, phone, figure, figureLabel, badge }: { title: string; lines: string[]; phone?: string | null; figure: string; figureLabel?: string; badge?: ReactNode }) {
   const { ink, muted } = useHeroInk();
   return (
-    <HeroSurface plain style={styles.hero}>
+    <HeroSurface style={styles.hero}>
       {badge ? <View style={styles.badge}>{badge}</View> : null}
       <Text accessibilityRole="header" style={[designType.h2, { color: ink }]}>{title}</Text>
       {lines.filter(Boolean).map((l) => (
@@ -76,7 +76,7 @@ export function StoreBars({ rows }: { rows: Array<{ key: string; label: string; 
         return (
           <View key={r.key} style={styles.bar} accessible accessibilityLabel={`${r.label}: ${text || 0} rupees`}>
             <Text style={[styles.barValue, { color: theme.colors.text }]} numberOfLines={1} adjustsFontSizeToFit>{text}</Text>
-            <View style={[styles.barFill, { height: Math.max(r.value ? 3 : 0, (r.value / max) * 90), backgroundColor: last ? '#C8102E' : theme.isDark ? '#6B3A40' : '#E8C4B0' }]} />
+            <View style={[styles.barFill, { height: Math.max(r.value ? 3 : 0, (r.value / max) * 90), backgroundColor: last ? '#0B5D5A' : theme.isDark ? '#2C5B56' : '#A9D6D0' }]} />
             <Text style={[designType.xs, { color: theme.colors.textSecondary }]} numberOfLines={1}>{r.label}</Text>
           </View>
         );
