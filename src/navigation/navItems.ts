@@ -590,7 +590,6 @@ export const SUPER_ADMIN_PAGES: NavItem[] = [
   }),
   ...STORE_NAV_ITEMS,
   superAdminItem('specialEvents', 'Special Events', 'calendar', 'planningInsights', { stack: Routes.SUPER_ADMIN_EVENTS_STACK }, { badgeSource: 'events' }),
-  superAdminItem('reports', 'Reports', 'bar-chart', 'planningInsights', { tab: Routes.SUPER_ADMIN_REPORTS_TAB }),
   superAdminItem('financeLedger', 'Finance Ledger', 'book-open', 'finance', { stack: Routes.SUPER_ADMIN_LEDGER_STACK }, { badgeSource: 'approvals', badgeTone: 'muted' }),
   // No badge of its own: Finance Ledger above already carries the approvals count,
   // and the Finance group row would otherwise add it twice.
@@ -647,7 +646,7 @@ const superAdminHub = (key: string, label: string, icon: IconName, group: NavIte
 });
 
 /**
- * Super Admin's drawer: thirteen rows, so it fits a phone at the Branch
+ * Super Admin's drawer: twelve rows, so it fits a phone at the Branch
  * drawer's row size instead of scrolling. The daily pages are rows of their
  * own; Catalog, Branches, Dry Items Store, Finance and Admin each open a page listing theirs.
  */
@@ -660,7 +659,6 @@ export const SUPER_ADMIN_NAV_ITEMS: NavItem[] = [
   superAdminHub('branchesHub', 'Branches', 'store', 'manage', Routes.SUPER_ADMIN_BRANCHES_HUB, ['branches', 'branchLocations', 'branchStock']),
   superAdminHub('storeHub', 'Dry Items Store', 'layers', 'manage', Routes.SUPER_ADMIN_STORE_HUB, ['storeSuppliers', 'storeOrders']),
   page('specialEvents', 'manage'),
-  page('reports', 'manage'),
   superAdminHub('financeHub', 'Finance', 'book-open', 'money', Routes.SUPER_ADMIN_FINANCE_HUB, [
     'financeLedger',
     'pendingApprovals',

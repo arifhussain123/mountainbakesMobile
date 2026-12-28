@@ -38,7 +38,7 @@ describe('Super Admin shell', () => {
       Catalog: ['Products', 'Categories', 'Price List', 'Price History'],
       Branches: ['Branches', 'Branch Locations', 'Branch Stock'],
       'Dry Items Store': ['Suppliers', 'Purchase Orders'],
-      'Planning & insights': ['Special Events', 'Reports'],
+      'Planning & insights': ['Special Events'],
       Finance: ['Finance Ledger', 'Pending Approvals', 'Cash Transfers', 'Income & Expense', 'Daily Closing'],
       'Payroll & partners': ['Payroll', 'Salary Ledger', 'Partner Transactions', 'Company Transactions'],
       'Finance setup & review': ['Ledger Heads', 'Finance Reports', 'Audit Trail', 'Finance Settings'],
@@ -46,8 +46,8 @@ describe('Super Admin shell', () => {
       Admin: ['Users', 'Security', 'Database Backup', 'Settings'],
     });
     expect(Object.keys(bySection)).toEqual([...new Set(SUPER_ADMIN_PAGES.map((i) => GROUP_LABEL[i.group]))]);
-    expect(SUPER_ADMIN_PAGES).toHaveLength(34);
-    expect(new Set(SUPER_ADMIN_PAGES.map((i) => i.key)).size).toBe(34);
+    expect(SUPER_ADMIN_PAGES).toHaveLength(33);
+    expect(new Set(SUPER_ADMIN_PAGES.map((i) => i.key)).size).toBe(33);
   });
 
   it("uses the brief's icons", () => {
@@ -66,7 +66,6 @@ describe('Super Admin shell', () => {
       'handshake',
       'file-list',
       'calendar',
-      'bar-chart',
       'book-open',
       'inbox-check',
       'banknote',
@@ -89,8 +88,8 @@ describe('Super Admin shell', () => {
     ]);
   });
 
-  it('has Dashboard, Orders, Branch Stock, Reports and More on the tab bar', () => {
-    expect(shell.tabItems.map((t) => t.label)).toEqual(['Dashboard', 'Orders', 'Branch Stock', 'Reports', 'More']);
+  it('has Dashboard, Orders, Branch Stock and More on the tab bar', () => {
+    expect(shell.tabItems.map((t) => t.label)).toEqual(['Dashboard', 'Orders', 'Branch Stock', 'More']);
     expect(shell.tabItems.at(-1)!.route).toBeNull();
     expect(shell.tabItems.find((t) => t.key === 'orders')!.badgeSource).toBe('orders');
   });
@@ -135,7 +134,6 @@ describe('Super Admin shell', () => {
       Routes.SUPER_ADMIN_DASHBOARD_TAB,
       Routes.SUPER_ADMIN_ORDERS_TAB,
       Routes.SUPER_ADMIN_BRANCH_STOCK_TAB,
-      Routes.SUPER_ADMIN_REPORTS_TAB,
       Routes.PRICE_HISTORY_STACK,
       Routes.RECIPIENTS_STACK,
       Routes.STORE_SUPPLIERS_STACK,
@@ -331,13 +329,13 @@ describe('Super Admin badges', () => {
 });
 
 describe('drawer', () => {
-  it('is thirteen rows: daily pages as rows; Catalog, Branches, Dry Items Store, Finance and Admin as group rows', () => {
+  it('is twelve rows: daily pages as rows; Catalog, Branches, Dry Items Store, Finance and Admin as group rows', () => {
     const bySection: Record<string, string[]> = {};
     for (const item of SUPER_ADMIN_NAV_ITEMS) (bySection[GROUP_LABEL[item.group]] ??= []).push(item.label);
     expect(bySection).toEqual({
       Overview: ['Dashboard'],
       'Sales & orders': ['Orders', 'Customers', 'Daily Sale Records'],
-      Manage: ['Catalog', 'Branches', 'Dry Items Store', 'Special Events', 'Reports'],
+      Manage: ['Catalog', 'Branches', 'Dry Items Store', 'Special Events'],
       Money: ['Finance'],
       Support: ['Support Center', 'Recipients'],
       Admin: ['Admin'],
@@ -356,7 +354,7 @@ describe('drawer', () => {
     });
   });
 
-  it('still reaches every one of the 34 pages, each exactly once', () => {
+  it('still reaches every one of the 33 pages, each exactly once', () => {
     const reached = SUPER_ADMIN_NAV_ITEMS.flatMap((i) => i.children ?? [i]).map((i) => i.key);
     expect([...reached].sort()).toEqual(SUPER_ADMIN_PAGES.map((p) => p.key).sort());
   });

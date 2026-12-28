@@ -226,7 +226,6 @@ export type SuperAdminBottomTabParamList = {
   [Routes.SUPER_ADMIN_DASHBOARD_TAB]: undefined;
   [Routes.SUPER_ADMIN_ORDERS_TAB]: NavigatorScreenParams<SuperAdminOrdersStackParamList> | undefined;
   [Routes.SUPER_ADMIN_BRANCH_STOCK_TAB]: undefined;
-  [Routes.SUPER_ADMIN_REPORTS_TAB]: undefined;
   [Routes.SUPER_ADMIN_MORE_TAB]: undefined;
 };
 

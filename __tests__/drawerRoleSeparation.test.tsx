@@ -104,14 +104,14 @@ describe('the drawer, per server role', () => {
     const menu = [
       'Dashboard',
       'Orders', 'Customers', 'Daily Sale Records',
-      'Catalog', 'Branches', 'Special Events', 'Reports',
+      'Catalog', 'Branches', 'Special Events',
       'Finance',
       'Support Center', 'Recipients',
       'Admin',
     ];
     expect(texts.filter((t) => menu.includes(t))).toEqual(menu);
     // The pages behind the group rows are not drawer rows, and nothing from another role's menu is.
-    for (const label of ['Products', 'Price History', 'Users', 'Finance Ledger', 'Payroll', 'New Orders', 'Production Stock', 'Daily Ledger', 'Help Desk']) {
+    for (const label of ['Reports', 'Products', 'Price History', 'Users', 'Finance Ledger', 'Payroll', 'New Orders', 'Production Stock', 'Daily Ledger', 'Help Desk']) {
       expect(texts).not.toContain(label);
     }
   });

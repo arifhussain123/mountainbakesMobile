@@ -193,14 +193,13 @@ export const Routes = {
   RECIPIENTS_LIST: 'RecipientsList',
   RECIPIENTS_DELIVERY_LOG: 'RecipientsDeliveryLog',
 
-  // Super Admin shell. Orders, Branch Stock and Reports reuse Production's and
+  // Super Admin shell. Orders and Branch Stock reuse Production's and
   // the branch's screens (the server serves super_admin every branch); the
   // rest are Super Admin's own read-only screens (`features/admin`).
   SUPER_ADMIN_TABS: 'SuperAdminTabs',
   SUPER_ADMIN_DASHBOARD_TAB: 'SuperAdminDashboardTab',
   SUPER_ADMIN_ORDERS_TAB: 'SuperAdminOrdersTab',
   SUPER_ADMIN_BRANCH_STOCK_TAB: 'SuperAdminBranchStockTab',
-  SUPER_ADMIN_REPORTS_TAB: 'SuperAdminReportsTab',
   SUPER_ADMIN_MORE_TAB: 'SuperAdminMoreTab',
   // Super Admin Orders tab stack (web /orders — Production Orders, read-only).
   SUPER_ADMIN_ORDERS_LIST: 'SuperAdminOrdersList',
