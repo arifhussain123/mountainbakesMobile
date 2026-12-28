@@ -100,7 +100,7 @@ const order = (over: Partial<ProductionOrder> = {}): ProductionOrder =>
   }) as ProductionOrder;
 
 const balance = (over: Partial<PreviousOrderBalance> = {}): PreviousOrderBalance => ({
-  previous: { demandNumber: 'DEM-000100', date: '2026-10-18' },
+  previous: { demandNumber: 'DEM-000100', date: '2026-10-18', requiredDate: '2026-10-19' },
   orderedValue: 12000,
   deliveredValue: 10000,
   companySharePct: 30,
@@ -155,6 +155,8 @@ describe('order slip print', () => {
     expect(text).toContain('Cake Box');
     expect(text).not.toContain('Bag');
     expect(text).toContain('AMOUNT TO COLLECT');
+    expect(text).toMatch(/Required Date +2026-10-19/);
+    expect(text).not.toContain('Order Date');
     expect(text).toContain('Rs. 2,200');
     expect(lines(text).every((l) => l.length <= 48)).toBe(true);
   });
@@ -196,7 +198,7 @@ describe('order slip print', () => {
     );
     const a4 = buildA4ChallanText(o, balance());
     expect(a4).toContain('--- Customer Copy ---');
-    expect(a4).toContain('Previous order DEM-000100');
+    expect(a4).toContain('Previous order DEM-000100 (Required 19 Oct 2026)');
     expect(a4.indexOf('Previous order')).toBeGreaterThan(a4.indexOf('--- Company Copy ---'));
   });
 });

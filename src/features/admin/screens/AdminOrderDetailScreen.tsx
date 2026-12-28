@@ -153,7 +153,8 @@ function PreviousBalanceSection({ balance, loading }: { balance: PreviousOrderBa
   const returnsQty = balance.returnItems.reduce((a, r) => a + (Number(r.qty) || 0), 0);
   const remaining = balance.remainingBalance ?? Math.max(0, balance.amountToCollect - (balance.paymentsReceivedValue ?? 0));
   const fields: { k: string; v: string; strong?: boolean }[] = [
-    { k: 'Previous Order', v: `${balance.previous.demandNumber} · ${formatDisplayDate(balance.previous.date)}` },
+    { k: 'Previous Order', v: balance.previous.demandNumber },
+    { k: 'Required Date', v: balance.previous.requiredDate ? formatDisplayDate(balance.previous.requiredDate) : '—' },
     { k: 'Delivered Value', v: formatCurrency(balance.deliveredValue) },
     { k: 'Company Share', v: formatCurrency(balance.companyShareValue) },
     { k: 'Less Returns', v: returnsQty > 0 ? `${formatCount(returnsQty)} · ${formatCurrency(balance.returnsValue)}` : '—' },

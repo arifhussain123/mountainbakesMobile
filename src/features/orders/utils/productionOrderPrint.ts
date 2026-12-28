@@ -68,7 +68,7 @@ export function buildA4ChallanText(order: ProductionOrder, balance: PreviousOrde
       ...(label === 'Company Copy' && balance?.previous
         ? [
             '',
-            `Previous order ${balance.previous.demandNumber} (${formatDisplayDate(balance.previous.date)})`,
+            `Previous order ${balance.previous.demandNumber} (Required ${balance.previous.requiredDate ? formatDisplayDate(balance.previous.requiredDate) : '—'})`,
             `Amount to collect  ${formatCurrency(balance.amountToCollect)}`,
             `Payments received  ${formatCurrency(balance.paymentsReceivedValue)}`,
             `Remaining balance  ${formatCurrency(balance.remainingBalance)}`,
@@ -173,7 +173,7 @@ export function buildOrderPopText(input: SlipPrintInput, paper: Exclude<TextPape
         : [
             'PREVIOUS ORDER BALANCE',
             ...kvLine('Order No', b.previous.demandNumber, w),
-            ...kvLine('Order Date', b.previous.date, w),
+            ...kvLine('Required Date', b.previous.requiredDate ?? '—', w),
             ...kvLine('Previous Order', money(b.orderedValue), w),
             ...kvLine('Delivered Value', money(b.deliveredValue), w),
             ...kvLine('Company Share', money(b.companyShareValue), w),
@@ -253,7 +253,7 @@ function challanCopy(copyLabel: 'Customer Copy' | 'Company Copy', input: SlipPri
     ...(b?.previous
       ? [
           ...meta('Previous Order No', b.previous.demandNumber),
-          ...meta('Previous Demand Date', b.previous.date),
+          ...meta('Previous Required Date', b.previous.requiredDate),
           ...meta('Delivered Value', money(b.deliveredValue)),
           ...meta('Company Share', money(b.companyShareValue)),
           ...meta('Less Returns', returnsQty > 0 ? `${fmt(returnsQty)} · ${money(b.returnsValue)}` : '—'),

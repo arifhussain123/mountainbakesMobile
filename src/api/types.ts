@@ -799,7 +799,7 @@ export interface PreviousOrderBalancePaymentItem {
 }
 
 export interface PreviousOrderBalance {
-  previous: { demandNumber: string; date: string } | null;
+  previous: { demandNumber: string; date: string; requiredDate?: string | null } | null;
   orderedValue: number;
   deliveredValue: number;
   companySharePct: number;

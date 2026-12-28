@@ -153,7 +153,7 @@ export function ProductionOrderDetailScreen() {
             <View style={styles.balanceGrid}>
               {[
                 { k: 'PREVIOUS ORDER', v: previousBalance.previous.demandNumber },
-                { k: 'DATE', v: formatDisplayDate(previousBalance.previous.date) },
+                { k: 'REQUIRED DATE', v: previousBalance.previous.requiredDate ? formatDisplayDate(previousBalance.previous.requiredDate) : '—' },
                 { k: 'ORDERED', v: formatCurrency(previousBalance.orderedValue) },
                 { k: 'DELIVERED', v: formatCurrency(previousBalance.deliveredValue) },
                 { k: `COMPANY SHARE (${previousBalance.companySharePct}%)`, v: formatCurrency(previousBalance.companyShareValue) },
