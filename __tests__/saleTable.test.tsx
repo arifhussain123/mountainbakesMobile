@@ -25,7 +25,7 @@ describe('SaleTable', () => {
 
   it('holds all seven fields and the time in one table', () => {
     show({ order: sale() });
-    expect(texts().slice(0, 6)).toEqual(['Customer / Sale ID', 'Products', 'Quantity', 'Amount', 'Payment Method', 'Comment']);
+    expect(texts().slice(0, 6)).toEqual(['Customer / Sale ID', 'Products', 'Qty', 'Amount', 'Payment Method', 'Comment']);
     expect(texts().slice(6)).toEqual(['Walking Customer', 'MB-011162', expect.stringMatching(/\d:15/), 'Chocolate Balls', '1', 'Rs. 50', 'Cash', '—']);
   });
 

@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { tintFill, useAppTheme } from '@/shared/theme';
-import { Card, InfoBanner, MiniStat, SmallButton, StatusBadge, type StatusVariant } from '@/shared/ui';
+import { useAppTheme } from '@/shared/theme';
+import { Card, InfoBanner, SmallButton, StatusBadge, type StatusVariant } from '@/shared/ui';
 import { formatDisplayDate } from '@/shared/utils';
 import type { ProductionOrder } from '@/api';
-import { fulfilledTotals, isVerified, livePackingItems, requestedTotals } from '../utils/demandLines';
+import { DemandLinesTable } from './DemandLinesTable';
 
 export interface OrderCardProps {
   order: ProductionOrder;
@@ -40,16 +40,12 @@ const STATUS_VARIANT: Record<ProductionOrder['status'], StatusVariant> = {
 /**
  * 2026 redesign B04 "New Orders" — one branch production demand card: the
  * demand number over its date · required date with the status pill on the
- * right, then a lavender strip of Products / Qty / Packing ("verified /
- * requested" once the branch has verified the delivery), the reason banner,
- * and the View / Demand / Delete actions.
+ * right, then its products in a table (Products / Qty / Verified, as the Sales
+ * list lays out a sale), the reason banner, and the View / Demand / Delete
+ * actions.
  */
 export function OrderCard({ order, pendingSync, onView, onDemand, onDelete }: OrderCardProps) {
   const theme = useAppTheme();
-  const requested = requestedTotals(order);
-  const verified = isVerified(order);
-  const fulfilled = verified ? fulfilledTotals(order) : null;
-  const packingCount = livePackingItems(order.packingItems).length;
 
   return (
     <Card style={styles.card}>
@@ -70,22 +66,7 @@ export function OrderCard({ order, pendingSync, onView, onDemand, onDelete }: Or
         )}
       </View>
 
-      <View
-        accessible
-        accessibilityLabel={
-          fulfilled
-            ? `${fulfilled.products} of ${requested.products} products verified, ${fulfilled.qty} of ${requested.qty} units verified, ${packingCount} packing materials`
-            : `${requested.products} products, ${requested.qty} units, ${packingCount} packing materials`
-        }
-        style={[styles.tint, { backgroundColor: tintFill(theme) }]}>
-        <MiniStat label="Products" value={fulfilled ? `${fulfilled.products} / ${requested.products}` : String(requested.products)} />
-        <MiniStat
-          label="Qty"
-          value={fulfilled ? `${fulfilled.qty} / ${requested.qty}` : String(requested.qty)}
-          valueColor={fulfilled && fulfilled.qty !== requested.qty ? theme.colors.primary : undefined}
-        />
-        <MiniStat label="Packing" value={String(packingCount)} />
-      </View>
+      <DemandLinesTable order={order} />
 
       {order.status === 'cancelled' && order.cancelReason ? (
         <InfoBanner kind="warn" style={styles.banner}>
@@ -108,7 +89,6 @@ const styles = StyleSheet.create({
   titleCol: { flex: 1, minWidth: 0, gap: 2 },
   h3: { fontSize: 17, lineHeight: 22, fontWeight: '600', letterSpacing: -0.2 },
   xs: { fontSize: 12, lineHeight: 16, fontWeight: '500' },
-  tint: { flexDirection: 'row', gap: 8, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12 },
   banner: { paddingVertical: 8, paddingHorizontal: 12 },
   actionsRow: { flexDirection: 'row', gap: 8 },
 });

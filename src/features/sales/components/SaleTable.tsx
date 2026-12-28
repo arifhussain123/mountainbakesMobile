@@ -30,13 +30,13 @@ const MAX_FONT_SCALE = 1.3;
  */
 const COLUMN: Record<'customer' | 'products' | 'qty' | 'amount' | 'payment' | 'comment', ViewStyle> = {
   customer: { flexGrow: 90, flexShrink: 0, flexBasis: 90 },
-  products: { flexGrow: 92, flexShrink: 0, flexBasis: 92 },
-  qty: { flexGrow: 56, flexShrink: 0, flexBasis: 56 },
+  products: { flexGrow: 106, flexShrink: 0, flexBasis: 106 },
+  qty: { flexGrow: 42, flexShrink: 0, flexBasis: 42 },
   amount: { flexGrow: 80, flexShrink: 0, flexBasis: 80 },
   payment: { flexGrow: 82, flexShrink: 0, flexBasis: 82 },
   comment: { flexGrow: 120, flexShrink: 0, flexBasis: 120 },
 };
-/** Products + Quantity share one block, so a wrapped name keeps its own quantity beside it. */
+/** Products + Qty share one block, so a wrapped name keeps its own quantity beside it. */
 const ITEMS_BLOCK: ViewStyle = { flexGrow: 148, flexShrink: 0, flexBasis: 148 };
 const TABLE_WIDTH = 520;
 
@@ -90,7 +90,7 @@ export function SaleTable({ order, onPress, syncState, detailed = false }: SaleT
         {head('Customer / Sale ID', COLUMN.customer)}
         <View style={[styles.row, ITEMS_BLOCK]}>
           {head('Products', COLUMN.products)}
-          {head('Quantity', COLUMN.qty, false, styles.right)}
+          {head('Qty', COLUMN.qty, false, styles.right)}
         </View>
         {head('Amount', COLUMN.amount, false, styles.right)}
         {head('Payment Method', COLUMN.payment)}
