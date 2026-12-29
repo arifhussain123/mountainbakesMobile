@@ -188,7 +188,7 @@ export {
   useSetPaymentMethodLock,
   useUnlockDailySaleRecord,
 } from './useDailySaleApi';
-export { useApproveSpecialOrder, usePrepareSpecialOrder, useSpecialOrders } from './useSpecialOrdersApi';
+export { usePrepareSpecialOrder, useSpecialOrders } from './useSpecialOrdersApi';
 export {
   useProductionBranchStock,
   useProductionBranchSummary,

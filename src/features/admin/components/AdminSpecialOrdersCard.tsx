@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
-import { useApproveSpecialOrder, usePrepareSpecialOrder, type SpecialOrder } from '@/api';
+import { usePrepareSpecialOrder, type SpecialOrder } from '@/api';
 import { mapErrorToMessage } from '@/shared/helpers';
 import { useAppTheme } from '@/shared/theme';
 import { Card, Icon, PrimaryButton, QtyStepper, StatusBadge } from '@/shared/ui';
@@ -47,7 +47,6 @@ function Figure({ label, value }: { label: string; value: string }) {
 function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
   const theme = useAppTheme();
   const prepare = usePrepareSpecialOrder();
-  const approve = useApproveSpecialOrder();
   // Prepared Qty as typed, by item id. Absent = untouched = the full requested quantity.
   const [typed, setTyped] = useState<QtyEdits>({});
   const canPrepare = order.status === 'pending';
@@ -61,18 +60,11 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
       {
         onSuccess: () => {
           setTyped({});
-          Alert.alert('Prepared', 'Prepared — added to Production Stock and sent to the branch to verify.');
+          Alert.alert('Sent', 'Sent to the branch to verify.');
         },
-        onError: (e) => Alert.alert('Could Not Mark It Prepared', mapErrorToMessage(e)),
+        onError: (e) => Alert.alert('Could Not Send It for Verification', mapErrorToMessage(e)),
       },
     );
-  };
-
-  const approveLegacy = () => {
-    approve.mutate(order.id, {
-      onSuccess: () => Alert.alert('Approved', 'Approved — delivered to branch stock.'),
-      onError: (e) => Alert.alert('Could Not Approve This Special Order', mapErrorToMessage(e)),
-    });
   };
 
   return (
@@ -89,8 +81,7 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
       </View>
 
       <View style={styles.details}>
-        {/* The SO number is the reference Production works from. */}
-        <Detail label="Production ID" value={order.orderNumber} />
+        <Detail label="Special Order ID" value={order.orderNumber} />
         <Detail label="Branch" value={order.branchName} />
         <Detail label="Raised" value={order.date ? formatDisplayDate(order.date) : ''} />
         <Detail label="Required by" value={order.requiredDate ? formatDisplayDate(order.requiredDate) : ''} />
@@ -99,6 +90,7 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
       {order.items.map((item) => (
         <View key={item.id} style={[styles.item, { borderTopColor: theme.colors.border }]}>
           <Text style={[theme.typography.body, { color: theme.colors.text, fontWeight: '700' }]}>{item.itemName}</Text>
+          <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>{item.productCode}</Text>
           {/* Requested, prepared and received — each shown once it exists, never folded into one. */}
           <View style={styles.figures}>
             <Figure label="Requested" value={formatCount(item.qty)} />
@@ -119,14 +111,6 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
                 min={0}
                 accessibilityLabel={`Prepared quantity for ${item.itemName}`}
               />
-            </View>
-          ) : null}
-          {item.stockTransactionNo ? (
-            <View style={styles.okRow}>
-              <Icon name="check" size={12} color={theme.colors.success} />
-              <Text style={[theme.typography.label, { color: theme.colors.success, flex: 1 }]}>
-                +{item.preparedQty ?? item.qty} in Production Stock · {item.stockTransactionNo}
-              </Text>
             </View>
           ) : null}
         </View>
@@ -152,11 +136,6 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
             Verified by {order.verifiedByName || '—'} · {when(order.verifiedAt)}
           </Text>
         ) : null}
-        {order.approvedAt ? (
-          <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>
-            Approved by {order.approvedByName || '—'} · {when(order.approvedAt)}
-          </Text>
-        ) : null}
       </View>
 
       <PhotoStrip title="Received item photo" photos={order.verificationPhotos} />
@@ -164,22 +143,14 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
       {canPrepare ? (
         <View style={{ marginTop: 10, gap: 8 }}>
           <Text style={[theme.typography.label, { color: problem ? theme.colors.danger : theme.colors.textSecondary }]}>
-            {problem ?? 'Marking it prepared adds the Prepared Qty to Production Stock. No separate stock entry is needed.'}
+            {problem ?? 'The branch verifies it next. Production Stock is not changed.'}
           </Text>
-          <PrimaryButton label="Mark Prepared" onPress={markPrepared} loading={prepare.isPending} disabled={problem !== null} />
-        </View>
-      ) : null}
-      {order.status === 'verified' ? (
-        <View style={{ marginTop: 8, gap: 8 }}>
-          <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>
-            {"Verified by the branch under the earlier workflow. Approving books it into Production Stock and on to the branch's stock, once."}
-          </Text>
-          <PrimaryButton label="Approve" onPress={approveLegacy} loading={approve.isPending} />
+          <PrimaryButton label="Send for Verification" onPress={markPrepared} loading={prepare.isPending} disabled={problem !== null} />
         </View>
       ) : null}
       {order.status === 'awaiting_verification' ? (
         <Text style={[theme.typography.label, { color: theme.colors.textSecondary, marginTop: 8 }]}>
-          {"Prepared and in Production Stock — it moves to the branch's stock when the branch verifies it with a photo."}
+          Waiting for the branch to verify it with a photo.
         </Text>
       ) : null}
     </View>
@@ -191,9 +162,7 @@ function SpecialOrderBlock({ order }: { order: SpecialOrder }) {
  * sent straight to Production — not demand, and never counted in it. Approved
  * orders drop off (Production is done with them), and with nothing open the
  * card is not rendered at all, exactly as on the web. A pending order is
- * marked prepared with a Prepared Qty per item; a legacy branch-verified one
- * is approved. Neither is a manual stock entry — the server writes each
- * movement once, as part of the step.
+ * sent to its branch to verify, with a Prepared Qty per item. No stock moves.
  */
 export function AdminSpecialOrdersCard({ orders }: { orders: SpecialOrder[] }) {
   const theme = useAppTheme();

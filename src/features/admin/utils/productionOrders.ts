@@ -48,10 +48,10 @@ export const PRODUCTION_ORDER_STATUS_OPTIONS: { value: ProductionOrderStatus; la
 // ─── Special Orders (SpecialOrdersPanel, production mode) ──────────────────
 
 export const SPECIAL_ORDER_STATUS_LABEL: Record<SpecialOrderStatus, string> = {
-  pending: 'Waiting for Preparation',
-  awaiting_verification: 'Prepared — Waiting for Branch Verification',
-  verified: 'Branch Verified — Waiting for Approval',
-  approved: 'Verified & Approved — In Branch Stock',
+  pending: 'With Production',
+  awaiting_verification: 'Waiting for Branch Verification',
+  verified: 'Branch Verified',
+  approved: 'Verified',
 };
 
 export const SPECIAL_ORDER_STATUS_VARIANT: Record<SpecialOrderStatus, StatusVariant> = {
@@ -68,7 +68,7 @@ export function openSpecialOrders(orders: SpecialOrder[]): SpecialOrder[] {
 
 /** `pending` (to prepare) and legacy `verified` (to approve) are Production's to act on. */
 export function specialOrdersNeedingAction(orders: SpecialOrder[]): number {
-  return orders.filter((o) => o.status === 'pending' || o.status === 'verified').length;
+  return orders.filter((o) => o.status === 'pending').length;
 }
 
 // ─── Demand Summary — Waiting Orders ───────────────────────────────────────

@@ -825,7 +825,8 @@ export type SpecialOrderStatus = 'pending' | 'awaiting_verification' | 'verified
 
 export interface SpecialOrderItem {
   id: string;
-  productId: string;
+  /** The branch's own Product ID, e.g. CLIFTON-SP-0001. */
+  productCode: string;
   itemName: string;
   qty: number;
   preparedQty: number | null;
@@ -833,8 +834,6 @@ export interface SpecialOrderItem {
   amount: number;
   description: string;
   lineNo: number;
-  stockMovementId: string | null;
-  stockTransactionNo: string | null;
   requestPhotos?: unknown[];
 }
 
@@ -2069,6 +2068,8 @@ export interface SupportReference {
 /** One line of a sale reference, as the Support Center's View prints it. */
 export interface SupportSaleItem {
   productId: string | null;
+  /** Set on a Special Order line: the branch's own product, with no `productId`. */
+  branchProductCode?: string | null;
   productName: string;
   unitPrice: number;
   qty: number;

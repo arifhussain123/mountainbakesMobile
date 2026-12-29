@@ -130,6 +130,7 @@ export const SALE_PAYMENT_LABEL: Record<string, string> = {
 export interface SaleDraftRow {
   key: string;
   productId: string | null;
+  branchProductCode?: string | null;
   productName: string;
   categoryId: string | null;
   categoryName: string | null;
@@ -145,6 +146,7 @@ export function saleDraftRows(items: SupportSaleItem[], prefix: string): SaleDra
   return items.map((it, i) => ({
     key: `${prefix}-${i}`,
     productId: it.productId,
+    branchProductCode: it.branchProductCode ?? null,
     productName: it.productName,
     categoryId: it.categoryId ?? null,
     categoryName: it.categoryName ?? null,
@@ -187,7 +189,7 @@ export function saleRowValid(r: SaleDraftRow): boolean {
   const qty = num(r.qty);
   const price = num(r.unitPrice);
   const discount = num(r.discount);
-  return Boolean(r.productId) && qty > 0 && price >= 0 && discount >= 0 && discount <= price * qty;
+  return Boolean(r.productId || r.branchProductCode) && qty > 0 && price >= 0 && discount >= 0 && discount <= price * qty;
 }
 
 /** The sale's money row as the edits leave it — rounded at every step, like the numeric(14,2) columns. */

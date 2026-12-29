@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '@/shared/theme';
-import { Card, Icon, PrimaryButton, StatusBadge, type StatusVariant } from '@/shared/ui';
+import { Card, PrimaryButton, StatusBadge, type StatusVariant } from '@/shared/ui';
 import { formatCurrency, formatDisplayDate } from '@/shared/utils';
 import type { SpecialOrder } from '@/api';
 
@@ -73,6 +73,7 @@ export function SpecialOrderCard({ order, onPrepare, preparing }: SpecialOrderCa
               <Text style={[theme.typography.body, { color: theme.colors.text, fontWeight: '700' }]} numberOfLines={1}>
                 {item.itemName}
               </Text>
+              <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]}>{item.productCode}</Text>
               {item.description ? (
                 <Text style={[theme.typography.label, { color: theme.colors.textSecondary }]} numberOfLines={1}>
                   {item.description}
@@ -89,14 +90,6 @@ export function SpecialOrderCard({ order, onPrepare, preparing }: SpecialOrderCa
               </>
             ) : null}
           </Text>
-          {item.stockTransactionNo ? (
-            <View style={styles.inStockRow}>
-              <Icon name="check" size={12} color={theme.colors.success} />
-              <Text style={[theme.typography.label, { color: theme.colors.success }]}>
-                +{item.preparedQty ?? item.qty} in Production Stock · {item.stockTransactionNo}
-              </Text>
-            </View>
-          ) : null}
         </View>
       ))}
 
@@ -107,13 +100,13 @@ export function SpecialOrderCard({ order, onPrepare, preparing }: SpecialOrderCa
 
       {order.status === 'awaiting_verification' ? (
         <Text style={[theme.typography.bodySmall, { color: theme.colors.textSecondary, marginTop: 6 }]}>
-          Prepared and in Production Stock — it moves to the branch's stock when the branch verifies it with a photo.
+          Waiting for the branch to verify it with a photo.
         </Text>
       ) : null}
 
       {order.status === 'pending' && onPrepare ? (
         <View style={{ marginTop: 10 }}>
-          <PrimaryButton label="Mark Prepared" onPress={onPrepare} loading={preparing} />
+          <PrimaryButton label="Send for Verification" onPress={onPrepare} loading={preparing} />
         </View>
       ) : null}
     </Card>
@@ -127,5 +120,4 @@ const styles = StyleSheet.create({
   metaGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 12 },
   metaCell: { minWidth: 90 },
   itemBox: { marginTop: 12, borderRadius: 14, borderWidth: 1, padding: 11 },
-  inStockRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 6 },
 });

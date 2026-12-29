@@ -116,11 +116,11 @@ describe('production order helpers', () => {
     expect(lines[0]!.approved).toBe(0);
   });
 
-  it('drops approved special orders and counts pending + legacy verified as needing action', () => {
+  it('drops approved special orders and counts only pending ones as needing action', () => {
     const so = (status: SpecialOrder['status']) => ({ id: status, status }) as SpecialOrder;
     const open = openSpecialOrders([so('pending'), so('awaiting_verification'), so('verified'), so('approved')]);
     expect(open).toHaveLength(3);
-    expect(specialOrdersNeedingAction(open)).toBe(2);
+    expect(specialOrdersNeedingAction(open)).toBe(1);
   });
 });
 
